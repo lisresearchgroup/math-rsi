@@ -1,5 +1,5 @@
 name = "ajt_colleague"
-defaultTargets = ["Task"]
+defaultTargets = ["Task", "Twelve"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3"
 
 [[lean_lib]]
 name = "Task"
+
+[[lean_lib]]
+name = "Twelve"

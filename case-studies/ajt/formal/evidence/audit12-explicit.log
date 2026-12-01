@@ -1,0 +1,7 @@
+SpecCheck.original_shape_F5_n12 : ∀ (A : Matrix (Fin 12) (Fin 12) (ZMod 5)),
+  A.det ≠ 0 → ∃ x, (∀ (i : Fin 12), x i ≠ 0) ∧ ∀ (i : Fin 12), ∑ j, A i j * x j ≠ 0
+SpecCheck.canonical_instances : ∀ (A : Matrix (Fin 12) (Fin 12) (ZMod 5)),
+  A.det ≠ 0 → ∃ x, (∀ (i : Fin 12), x i ≠ 0) ∧ ∀ (i : Fin 12), ∑ j, A i j * x j ≠ 0
+'SpecCheck.original_shape_F5_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecCheck.canonical_instances' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

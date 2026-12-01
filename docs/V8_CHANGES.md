@@ -33,3 +33,8 @@ PR #56 updates the original five-parameter paper and its reproducibility instruc
 ## AJT follow-up · 27 November 2026
 
 Using v8, the team proved the Alon–Jaeger–Tarsi conjecture in dimensions 10 and 11 over the five-element field. The dimension-11 proof extracts a relation among five coordinates of the same matrix and counts again with those coordinates marked. The ECC plugin now explains how to reuse that step for graph codes. The shared route workflow also records what to do when a table of counts loses too much information: test its limits with an exact rational example, then return to the matrix for a relation the table omitted. These updates landed on main after the v8 release. [Paper and Lean proofs](../case-studies/ajt/README.md) · [ECC method](../plugins/ecc/skills/mathrsi-ecc/SKILL.md#ajt) · [Route workflow](../base/skills/mathrsi-route-loop/SKILL.md)
+
+
+## AJT dimension-twelve supplement · 29 November 2026
+
+The revised paper incorporates a colleague’s dimension-twelve proof supplement. Lean proofs now cover every invertible matrix over every prime field with $p\ge5$ through dimension $n\le12$, advancing the five-element-field result reported in TCSExam from dimension nine through twelve. The affine conclusion also holds through dimension 12, and the symmetric conclusion through dimension 25. General dimensions $n\ge13$ over $\mathbb F_5$ remain outside the proved scope. The 27 November account above records the initial research; the fixed v8 release is unchanged. [Revised paper (PDF)](../case-studies/ajt/paper.pdf) · [Proof supplement and verification scope](../case-studies/ajt/README.md) · [Original-coordinate Lean caller](../case-studies/ajt/formal/Audit12.lean)

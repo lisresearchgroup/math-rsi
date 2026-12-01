@@ -1,0 +1,35 @@
+Verification: 2026-11-29; same executor, isolated cached CVM container.
+Source: formal/Audit12Consequences.lean
+Base: snapshot of stopped mathrsi-external12-kernel-20261129-attempt2;
+image sha256:916acc058c8203560f7fbbeeaf20fe6c457770f19f0dc733e848e724500d48f0.
+No Twelve source rebuild; existing successful Twelve cache reused.
+Missing light Task dependency chain compiled with:
+  timeout 60 lake build Task.SameDimensionAffine
+Then:
+  lake env lean Audit12Consequences.lean
+Run container: mathrsi-affine12-consequences-20261129 (removed on exit).
+Network none; CPU 2; memory 8g. Combined exit code: 0.
+This is incremental compilation and a coordinate caller/axiom audit,
+not an independent-person reproduction or a new cross-family review.
+
+Exact final stdout chunk:
+⚠ [8729/8729] Built Task.SameDimensionAffine (3.8s)
+warning: Task/SameDimensionAffine.lean:39:16: This simp argument is unused:
+  updateCol_ne hk
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, vecMulVec_apply, Pi.single_apply, hk]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Task/SameDimensionAffine.lean:39:48: This simp argument is unused:
+  Pi.single_apply
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, updateCol_ne hk, vecMulVec_apply, hk]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (8729 jobs).
+IndependentN12Consequences.affine_all_n_le_12 (p n : ℕ) [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 12)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) (b : Fin n → ZMod p) :
+  ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), ∑ j, A i j * x j + b i ≠ 0
+IndependentN12Consequences.symmetric_affine_all_n_le_25 (p n : ℕ) [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 25)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) (hs : A.IsSymm) (b : Fin n → ZMod p) :
+  ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), ∑ j, A i j * x j + b i ≠ 0
+'IndependentN12Consequences.affine_all_n_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN12Consequences.symmetric_affine_all_n_le_25' depends on axioms: [propext, Classical.choice, Quot.sound]
