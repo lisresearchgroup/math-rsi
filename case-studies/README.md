@@ -80,9 +80,9 @@ The new chains are same-session, unreviewed and unaccepted analytical manuscript
 
 ## Alon–Jaeger–Tarsi (AJT)
 
-**Every invertible matrix over a prime field $\mathbb F_p$ with $p\ge5$ in dimensions $n\le12$ admits a vector whose coordinates and image coordinates are all nonzero.** The Lean proofs extend the five-element-field result reported in TCSExam from dimension nine through twelve. General dimensions $n\ge13$ over $\mathbb F_5$ remain outside the proved scope. The affine result holds through dimension 12, and symmetric matrices are covered through dimension 25.
+**Every invertible matrix over a prime field $\mathbb F_p$ with $p\ge5$ in dimensions $n\le13$ admits a vector whose coordinates and image coordinates are all nonzero.** Over $\mathbb F_5$, the dimension-13 result has a mathematical proof and checked integer certificate. Full Lean covers through dimension 12; in dimension 13, Lean verifies the certificate step conditional on the written no-weight-seven lemma. The affine result through dimension 13 and symmetric result through dimension 27 inherit this paper/conditional status. For primes $p\ge7$, Yu’s bound and later work already cover the range through dimension 13. General dimension 14 over $\mathbb F_5$ remains open.
 
-The initial dimension-ten and dimension-eleven research used MathRSI v8 with GPT-6.2 Astra and Gemini Neon, reusing the ECC plugin. The revised paper dated 29 November 2026 incorporates a colleague’s dimension-twelve proof supplement, with coordinate-level Lean statements and scripts to replay the integer certificates. The all-dimensional conjecture remains open.
+The initial dimension-ten and dimension-eleven research used MathRSI v8 with GPT-6.2 Astra and Gemini Neon, reusing the ECC plugin. The revised paper dated 2 December 2026 incorporates the colleague’s 1 December package and credits their dimension-twelve and dimension-thirteen proof supplements; the paper author is SII MathRSI Team. This is v8 main maintenance, with no new harness release. The all-dimensional conjecture remains open.
 
 [Case, proof supplement & replay](ajt/README.md) · [Preprint (PDF)](ajt/paper.pdf) · [Lean project](ajt/formal/README.md) · [Merged contribution #67](https://github.com/lisresearchgroup/math-rsi/pull/67)
 

@@ -1,0 +1,195 @@
+\section{Dimension thirteen: excluding total weight seven}
+\label{sec:thirteen}
+
+Dimension thirteen requires one further structural exclusion: a counterexample cannot have a graph-code word of total weight seven. Once this weight is ruled out, the ordinary split-weight certificate closes the dimension. The exclusion starts with a putative counterexample $A$ and a weight-seven word $(x,Ax)$. We identify three of its seven moving forms on the common kernel of their differences, pass to a ten-dimensional quotient, and choose a point where the nineteen fixed forms and one further form are nonzero. Lifting this point and translating along $x$ then gives a solution of the original matrix.
+
+Write $V=\F^{13}$. For a putative counterexample $A\in\GL_{13}(\F)$, let $\mathcal F$ be the indexed family of twenty-six linear forms on $V$ consisting of the coordinate forms $e_i(z)=z_i$ ($1\le i\le 13$) and the row forms $a_j(z)=(Az)_j$ ($1\le j\le 13$). Thus $\mathcal F$ is the disjoint union of two bases of $V^*$. Whenever a finite indexed family $\Psi$ of linear forms is restricted to a subspace or passed to a quotient, we retain its indices and hence all multiplicities: two distinct indices whose restricted or quotient forms coincide still count twice. For any subspace $T$ of the ambient dual space, $|\Psi\cap T|$ denotes the number of indices in $\Psi$ whose form lies in $T$. For $D\le V$, define the support size and defect
+\[
+ N(D)=|\{f\in\mathcal F:f|_D\ne0\}|,
+ \qquad \delta(D)=N(D)-2\dim D.
+\]
+
+\begin{lemma}[Subspace support bounds]\label{lem:thirteen-structure}
+If $A\in\GL_{13}(\F)$ has no solution, then any four members of $\mathcal F$ are linearly independent. Moreover,
+\[
+\begin{array}{ll}
+ \delta(D)\ge5,&\dim D=1,\\
+ \delta(D)\ge\max(2,8-\dim D),&2\le\dim D\le11,\\
+ \delta(D)\ge1,&\dim D=12.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:twelve} and the preceding sections establish solvability in every dimension smaller than thirteen. Any nontrivial linear dependence among members of $\mathcal F$ produces a nonzero word in $C_A^\perp$ with both block weights positive; Lemma~\ref{lem:support} rules out all six split-weight pairs of total weight at most four, so any four members of $\mathcal F$ are linearly independent. For $\dim D=1$, Lemma~\ref{lem:weight-six} gives $N(D)\ge7$, hence $\delta(D)\ge5$.
+
+The remaining inequalities follow from two support bounds proved in the supplement for the actual subspaces of the graph code $C_A$. The zero-block reduction gives $\delta(D)\ge2$ for $1\le\dim D\le11$ and $\delta(D)\ge1$ for hyperplanes ($\dim D=12$). The planar support lemma gives $N(X)\ge10$ for every two-dimensional subspace $X\le V$. Since intersecting any subspace $D$ with the kernel of a form in $\mathcal F$ nonvanishing on $D$ lowers the dimension by one and the support by at least one, generalized Hamming weights strictly increase with dimension; induction from dimension two therefore yields $N(D)\ge\dim D+8$, that is, $\delta(D)\ge8-\dim D$, for every $D$ with $\dim D\ge2$. Combining these bounds completes the proof.
+\end{proof}
+
+For tight subspaces in the quotient construction, we use a small-dimensional strengthening of the two-bases theorem.
+
+\begin{lemma}[Two bases and one further form]\label{lem:thirteen-plus}
+Let $1\le t\le4$, $C\in\GL_t(\F)$, and $0\ne\gamma\in\F^t$. There is a vector $z\in\F^t$ such that $z$ and $Cz$ are nowhere zero and $\gamma\cdot z\ne0$.
+\end{lemma}
+
+Equivalently, the solution set of every invertible $t\times t$ matrix over $\F$ with $1\le t\le4$ spans $\F^t$. The supplement gives a direct proof: if the product of $\gamma\cdot z$ and the $t$ row forms of $C$ vanished on $(\F^\times)^t$, reduction using $z_i^4=1$ followed by restriction to a coordinate hyperplane would force the row forms to be linearly dependent. The substantive cases are $t=3,4$, which have also been verified exhaustively. Below, Lemma~\ref{lem:thirteen-plus} is applied to the two actual bases supplied by a tight subspace together with their actual distinguished form.
+
+A finite indexed family $\Psi$ in the dual space $W^*$ of a finite-dimensional $\F$-vector space $W$ satisfies the \emph{two-family condition} if
+\begin{equation}
+ |\Psi\cap T|\le2\dim T\qquad(T\le W^*).
+ \label{eq:thirteen-matroid}
+\end{equation}
+In its linear form, Edmonds's matroid partition theorem~\cite[Theorem~1]{edmonds} states that $\Psi$ satisfies~\eqref{eq:thirteen-matroid} if and only if $\Psi$ can be partitioned into two linearly independent indexed subfamilies. A subspace $T\le W^*$ is \emph{tight} if equality holds in~\eqref{eq:thirteen-matroid}.
+
+\begin{lemma}[Adding one form]\label{lem:thirteen-augmentation}
+Let $\dim W\le10$, let $\Psi$ be a finite indexed family in $W^*$ satisfying~\eqref{eq:thirteen-matroid}, and let $0\ne g\in W^*$. Suppose every tight subspace containing $g$ has dimension at most four. Then there is a point $w\in W$ on which every member of $\Psi$ and $g$ is nonzero.
+\end{lemma}
+\begin{proof}
+If no tight subspace contains $g$, then adjoining $g$ with a fresh index preserves~\eqref{eq:thirteen-matroid}: every subspace containing $g$ had $|\Psi\cap T|\le2\dim T-1$. Partition the enlarged indexed family into two linearly independent subfamilies, extend each to a basis of $W^*$, and apply solvability in dimension $\dim W\le10$ (established by Proposition~\ref{prop:twelve} and the preceding sections) to obtain $w\in W$.
+
+Suppose now that at least one tight subspace contains $g$. If $T_1,T_2\le W^*$ are tight, counting indices yields
+\[
+ |\Psi\cap(T_1\cap T_2)|+|\Psi\cap(T_1+T_2)|
+ \ge |\Psi\cap T_1|+|\Psi\cap T_2|
+ = 2\dim(T_1\cap T_2)+2\dim(T_1+T_2),
+\]
+while~\eqref{eq:thirteen-matroid} gives the reverse inequality for both terms on the left. Hence $T_1\cap T_2$ is tight. Intersecting all tight subspaces containing $g$ therefore produces a unique smallest tight subspace $T_*$ containing $g$. Put $t=\dim T_*$; since $g\ne0$, we have $1\le t\le4$.
+
+Let $\Psi_*$ be the indexed subfamily of $\Psi$ consisting of the $2t$ members lying in $T_*$. Since $\Psi_*$ satisfies~\eqref{eq:thirteen-matroid} inside $T_*$, Edmonds's matroid partition theorem splits $\Psi_*$ into two linearly independent subfamilies, each necessarily of size $t$ and therefore a basis of $T_*$. Let $K=T_*^\perp\le W$ be the common kernel of $T_*$. Then $\dim(W/K)=t$ and $(W/K)^*$ is canonically identified with $T_*$. Expressing the second basis of $T_*$ and $g$ in the coordinates of the first basis gives an invertible $t\times t$ matrix and a nonzero linear form, so Lemma~\ref{lem:thirteen-plus} yields a point of $W/K$ at which every member of $\Psi_*$ and $g$ is nonzero. Fix a lift $w_0\in W$ of this point.
+
+If $K=0$, then $T_*=W^*$ and $w=w_0$ already satisfies the claim. Otherwise $1\le\dim K=\dim W-t\le9$. Consider the remaining indexed subfamily $\Psi'=\Psi\setminus\Psi_*$, and restrict each member of $\Psi'$ to $K$ while retaining all indices. Under the canonical identification $K^*\simeq W^*/T_*$, any subspace $\bar S\le W^*/T_*$ has preimage $S\le W^*$ containing $T_*$ with $\dim S=\dim\bar S+t$, and the number of restricted indices landing in $\bar S$ is
+\[
+ |\Psi\cap S|-|\Psi\cap T_*|
+ \le 2\dim S-2t
+ = 2\dim\bar S.
+\]
+Thus the restricted indexed family $\Psi'|_K$ satisfies the two-family condition in $K^*$. Partition $\Psi'|_K$ into two linearly independent subfamilies and extend each to a basis of $K^*$.
+
+We find $k\in K$ satisfying $\psi(w_0+k)\ne0$ for all $\psi\in\Psi'$ by homogenizing to the $(\dim K+1)$-dimensional space $K\oplus\F$. For each original indexed form $\psi\in\Psi'$, replace its restriction to $K$ by the form $(k,\lambda)\mapsto\psi(k)+\psi(w_0)\lambda$. Replace each added basis form $\eta\in K^*$ by $(k,\lambda)\mapsto\eta(k)$, and adjoin $(k,\lambda)\mapsto\lambda$ to each family. Both resulting families are bases of $(K\oplus\F)^*$. Since $\dim(K\oplus\F)\le10$, homogeneous solvability in one higher dimension produces $(k',\lambda)\in K\oplus\F$ on which every form in both bases is nonzero. In particular $\lambda\ne0$. Setting $k=\lambda^{-1}k'\in K$ gives $\psi(w_0+k)=\lambda^{-1}(\psi(k')+\psi(w_0)\lambda)\ne0$ for every $\psi\in\Psi'$. Because $k\in K=T_*^\perp$, every form in $\Psi_*$ and $g$ retains its nonzero value at $w_0$ when evaluated at $w=w_0+k$.
+\end{proof}
+
+\subsection{A weight-seven word and its defect function}
+
+Suppose now that a putative counterexample $A\in\GL_{13}(\F)$ admits a nonzero vector $x\in V$ such that $(x,Ax)$ has total weight seven. Exactly seven indexed forms of $\mathcal F$ are nonzero at $x$; call them the \emph{moving} forms, and normalize them by their values at $x$ to obtain $f_1,\ldots,f_7\in V^*$ with $f_i(x)=1$. Let $\Phi$ be the indexed family of the nineteen \emph{fixed} forms vanishing at $x$. Rescaling the moving forms preserves all kernels, supports $N(D)$, defects $\delta(D)$, and four-form independence.
+
+Every fixed form in $\Phi$ and every difference $f_i-f_j$ lies in the $12$-dimensional space $x^\perp\le V^*$. For a subspace $U\le x^\perp$, write
+\[
+ u=\dim U,\qquad \nu(U)=|\Phi\cap U|,
+ \qquad d(U)=2u-\nu(U).
+\]
+Since $U\le x^\perp$, its annihilator $U^\perp\le V$ contains $x$ and has dimension $13-u$. No moving form lies in $U$, so the members of $\mathcal F$ vanishing on $U^\perp$ are precisely $\Phi\cap U$, giving $N(U^\perp)=26-\nu(U)$. Therefore
+\begin{equation}
+ d(U)=\delta(U^\perp),\qquad
+ d(U\cap U')+d(U+U')\le d(U)+d(U'),
+ \label{eq:thirteen-defect}
+\end{equation}
+where submodularity follows from $\dim(U\cap U')+\dim(U+U')=\dim U+\dim U'$ and $\nu(U\cap U')+\nu(U+U')\ge\nu(U)+\nu(U')$. By Lemma~\ref{lem:thirteen-structure} and~\eqref{eq:thirteen-defect}, we have $d(x^\perp)=5$ and $d(U)\ge\max(2,u-5)\ge2$ for $2\le u\le11$. For a one-dimensional subspace $U\le x^\perp$, four-form independence implies $\nu(U)\le1$, so $d(U)=1$ if $U$ is spanned by a fixed form and $d(U)=2$ otherwise.
+
+Identifying several moving forms modulo $U$ forces a sharper lower bound on $d(U)$. If $Q\subseteq\{1,\ldots,7\}$ is nonempty of size $q$ and $f_i-f_j\in U$ for all $i,j\in Q$, then
+\begin{equation}
+\begin{aligned}
+ d(U)&\ge q+\max(0,u-6)&& (1\le u\le10),\\
+ d(U)&\ge q+3&& (u=11).
+\end{aligned}
+ \label{eq:thirteen-class}
+\end{equation}
+Indeed, fix $i\in Q$ and set $D'=U^\perp\cap\ker f_i$. Since $x\in U^\perp$ and $f_i(x)=1$, we have $\dim D'=12-u$. All $\nu(U)$ forms in $\Phi\cap U$ vanish on $U^\perp$, and all $q$ moving forms indexed by $Q$ coincide on $U^\perp$ and hence vanish on $D'$. Thus $N(D')\le26-\nu(U)-q$, which gives
+\[
+ d(U)=2u-\nu(U)\ge q-2+\delta(D').
+\]
+Applying Lemma~\ref{lem:thirteen-structure} to $D'$ yields~\eqref{eq:thirteen-class}.
+
+For a triple $\tau=\{i,j,k\}\subseteq\{1,\ldots,7\}$, define
+\[
+ M_\tau=\langle f_i-f_j,f_i-f_k\rangle\le x^\perp,
+ \qquad
+ g_\tau=f_i+\sum_{\ell\notin\tau}f_\ell.
+\]
+Four-form independence implies $\dim M_\tau=2$. Moreover $g_\tau(x)=1+4=5=0$ in $\F$, so $g_\tau\in x^\perp$, and choosing a different representative $j\in\tau$ in place of $i$ changes $g_\tau$ only by $f_j-f_i\in M_\tau$.
+
+Call a triple $\tau$ \emph{bad} if some subspace $U$ with $M_\tau\subseteq U\subseteq x^\perp$ satisfies $d(U)\le3$, and \emph{good} otherwise (that is, $d(U)\ge4$ for every $U$ with $M_\tau\subseteq U\subseteq x^\perp$). On the quotient associated with a good triple, the nineteen fixed forms will satisfy the two-family condition~\eqref{eq:thirteen-matroid}. We select a good triple for which $g_\tau$ also survives in the quotient and obeys the tight-subspace dimension bound.
+
+\begin{lemma}[Choosing the identification]\label{lem:thirteen-triple}
+There is a good triple $\tau$ for which $g_\tau\notin M_\tau$. For any such triple, every subspace $U\le x^\perp$ containing both $M_\tau$ and $g_\tau$ with $d(U)=4$ has dimension at most six.
+\end{lemma}
+\begin{proof}
+First consider a bad triple $\tau$ and a witnessing subspace $U$ with $M_\tau\subseteq U\subseteq x^\perp$ and $d(U)\le3$. Since $d(x^\perp)=5$, we have $2\le\dim U\le11$. Applying~\eqref{eq:thirteen-class} to $Q=\{\ell:f_\ell-f_i\in U\}\supseteq\tau$ rules out $\dim U=11$ (which would give $d(U)\ge6$) and forces
+\[
+ d(U)=3,\qquad \dim U\le6,\qquad
+ \{\ell:f_\ell-f_i\in U\}=\tau.
+\]
+Moreover, $U$ is spanned by $\Phi\cap U$. Otherwise the span $U_0=\langle\Phi\cap U\rangle$ has codimension $c=\dim U-\dim U_0>0$ in $U$ and defect $d(U_0)=3-2c\le1$. Since $d(U_0)$ is odd, $U_0\ne0$, and since every subspace of dimension between $2$ and $11$ has defect at least $2$, we must have $\dim U_0=1$, $d(U_0)=1$, and $c=1$. Then $\dim U=2$, so $U=M_\tau$, while $U_0$ is spanned by a fixed form $\phi\in\Phi$. Thus $\phi\in M_\tau$, giving a linear dependence among $\phi$ and the three moving forms indexed by $\tau$, contrary to Lemma~\ref{lem:thirteen-structure}.
+
+Next we show that each pair of indices lies in at most three bad triples. Suppose four distinct bad triples $\tau_1,\ldots,\tau_4$ contain $\{1,2\}$, with witnesses $U_1,\ldots,U_4$. Set $V_1=U_1$ and $V_s=V_{s-1}+U_s$ for $s=2,3,4$. We prove by induction on $s$ that $d(V_s)=s+2$ and $\dim V_s\le6$. The case $s=1$ is established above. For $s\ge2$, the intersection $I_s=V_{s-1}\cap U_s$ contains $f_1-f_2\ne0$ and has dimension at most $6$. If $\dim I_s=1$, then $I_s=\langle f_1-f_2\rangle$ contains no fixed form by four-form independence, so $d(I_s)=2$; if $\dim I_s\ge2$, then $d(I_s)\ge2$ directly. Submodularity~\eqref{eq:thirteen-defect} therefore gives
+\[
+ d(V_s)\le d(V_{s-1})+d(U_s)-d(I_s)\le (s+1)+3-2=s+2.
+\]
+Also $\dim V_s=\dim V_{s-1}+\dim U_s-\dim I_s\le6+6-1=11$, and $V_s$ identifies all $s+2$ moving forms in $\tau_1\cup\cdots\cup\tau_s$. Applying~\eqref{eq:thirteen-class} rules out $\dim V_s=11$ (which would give $d(V_s)\ge s+5$) and forces $d(V_s)=s+2$ and $\dim V_s\le6$, completing the induction.
+
+For $s=4$, each $U_r$ is spanned by its fixed forms, so $V_4$ is spanned by $\Phi\cap V_4$ and hence $\nu(V_4)\ge\dim V_4$. Since $2\dim V_4-\nu(V_4)=d(V_4)=6$ and $\dim V_4\le6$, it follows that $\dim V_4=\nu(V_4)=6$, so $B=\Phi\cap V_4$ is a basis of $V_4$. Each $U_r\le V_4$ is spanned by $B_r=\Phi\cap U_r\subseteq B$; linear independence of $B$ gives $\dim U_r=|B_r|$, and $d(U_r)=3$ then forces $|B_r|=3$. On the other hand, $f_1-f_2\in U_1\cap U_2$ has a unique expansion in the basis $B$, whose support lies in both $B_1$ and $B_2$. By four-form independence, $f_1-f_2$ cannot be a linear combination of fewer than three fixed forms. Hence $|B_1\cap B_2|\ge3$, forcing $B_1=B_2$ and $U_1=U_2$. This contradicts the fact that $U_1$ and $U_2$ identify the distinct triples $\tau_1$ and $\tau_2$ and no fourth moving index.
+
+We next show that some pair of indices lies in at most one triple with $g_\tau\in M_\tau$. Whenever $g_\tau\in M_\tau$, writing $g_\tau$ as a linear combination of $f_i-f_j$ and $f_i-f_k$ yields a relation $\sum_{\ell=1}^7 h_\ell f_\ell=0$ with $h_\ell=1$ for every $\ell\notin\tau$. If two distinct triples sharing a pair $p$ satisfy this inclusion, the difference of their relations vanishes outside their four-element union, so four-form independence forces the two relations to coincide. Their common coefficient vector then satisfies $h_\ell=1$ for all $\ell\notin p$. If every pair lay in at least two such triples, comparing the resulting relations for two disjoint pairs $p,p'$ would yield a difference supported on $p\cup p'$, of size four; four-form independence would equate those two relations as well, giving $h_\ell=1$ for all $\ell\in\{1,\ldots,7\}$. Evaluating $\sum_{\ell=1}^7 f_\ell=0$ at $x$ gives $7=0$ in $\F$, a contradiction. Fixing a pair that lies in at most one triple with $g_\tau\in M_\tau$, among the five triples containing it at most three are bad and at most one has $g_\tau\in M_\tau$. The remaining triple is good and satisfies $g_\tau\notin M_\tau$.
+
+Finally, let $\tau$ be any good triple with $g_\tau\notin M_\tau$, and let $U\le x^\perp$ contain $M_\tau$ and $g_\tau$ with $d(U)=4$. Then $2\le u\le11$, and~\eqref{eq:thirteen-class} with $Q=\tau$ rules out $u=11$ and gives $4\ge3+\max(0,u-6)$, so $u\le7$. Suppose for contradiction that $u=7$. Then $D=U^\perp$ has dimension $6$ and support $N(D)=2(6)+4=16$. Write $\{1,\ldots,7\}\setminus\tau=\{\ell_1,\ell_2,\ell_3,\ell_4\}$. On $D$, the three moving forms in $\tau$ agree with $f_i$, and $g_\tau\in U$ gives
+\[
+ f_i+f_{\ell_1}+f_{\ell_2}+f_{\ell_3}+f_{\ell_4}=0
+ \qquad\text{on }D.
+\]
+Intersect $D$ successively with $\ker f_i$, $\ker f_{\ell_1}$, and $\ker f_{\ell_2}$, forming $D_1=D\cap\ker f_i$, $D_2=D_1\cap\ker f_{\ell_1}$, and $D_3=D_2\cap\ker f_{\ell_2}$. Because $x\in D$ and $f_i(x)=1$, we have $\dim D_1=5$, and all three forms of $\tau$ vanish on $D_1$, so $N(D_1)\le16-3=13$. Lemma~\ref{lem:thirteen-structure} gives $N(D_1)\ge2(5)+3=13$, so $N(D_1)=13$: no form other than the three in $\tau$ drops from the support, and in particular $f_{\ell_1},f_{\ell_2},f_{\ell_3},f_{\ell_4}$ remain nonzero on $D_1$. Passing to $D_2$ therefore lowers the dimension to $4$ and gives $N(D_2)\le12$, which matches the lower bound $2(4)+4=12$ of Lemma~\ref{lem:thirteen-structure}; hence $f_{\ell_2},f_{\ell_3},f_{\ell_4}$ remain nonzero on $D_2$. Passing to $D_3$ similarly yields $\dim D_3=3$ and $N(D_3)=11$ (matching $2(3)+5=11$), so both $f_{\ell_3}$ and $f_{\ell_4}$ remain nonzero on $D_3$. On $D_3$, the relation above reduces to $f_{\ell_3}+f_{\ell_4}=0$. Setting $D_4=D_3\cap\ker f_{\ell_3}$ therefore produces a two-dimensional subspace on which both $f_{\ell_3}$ and $f_{\ell_4}$ vanish, giving $N(D_4)\le11-2=9$ and contradicting the planar bound $N(D_4)\ge10$ of Lemma~\ref{lem:thirteen-structure}. Thus $u\le6$.
+\end{proof}
+
+\begin{lemma}[Total weight seven]\label{lem:thirteen-seven}
+If $A\in\GL_{13}(\F)$ has no solution, its graph code $C_A$ contains no word of total weight seven.
+\end{lemma}
+\begin{proof}
+Suppose $(x,Ax)\in C_A$ has total weight seven. Choose a good triple $\tau$ with $g_\tau\notin M_\tau$ by Lemma~\ref{lem:thirteen-triple}, and form
+\[
+ Y=M_\tau^\perp\le V,
+ \qquad W=Y/\langle x\rangle,
+ \qquad W^*\simeq x^\perp/M_\tau.
+\]
+Since $\dim M_\tau=2$ and $M_\tau\le x^\perp$, we have $x\in Y$, $\dim Y=11$, and $\dim W=10$, with $W^*$ canonically identified with $x^\perp/M_\tau$. Passing to the quotient sends the nineteen fixed forms $\Phi$ to an indexed family $\Psi$ of nineteen forms in $W^*$ (retaining indices and multiplicities) and sends $g_\tau$ to a nonzero form $g\in W^*$.
+
+Every subspace $T\le W^*$ corresponds to its preimage $U\le x^\perp$ containing $M_\tau$, with
+\[
+ |\Psi\cap T|=|\Phi\cap U|=\nu(U),
+ \qquad \dim T=\dim U-2.
+\]
+Because $\tau$ is good, $d(U)=2\dim U-\nu(U)\ge4$, so $|\Psi\cap T|\le2\dim T$. Thus $\Psi$ satisfies the two-family condition~\eqref{eq:thirteen-matroid} on $W$ (and in particular no member of $\Psi$ is zero). If $T$ is tight and contains $g$, then $d(U)=4$ and $U$ contains both $M_\tau$ and $g_\tau$; Lemma~\ref{lem:thirteen-triple} gives $\dim U\le6$, whence $\dim T\le4$.
+
+Lemma~\ref{lem:thirteen-augmentation} now supplies a point $w\in W$ on which every member of $\Psi$ and $g$ is nonzero. Choose any lift $y\in Y\le\F^{13}$ of $w$. Because every fixed form and $g_\tau$ vanishes on $x$, we have $\phi(y)\ne0$ for all $\phi\in\Phi$ and $g_\tau(y)\ne0$. Since $y\in M_\tau^\perp$, the three normalized moving forms indexed by $\tau$ take a common value at $y$. This common value and the remaining four values $f_\ell(y)$ ($\ell\notin\tau$) sum to $g_\tau(y)\ne0$, so they cannot be the five distinct elements of $\F$, whose sum is zero. Consequently the seven values $f_1(y),\ldots,f_7(y)$ occupy at most four elements of $\F$. Choose $s\in\F$ missing from $\{f_1(y),\ldots,f_7(y)\}$ and set $z=y-sx\in\F^{13}$. Then
+\[
+ \phi(z)=\phi(y)\ne0\quad(\phi\in\Phi),
+ \qquad f_r(z)=f_r(y)-s\ne0\quad(1\le r\le7).
+\]
+Since the original moving forms are nonzero scalar multiples of $f_1,\ldots,f_7$, every coordinate form $e_i$ and every row form $a_j$ is nonzero at $z$. Thus $z$ is a solution for the original matrix $A$, a contradiction.
+\end{proof}
+
+\subsection{The ordinary certificate in dimension thirteen}
+
+\begin{proposition}\label{prop:thirteen}
+Every invertible $13\times13$ matrix over $\F$ has a solution.
+\end{proposition}
+\begin{proof}
+Suppose $A\in\GL_{13}(\F)$ has no solution, and form its actual symmetric split-weight tables $W,V$ as in Section~\ref{sec:ordinary}. Then $W_{00}=V_{00}=2$, each table has row sums $2\mu_i$, and the split-weight transform~\eqref{eq:ordinary-transform} holds with $n=13$. Invertibility of $A$ forces every nonorigin axis entry of $W$ and $V$ to vanish. By Proposition~\ref{prop:twelve} and the preceding sections, solvability holds in all dimensions smaller than thirteen; Lemmas~\ref{lem:weight-six} and~\ref{lem:thirteen-seven} therefore give
+\[
+ W_{ij}=0\qquad(i,j\ge1,\ i+j\le7),
+\]
+while Lemma~\ref{lem:support} gives
+\[
+ V_{11}=V_{12}=V_{21}=V_{13}=V_{31}=V_{22}=0.
+\]
+In addition, $W_{13,13}=0$ because $A$ has no solution.
+
+Using the supplied thirteen-dimensional integer multipliers $(u,v,T)$, define $P,Q,R$ exactly as in Proposition~\ref{prop:ordinary}. Every entry of $P$ and $Q$ outside the origins and the forced zero cells listed above is nonnegative, and the exact corner gap is
+\[
+ P_{00}+Q_{00}-R
+ =1\,219\,933\,882\,029\,613\,875\,263\,671\,875\,000>0.
+\]
+On the other hand, the marginals and~\eqref{eq:ordinary-transform} give
+\[
+ \langle W,P\rangle+\langle V,Q\rangle=2R,
+\]
+whereas nonnegativity yields $\langle W,P\rangle+\langle V,Q\rangle\ge2(P_{00}+Q_{00})>2R$, a contradiction. Because $W$ counts words of the actual graph code $C_A$ with $W_{13,13}=2H_{13,13}$, we obtain $H_{13,13}>0$, and any word counted there supplies a nowhere-zero input and image for $A$.
+\end{proof}
+
+The geometric exclusion and its arithmetic consequence have separate verification steps. The Lean formalization verifies the conditional implication from the universal absence of weight-seven words in thirteen-dimensional counterexamples to Proposition~\ref{prop:thirteen}, including the split-weight identities and the exact integer certificate. The geometric input—Lemma~\ref{lem:thirteen-seven} together with the subspace support bounds and small-dimensional lemmas proved above and in the supplement—is supplied on paper and is not yet formalized in Lean.

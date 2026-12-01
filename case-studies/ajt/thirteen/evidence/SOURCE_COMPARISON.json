@@ -1,0 +1,20 @@
+{
+  "comparison_with_supplied_package": {
+    "certificate.json": true,
+    "verify_certificate.py": true,
+    "lemma71_rows.c": true,
+    "lemma71_columns.c": true,
+    "verify_lean_literals.py": true
+  },
+  "adapted_files": {
+    "replay_certificate.py": "Historical probe wording updated; arithmetic unchanged.",
+    "../formal/Thirteen/OrdinarySeven.lean": "Certificate-location comment adapted; all Lean code unchanged."
+  },
+  "arithmetic_platform": {
+    "os": "Darwin",
+    "release": "25.5.0",
+    "architecture": "arm64",
+    "python": "3.14.6",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  }
+}

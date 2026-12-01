@@ -49,7 +49,7 @@
 
   <section id="evolution" class="evo wrap" aria-labelledby="evo-h">
     <h2 id="evo-h" class="evo-title">MathRSI evolution: base workflow &amp; domain plugins</h2>
-    <p class="evo-deck">MathRSI v8 settled nine more optimal code distances. The revised Alon–Jaeger–Tarsi preprint extends the five-element-field result from dimension 9 to 12, incorporating a colleague-supplied supplementary proof.</p>
+    <p class="evo-deck">MathRSI v8 settled nine more optimal code distances. The 2026-12-02 Alon–Jaeger–Tarsi preprint extends the five-element-field result from dimension 9 to 13, incorporating a colleague’s dimension-12 and dimension-13 supplements.</p>
     <div class="fig-head">
       <div class="ctls">
         <button class="ctl primary" id="play" type="button"></button>
@@ -109,8 +109,8 @@
     <div>
       <p><span>November 2026 mathematical results</span> · <a href="november-2026.html" lang="en" data-no-i18n>English</a> / <a href="november-2026-zh.html" lang="zh-CN" data-no-i18n>中文</a></p>
       <ul class="news-list">
-        <li><div class="news-meta"><span>Preprint</span><time datetime="2026-11-29">2026-11-29</time></div>
-          <span><strong>Alon–Jaeger–Tarsi conjecture (AJT)</strong> <span>Given an invertible matrix, can you choose a vector with no zero entries whose image also has no zero entries?</span> <span>TCSExam reports GPT-6 Astra’s Lean proof through dimension 9.</span> <a href="https://arxiv.org/html/2611.07962v1#A6.SS3">TCSExam, Appendix F.3, Eq. (9) ↗</a> <span>The revised SII MathRSI Team preprint proves the next three cases over the five-element field, dimensions 10, 11 and 12. The Lean proof covers every invertible matrix through dimension 12 over each prime field of order at least five.</span> <span>The dimension-12 extension incorporates a supplementary proof contributed by a colleague.</span> <span>Every invertible 12 × 12 matrix is covered. Over F₅, general dimensions 13 and higher remain outside the proved range; symmetric matrices are covered through dimension 25.</span> <a href="../../../case-studies/ajt/paper.pdf">Preprint (PDF) ↗</a> · <a href="../../../case-studies/ajt/README.md">Case &amp; Lean source ↗</a> · <a href="https://github.com/lisresearchgroup/math-rsi/pull/67">Discussion ↗</a></span></li>
+        <li><div class="news-meta"><span>Preprint</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <span><strong>Alon–Jaeger–Tarsi conjecture (AJT)</strong> <span>Given an invertible matrix, can you choose a vector with no zero entries whose image also has no zero entries?</span> <span>TCSExam reports GPT-6 Astra’s Lean proof through dimension 9.</span> <a href="https://arxiv.org/html/2611.07962v1#A6.SS3">TCSExam, Appendix F.3, Eq. (9) ↗</a> <span>Our revised paper covers every invertible matrix through dimension 13 over the five-element field, incorporating a colleague’s proofs for dimensions 12 and 13.</span> <span>Lean verifies the full theorem through 12. In dimension 13 the paper rules out words of weight seven, and Lean checks that this forces a nowhere-zero point.</span> <a href="../../../case-studies/ajt/paper.pdf">Preprint (PDF) ↗</a> · <a href="../../../case-studies/ajt/README.md">Case &amp; Lean source ↗</a> · <a href="https://github.com/lisresearchgroup/math-rsi/pull/67">Discussion ↗</a></span></li>
         <li><div class="news-meta"><a href="https://github.com/lisresearchgroup/math-rsi/releases/tag/v8">v8</a><time datetime="2026-11-23">2026-11-23</time></div>
           <span>Download binary linear codes for 18 improved lower bounds. On the upper-bound side, 32 new deductions settle nine optimal distances. Two further entries await final acceptance in the source project.</span></li>
         <li><div class="news-meta"><a href="https://github.com/lisresearchgroup/math-rsi/releases/tag/v7">v7</a><time datetime="2026-11-22">2026-11-22</time></div>
@@ -265,10 +265,10 @@
         <p class="vcap">Problem schematic · one vector must satisfy both conditions</p>
         <p class="r-problem"><b>Alon–Jaeger–Tarsi conjecture</b><span>Can both x and Ax have no zero entries?</span></p>
         <h3>A vector that stays zero-free</h3>
-        <div class="r-fig"><p class="r-thm">For every prime p ≥ 5 and invertible n × n matrix A with n ≤ 12, there is a vector x with every coordinate of both x and Ax nonzero.</p><p class="r-sub">Lean-checked theorem · preprint by SII MathRSI Team</p></div>
-        <p class="r-why"><b>New scope</b> <span>Over the five-element field, MathRSI extends the TCSExam result from dimension 9 to dimension 12.</span> <a href="https://arxiv.org/html/2611.07962v1#A6.SS3">TCSExam, Appendix F.3, Eq. (9) ↗</a></p>
-        <p class="r-how"><b>Method</b> Refine split-weight counts with forced marked coordinates and an exact integer certificate for dimension 12.</p>
-        <p class="r-sub">Over F₅, general dimensions 13 and higher remain outside the proved range; symmetric matrices are covered through dimension 25.</p>
+        <div class="r-fig"><p class="r-thm">For every prime p ≥ 5 and invertible n × n matrix A with n ≤ 13, there is a vector x with every coordinate of both x and Ax nonzero.</p><p class="r-sub">Paper proof through 13 · full Lean through 12</p></div>
+        <p class="r-why"><b>New scope</b> <span>Over the five-element field, MathRSI extends the TCSExam result from dimension 9 to dimension 13.</span> <a href="https://arxiv.org/html/2611.07962v1#A6.SS3">TCSExam, Appendix F.3, Eq. (9) ↗</a></p>
+        <p class="r-how"><b>Method</b> Combine split-weight counts, the no-weight-seven lemma and an exact integer certificate for dimension 13.</p>
+        <p class="r-sub">The affine result holds through dimension 13 and the symmetric case through 27. Dimension 14 remains open for arbitrary invertible matrices over F₅.</p>
         <div class="meta"><a href="../../../case-studies/ajt/paper.pdf">Preprint (PDF) ↗<span class="source-language" data-no-i18n>EN</span></a><a href="https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/ajt/formal/README.md">Lean project ↗<span class="source-language" data-no-i18n>EN</span></a><button class="trace" type="button" data-case="ajt">Trace in evolution ↑</button></div>
       </article>
 
@@ -371,10 +371,10 @@ mathrsi</code></pre>
   <div class="wrap foot-base"><span>MathRSI · SII MathRSI Team</span><span>Prove harder mathematics. Evolve the harness.</span></div>
 </footer>
 
-<script src="zh-CN.js?v=ajt12-20261129"></script>
-<script src="i18n.js?v=ajt12-20261129"></script>
-<script src="app.js?v=ajt12-20261129"></script>
-<script src="result-visuals.js?v=ajt12-20261129"></script>
+<script src="zh-CN.js?v=ajt13-20261202"></script>
+<script src="i18n.js?v=ajt13-20261202"></script>
+<script src="app.js?v=ajt13-20261202"></script>
+<script src="result-visuals.js?v=ajt13-20261202"></script>
 <script src="ecc-research-demo.js"></script>
 <script>
 (() => {

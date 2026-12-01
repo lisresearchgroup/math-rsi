@@ -4,7 +4,7 @@
 \usepackage[letterpaper,textwidth=6.22in,textheight=8.75in,centering]{geometry}
 \usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{xcolor}
-\hypersetup{pdftitle={The Alon-Jaeger-Tarsi conjecture over the five-element field in dimensions ten through twelve},pdfauthor={SII MathRSI Team}}
+\hypersetup{pdftitle={The Alon-Jaeger-Tarsi conjecture over the five-element field in dimensions ten through thirteen},pdfauthor={SII MathRSI Team}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -14,27 +14,27 @@
 \newcommand{\F}{\mathbb F_5}
 \DeclareMathOperator{\wt}{wt}
 \DeclareMathOperator{\GL}{GL}
-\title{The Alon--Jaeger--Tarsi conjecture over the five-element field in dimensions ten through twelve}
+\title{The Alon--Jaeger--Tarsi conjecture over the five-element field in dimensions ten through thirteen}
 \author{SII MathRSI Team}
-\date{November 29, 2026}
+\date{December 2, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that every invertible matrix of order ten, eleven, or twelve over the field of five elements sends some nowhere-zero vector to a nowhere-zero vector. In dimension ten, counting the words $(x,Ax)$ by their two Hamming weights suffices. In dimension eleven, a short word in the dual code singles out five coordinates, and a Fourier identity on those coordinates gives the result. In dimension twelve we return to the two ordinary weights. We show that a nonzero word of total weight at most six would yield a solution by reduction to a smaller dimension. The resulting exclusions force the full-weight cell to be occupied, by an explicit integer certificate. The proofs are formalized in Lean. Together with the known permanent-rank bound, they give the conjecture through dimension twelve over every prime field of order at least five.
+Every invertible matrix over the five-element field of order at most thirteen sends some vector with no zero coordinate to another such vector. We give proofs for orders ten through thirteen. In dimension ten the two Hamming weights of a graph-code word $(x,Ax)$ suffice. Dimension eleven requires the values at five marked positions. In dimensions twelve and thirteen the ordinary weight tables suffice again, once we rule out words of small total weight in a hypothetical counterexample. The key new case is weight seven. We identify three coordinate forms on a quotient and lift a point back to the original matrix, then use an exact integer certificate to finish. The results through dimension twelve have complete Lean proofs. In dimension thirteen the weight-seven exclusion is proved on paper and Lean checks the remaining implication. Together with the known bound for larger primes, this gives the conjecture through dimension thirteen over every prime field of order at least five.
 \end{abstract}
 
 \section{Introduction}
-Given two bases of a finite-dimensional vector space, can one choose a linear functional that vanishes on no vector of either basis? Over an infinite field the answer follows at once: finitely many proper hyperplanes cannot cover the dual space. Over a finite field these hyperplanes can cover it. The Alon--Jaeger--Tarsi conjecture says that, for two bases, a field of four or more elements already suffices \cite[Conjecture~1]{alontarsi}. Alon and Tarsi credit Jaeger with posing the question over the five-element field \cite[p.~393]{alontarsi}. We prove the following three cases over this field.
+Given two bases of a finite-dimensional vector space, can one choose a linear functional that vanishes on no vector of either basis? Over an infinite field the answer follows at once: finitely many proper hyperplanes cannot cover the dual space. Over a finite field these hyperplanes can cover it. The Alon--Jaeger--Tarsi conjecture says that, for two bases, a field of four or more elements already suffices \cite[Conjecture~1]{alontarsi}. Alon and Tarsi credit Jaeger with posing the question over the five-element field \cite[p.~393]{alontarsi}. We prove the following four cases over this field.
 
 \begin{theorem}\label{thm:main}
-Let $n\in\{10,11,12\}$. For every $A\in\GL_n(\F)$ there exists $x\in(\F^\times)^n$ such that $Ax\in(\F^\times)^n$.
+Let $n\in\{10,11,12,13\}$. For every $A\in\GL_n(\F)$ there exists $x\in(\F^\times)^n$ such that $Ax\in(\F^\times)^n$.
 \end{theorem}
 
 The two formulations agree. In coordinates given by the first basis, write the second basis as the rows of $A$. The values of a functional on the two bases then form the vectors $x$ and $Ax$. The choice of field matters even in dimension two. Over $\mathbb F_3$, if $a,b$ are both nonzero, either $a=b$ or $a=-b$. Thus the invertible map $(a,b)\mapsto(a+b,a-b)$ has no nowhere-zero point with nowhere-zero image.
 
-Alon and Tarsi proved the conjecture in all dimensions over proper extension fields $\mathbb F_{p^r}$, $r\ge2$ \cite[Theorem~1]{alontarsi}. Nagy and Pach proved even the affine statement, which permits one prescribed forbidden value at each input and output coordinate, in every dimension for primes $p>61$ with $p\ne79$ \cite[Theorem~A in the arXiv version]{nagypach}. For smaller primes, permanent rank gives a bound on the dimension. For every prime $p\ge5$, Yu proved the strict bound $n<2^{p-2}$ \cite{yu}. This gives seven over $\F$. A preprint of Zeng, Liu and Ratnavelu includes the endpoint $n=2^{p-2}$ for primes $p\ge5$, giving eight over $\F$ \cite[Theorem~1.1 and Corollary~1.2]{zeng}. Luo et al.\ report a Lean proof through nine for every prime $p\ge5$ in the TCSExam paper \cite[Appendix~F.3, Eq.~(9)]{tcsexam}. For $p\ge7$, Yu's bound already includes dimensions ten through twelve. The advance here is for $p=5$.
+Alon and Tarsi proved the conjecture in all dimensions over proper extension fields $\mathbb F_{p^r}$, $r\ge2$ \cite[Theorem~1]{alontarsi}. Nagy and Pach proved even the affine statement, which permits one prescribed forbidden value at each input and output coordinate, in every dimension for primes $p>61$ with $p\ne79$ \cite[Theorem~A in the arXiv version]{nagypach}. For smaller primes, permanent rank gives a bound on the dimension. For every prime $p\ge5$, Yu proved the strict bound $n<2^{p-2}$ \cite{yu}. This gives seven over $\F$. A preprint of Zeng, Liu and Ratnavelu includes the endpoint $n=2^{p-2}$ for primes $p\ge5$, giving eight over $\F$ \cite[Theorem~1.1 and Corollary~1.2]{zeng}. Luo et al.\ report a Lean proof through nine for every prime $p\ge5$ in the TCSExam paper \cite[Appendix~F.3, Eq.~(9)]{tcsexam}. For $p\ge7$, Yu's bound already includes dimensions ten through thirteen. The advance here is for $p=5$.
 
-To compare the three proofs, regard the pairs $(x,Ax)$ as codewords. A table that records only the two Hamming weights still detects the desired pair: it is enough to show that cell $(n,n)$ is occupied. The dimension-nine proof reported in TCSExam also uses Fourier-related weight counts and an exact certificate, together with constraints on pairs of columns \cite[Appendix~F.3]{tcsexam}. We use induction on the dimension to rule out words with small supports in the graph and its dual. In dimension ten these exclusions and a split-weight MacWilliams identity force the full-weight cell to be occupied.
+To compare the four proofs, regard the pairs $(x,Ax)$ as codewords. A table that records only the two Hamming weights still detects the desired pair: it is enough to show that cell $(n,n)$ is occupied. The dimension-nine proof reported in TCSExam also uses Fourier-related weight counts and an exact certificate, together with constraints on pairs of columns \cite[Appendix~F.3]{tcsexam}. We use induction on the dimension to rule out words with small supports in the graph and its dual. In dimension ten these exclusions and a split-weight MacWilliams identity force the full-weight cell to be occupied.
 
 The same argument in dimension eleven produces a useful alternative. If the full-weight cell were empty, the dual would contain a word with just five nonzero entries, divided $3+2$ between the blocks after possibly exchanging them. The support of this word singles out five positions. Every word of the graph obeys the same equation on them. After rescaling and permuting coordinates we can write it as
 \[
@@ -44,34 +44,37 @@ Two block weights tell us how many coordinates are nonzero, but do not record th
 
 In dimension twelve, the ordinary table becomes sufficient again. The new step concerns a word with two nonzero input coordinates and four nonzero output coordinates. By transferring one coordinate form from one family of linear forms to the other, we can use the ten-dimensional result to construct a solution for the original matrix. The same argument treats all words of total weight at most six. An ordinary split-weight certificate then finishes the proof.
 
+In dimension thirteen, the exclusions through weight six still admit a rational table with an empty full-weight cell. To exclude weight seven, we use the geometry of the two bases. A word of weight seven leaves nineteen forms fixed. We arrange for three of the seven moving forms to agree and for the remaining values to miss one element of the field. Translation along the word then makes all twenty-six forms nonzero. This supplies exactly the extra zeros needed by the thirteen-dimensional certificate.
+
 \input{paper-ordinary}
 \input{paper-eleven}
 \input{paper-twelve}
+\input{paper-thirteen}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Corollary~\ref{cor:ten} settles dimension ten. For an eleven-dimensional counterexample the same corollary supplies a dual word of the required shape. Section~\ref{sec:marked} shows that its marked counts would have a negative weighted sum in which every term is nonnegative. This settles dimension eleven and supplies the last lower-dimensional hypothesis for Proposition~\ref{prop:twelve}, which settles dimension twelve.
+Corollary~\ref{cor:ten} settles dimension ten. For an eleven-dimensional counterexample the same corollary supplies a dual word of the required shape. Section~\ref{sec:marked} shows that its marked counts would have a negative weighted sum in which every term is nonnegative. This settles dimension eleven and supplies the last lower-dimensional hypothesis for Proposition~\ref{prop:twelve}, which settles dimension twelve. Proposition~\ref{prop:thirteen} then gives dimension thirteen.
 \end{proof}
 
 \section{Consequences and the next dimension}
-Combining Theorem~\ref{thm:main} and Corollary~\ref{cor:ten} with Yu's theorem gives a single statement valid for every prime $p\ge5$: every invertible matrix over $\mathbb F_p$ of order at most twelve has a nowhere-zero point with nowhere-zero image. Allowing independent forbidden values in the two blocks costs no dimension.
+Combining Theorem~\ref{thm:main} and Corollary~\ref{cor:ten} with Yu's theorem gives a single statement valid for every prime $p\ge5$: every invertible matrix over $\mathbb F_p$ of order at most thirteen has a nowhere-zero point with nowhere-zero image. Allowing independent forbidden values in the two blocks costs no dimension.
 
 \begin{corollary}\label{cor:affine}
-Let $p\ge5$ be prime, $n\le12$, and $A\in\GL_n(\mathbb F_p)$. For any $a,b\in\mathbb F_p^n$ there is an $x$ with $x_i\ne a_i$ and $(Ax)_i\ne b_i$ for every $i$.
+Let $p\ge5$ be prime, $n\le13$, and $A\in\GL_n(\mathbb F_p)$. For any $a,b\in\mathbb F_p^n$ there is an $x$ with $x_i\ne a_i$ and $(Ax)_i\ne b_i$ for every $i$.
 \end{corollary}
 \begin{proof}
 Write $x=a+y$ and $t=Aa-b$. We need both $y$ and $Ay+t$ nowhere zero. When $n>0$, fix an index $i$. The determinant of $B=A+c\,t e_i^{\mathsf T}$ is affine linear in $c$ and nonzero at $c=0$. At most one value of $c$ makes $B$ singular, so some nonzero $c$ remains. The homogeneous result supplies $z$ with $z$ and $Bz$ nowhere zero. Set $y=z/(c z_i)$. Then $Ay+t=Bz/(c z_i)$, as required. The case $n=0$ is immediate.
 \end{proof}
 
 \begin{corollary}\label{cor:symmetric}
-Let $p\ge5$ be prime. For symmetric invertible matrices over $\mathbb F_p$, the conclusion of Corollary~\ref{cor:affine} holds through dimension $25$.
+Let $p\ge5$ be prime. For symmetric invertible matrices over $\mathbb F_p$, the conclusion of Corollary~\ref{cor:affine} holds through dimension $27$.
 \end{corollary}
 \begin{proof}
-The transpose reduction in the supplement shows that if the affine conclusion holds through dimension $k$ for all invertible matrices, then for every invertible $A$ of order at most $2k+1$ one of $A$ and $A^{\mathsf T}$ satisfies it for all forbidden vectors. Apply Corollary~\ref{cor:affine} with $k=12$. When $A$ is symmetric the two orientations coincide.
+The transpose reduction in the supplement shows that if the affine conclusion holds through dimension $k$ for all invertible matrices, then for every invertible $A$ of order at most $2k+1$ one of $A$ and $A^{\mathsf T}$ satisfies it for all forbidden vectors. Apply Corollary~\ref{cor:affine} with $k=13$. When $A$ is symmetric the two orientations coincide.
 \end{proof}
 
-Dimension thirteen illustrates the limit of the ordinary certificate. Lemma~\ref{lem:weight-six} already settles every invertible $13\times13$ matrix over $\F$ for which some nonzero $x$ has $\wt(x)+\wt(Ax)\le6$. In fact the constraints used in Proposition~\ref{prop:twelve} allow symmetric nonnegative rational tables in dimensions thirteen and fourteen with the correct marginals, origins, and MacWilliams transform, yet with $W_{nn}=0$. These formal tables show why the same exclusions alone cannot give the next dimension. The general thirteen-dimensional case over $\F$ remains outside the scope of this proof.
+The first remaining case over $\F$ is dimension fourteen. The zero-block reduction and the lower bound of ten on the support of a two-dimensional subcode apply in arbitrary dimension to a counterexample of least order. The proof of Lemma~\ref{lem:thirteen-triple}, however, uses the dimension when it bounds the span of the bad triples. An induction in all dimensions would require a reduction that applies to every remaining matrix and lifts a solution back, or a direct contradiction for the matrices that escape reduction.
 
-\paragraph{Acknowledgments.} The first version of this paper established dimensions ten and eleven \cite{firstversion}. For this revision a collaborator supplied the dimension-twelve regrouping argument, its integer certificate, and the corresponding Lean development. Section~\ref{sec:twelve} incorporates that contribution.
+\paragraph{Acknowledgments.} The initial MathRSI study established dimensions ten and eleven \cite{firstversion}. A colleague contributed the dimension-twelve proof and Lean development incorporated in the November revision \cite{twelveversion}, and subsequently supplied the dimension-thirteen argument, its exact certificate, and its conditional Lean verification.
 
 \appendix
 \section{Checking the certificates}\label{sec:replay}
@@ -84,6 +87,8 @@ The electronic supplement distributed with this revision contains the integer mu
 \paragraph{Dimension twelve.} Run \texttt{python3 replay\_six.py}. It reads the integer multipliers from \texttt{cert\_n12\_six.json}, checks them against the literals in \texttt{formal/Twelve/OrdinarySix.lean}, and recomputes every sign and the corner gap in Proposition~\ref{prop:twelve}. The support reduction is in \texttt{formal/Twelve/PrimalSix.lean}. The Lean argument chooses the coordinate forms one at a time, where the paper uses Cauchy--Binet to choose them simultaneously.
 
 \paragraph{Coordinate statements.} In \texttt{formal/}, run \texttt{lake exe cache get} to fetch the pinned Mathlib cache, then \texttt{bash check12.sh}. The project uses Lean 4.33.0-rc1. The final Lean theorem combines the total-weight lemma with the integer certificate. The coordinate-level audit tests the statement for arbitrary invertible matrices over $\F$ and the full range $p\ge5$, $n\le12$. Separate callers check the affine form and the symmetric consequence. The printed dependencies of these theorems are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. For the rational tables in dimensions thirteen and fourteen, \texttt{relaxation/six/} contains the two exact witnesses and their integer verifier.
+
+\paragraph{Dimension thirteen.} The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/ajt/weight-seven-proof.zh-CN.md}{structural supplement} gives the zero-block reduction, planar support bound and a direct proof of the small spanning lemma. Run \texttt{bash thirteen/verify.sh} to recompute the integer certificate and the two exhaustive spanning checks. In \texttt{formal/}, run \texttt{bash check13.sh} to build the conditional certificate argument and its coordinate-level affine and symmetric callers. The printed theorem types exhibit the remaining Lean hypothesis: a hypothetical thirteen-dimensional counterexample has no graph-code word of weight seven. Lemma~\ref{lem:thirteen-seven} proves this assertion on paper.
 
 \input{paper-refs}
 \end{document}

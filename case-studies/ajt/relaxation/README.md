@@ -72,3 +72,5 @@ python3 -B six/verify.py six/witness_n13_six.json six/witness_n14_six.json
 The witness data and verifier are copied unchanged from the verified input
 package's independent SOL-C implementation. The older `verify.py --twice`
 command remains unchanged and checks a different relaxation.
+
+In the dimension-thirteen proof, the weight-seven lemma adds new zero cells to the six-system. These stronger constraints exclude the rational relaxation at that order. [Geometric exclusion and exact certificate](../thirteen/README.md)
