@@ -26,7 +26,7 @@ MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Cl
 
 [2026 年 11 月数学成果](https://lisresearchgroup.github.io/math-rsi/november-2026-zh.html)
 
-- **Alon–Jaeger–Tarsi（AJT）预印本** · 2026-11-29 — SII MathRSI Team 给出 AJT 定理的 Lean 形式化证明，覆盖所有 p ≥ 5 素域上 n ≤ 12 的任意可逆矩阵，将 TCSExam 报告的 F₅ 上 n ≤ 9 结果推进至 12 维。修订稿收入同事提供的十二维证明补充。F₅ 上一般 n ≥ 13 的情形仍不在已证范围内。 [预印本（PDF）](case-studies/ajt/paper.pdf) · [案例与 Lean 源码](case-studies/ajt/README.md) · [讨论](https://github.com/lisresearchgroup/math-rsi/pull/67)
+- **Alon–Jaeger–Tarsi（AJT）预印本** · 2026-12-02 — SII MathRSI Team 以数学证明与已核整数证书，将 TCSExam 报告的 F₅ 上九维结论推进至十三维。同事的 2026-12-01 材料贡献了十二维与十三维补充证明。完整 Lean 覆盖至十二维；十三维的 Lean 证书步骤以书面无重量七引理为前提。p ≥ 7 时，Yu 的界及后续工作已覆盖至十三维的范围。F₅ 上一般十四维仍开放。[预印本（PDF）](case-studies/ajt/paper.pdf) · [案例与 Lean 源码](case-studies/ajt/README.md) · [讨论](https://github.com/lisresearchgroup/math-rsi/pull/67)
 - **[v8](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8)** · 2026-11-23 — 18 组参数有了更好的二元线性码，生成矩阵可以直接下载。上界方面，从已发表的定理推出了 32 项改进，其中 9 项确定了最优距离。另有两项等待原研究项目最终验收。
 - **[v7](https://github.com/lisresearchgroup/math-rsi/releases/tag/v7)** · 2026-11-22 — 七维超立方体的工作证明已覆盖所有匹配，每个匹配都能延拓为哈密顿圈。凸多边形研究的新稿给出了 ES(8) ≤ 294、ES(9) ≤ 1,100、ES(10) ≤ 3,980 三个上界。
 - **[v6](https://github.com/lisresearchgroup/math-rsi/releases/tag/v6)** · 2026-11-20 — 七维超立方体中，保证匹配能延拓为哈密顿圈的门槛从至少 57 条边降至至少 56 条。八维超立方体中，无四边形子图的最大边数被限定在 682 与 683 之间。
@@ -77,7 +77,7 @@ mathrsi
 - **Erdős 第 86 题：** 七维超立方体的无四边形子图最多有 [304 条边](https://arxiv.org/abs/2611.27284)，$682\le\mathrm{ex}(Q_8,C_4)\le683$，渐近密度上界从 $0.60318$ 推进至 $\le0.5912405943$（`T3`）／$\le0.5912405942$（`T4`）。[结果与核验范围](case-studies/erdos-86/README.md)
 - **Ruskey–Savage：** 完整作者工作证明覆盖 $Q_7$ 的任意匹配（包括空匹配与完美匹配），保留 $Q_6$ 全称结果；待外部同行评议，无 Lean。[证明、局部复算与版本历史](case-studies/ruskey-savage-q7/README.md)
 - **Happy Ending 与 $N(m,r,s)$：** 新同输入扇区缺额工作稿给出平面工作推论 $\mathrm{ES}(7)\le77$、$\mathrm{ES}(8)\le294$、$\mathrm{ES}(9)\le1100$、$\mathrm{ES}(10)\le3980$；独立数学审阅尚未完成。先前可重放的有限证书保留各自范围与来源。[现值、证据与复现](plugins/happy-ending/archive/nmrs-20261120/HANDOFF.md) · [案例导读](case-studies/happy-ending/README.md)
-- **Alon–Jaeger–Tarsi（AJT）：** Lean 证明覆盖所有 $p\ge5$ 素域上 $n\le12$ 的任意可逆矩阵，将 TCSExam 报告的 $\mathbb F_5$ 结论从九维推进至十二维；$\mathbb F_5$ 上一般 $n\ge13$ 的情形仍不在已证范围内。[案例与 Lean 源码](case-studies/ajt/README.md) · [预印本（PDF）](case-studies/ajt/paper.pdf)
+- **Alon–Jaeger–Tarsi（AJT）：** 论文证明覆盖所有 $p\ge5$ 素域上 $n\le13$ 的任意可逆矩阵。完整 Lean 至 $n\le12$；十三维的 Lean 证书步骤以书面无重量七引理为前提。仿射至 13 维、对称矩阵至 27 维继承这一论文／条件形式化状态。$\mathbb F_5$ 上一般十四维仍开放。[案例与 Lean 源码](case-studies/ajt/README.md) · [预印本（PDF）](case-studies/ajt/paper.pdf)
 
 <a id="三层架构"></a>
 

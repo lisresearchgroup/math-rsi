@@ -1,5 +1,12 @@
 # Lean evidence for the Alon–Jaeger–Tarsi conjecture
 
+The complete Lean theorem below covers dimension twelve. The paper's extension
+to dimension thirteen over the five-element field also has a Lean certificate
+reduction, with an explicit premise: no nonsingular dimension-thirteen
+counterexample has a graph-code word of weight seven. The paper proves that
+structural premise; it has not been formalized in Lean.
+[Dimension-thirteen evidence](../thirteen/README.md).
+
 For a prime *p*, let *A* be an *n* × *n* matrix over `ZMod p` with
 `A.det ≠ 0`. The original conclusion asks for *x* with every coordinate
 nonzero and every coordinate of *Ax* nonzero. The affine conclusion allows
@@ -30,6 +37,18 @@ new dimension-twelve argument uses the weight-sum-six repair lemma and an
 ordinary double-block integer certificate.
 
 ## Lean declarations
+
+- [Thirteen/DimensionThirteenCore.lean](Thirteen/DimensionThirteenCore.lean)
+  exports `AlonJaegerTarsi.hasAJTVector_five_dim_thirteen_of_primal_seven`.
+  [Audit13.lean](Audit13.lean) restates its premise using the actual counts of
+  nonzero coordinates in `x` and `Ax`, then exports
+  `IndependentN13Audit.dim13_of_no_weight_seven`.
+- [Thirteen/Corollaries.lean](Thirteen/Corollaries.lean) and
+  [Audit13Cor.lean](Audit13Cor.lean) supply affine through 13 and symmetric
+  affine through 27 over the five-element field, with the same explicit
+  weight-seven premise. Neither caller removes that premise.
+- [Thirteen/OrdinarySeven.lean](Thirteen/OrdinarySeven.lean) checks the
+  dimension-thirteen integer certificate by kernel `decide`.
 
 - [Twelve/DimensionTwelve.lean](Twelve/DimensionTwelve.lean) exports
   `AlonJaegerTarsi.hasAJTVector_five_dim_twelve` and
@@ -64,8 +83,9 @@ original coordinate statement, including the field of order five in dimension 11
 primes p ≥ 7 in dimension 12. [AuditAffine.lean](AuditAffine.lean) checks
 the affine results directly for independently specified forbidden coordinates.
 Both audits print the actual Lean types and transitive axioms. The source tree
-contains the definitions of the original problem, 44 `Task` modules, and
-four additional `Twelve` modules with their root import. The original task proof slots were removed.
+contains the definitions of the original problem, 44 `Task` modules,
+four `Twelve` modules and three conditional `Thirteen` modules with their root
+imports. The original task proof slots were removed.
 See [attribution and licensing](NOTICE.md).
 
 ## Replay
@@ -77,6 +97,14 @@ this directory:
 lake exe cache get
 bash check12.sh
 ```
+
+For the dimension-thirteen conditional reduction and both consequence callers,
+run `bash check13.sh` in the same directory. It builds the explicit `Thirteen`
+target, checks the JSON/Lean literals and prints ten transitive-axiom lists.
+The default Lake targets remain `Task` and `Twelve`, so the existing
+`check12.sh` continues to check the same twelve-dimensional statements.
+The [new replay record](evidence/check13-20261202.md) specifies the actual
+build and audit scope.
 
 The cache is optional. If a prebuilt cache is unavailable, install a C/C++
 build toolchain and Node.js with npm for the upstream dependencies, then run
@@ -106,7 +134,7 @@ caller are copied unchanged from the verified dimension-twelve package.
 consequence caller, checking every printed axioms list. All 44 `Task/*.lean` files, the old audits, the dependency manifest,
 and the toolchain file were compared byte for byte and agree with that package.
 The new Lake configuration adds `Twelve` to the default build targets.
-No new full Lean build was run while assembling this supplement.
+No new full Lean build was run while assembling that dimension-twelve supplement.
 
 The supplied package records a clean local build directory, 44 rebuilt `Task`
 modules plus five `Twelve` targets, and successful execution of all three audits

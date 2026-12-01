@@ -1,0 +1,157 @@
+Lean (version 4.33.0-rc1, x86_64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)
+verify_literals: kernel13 = kraw(5,13), u/v/t = JSON (14x14)
+⚠ [8693/8738] Replayed Task.WeightFourier
+warning: Task/WeightFourier.lean:26:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8726/8738] Replayed Task.BalancedRepair
+warning: Task/BalancedRepair.lean:18:0: automatically included section variable(s) unused in theorem `AlonJaegerTarsi.BalancedCover.represents_of_coeff_ne`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8730/8738] Replayed Task.AffineIrredundance
+warning: Task/AffineIrredundance.lean:72:35: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, d, u]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8731/8738] Replayed Task.AffineBasisTools
+warning: Task/AffineBasisTools.lean:15:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.containsBasis`:
+  [FiniteDimensional K E]
+  [Finite E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K E] [Finite E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/AffineBasisTools.lean:24:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.extendsToBasis`:
+  [FiniteDimensional K E]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K E] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/AffineBasisTools.lean:70:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Task/AffineBasisTools.lean:63:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.addAt_ne`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/AffineBasisTools.lean:73:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.addAt_sum`:
+  [FiniteDimensional K E]
+  [Finite E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K E] [Finite E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8732/8738] Replayed Task.TransposeHalf
+warning: Task/TransposeHalf.lean:181:49: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8733/8738] Replayed Task.SameDimensionAffine
+warning: Task/SameDimensionAffine.lean:39:16: This simp argument is unused:
+  updateCol_ne hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, vecMulVec_apply, Pi.single_apply, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Task/SameDimensionAffine.lean:39:48: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, updateCol_ne hk, vecMulVec_apply, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8734/8738] Built Thirteen.OrdinarySeven (8.3s)
+✔ [8735/8738] Built Thirteen.DimensionThirteenCore (3.0s)
+✔ [8736/8738] Built Thirteen.Corollaries (3.8s)
+✔ [8737/8738] Built Thirteen (3.5s)
+Build completed successfully (8738 jobs).
+def AlonJaegerTarsi.NowhereZero.{u_1, u_2} : {α : Type u_1} → {F : Type u_2} → [Zero F] → (α → F) → Prop :=
+fun {α} {F} [Zero F] x => ∀ (i : α), x i ≠ 0
+def AlonJaegerTarsi.HasAJTVector.{u_1} : {n : ℕ} → {F : Type u_1} → [CommRing F] → Matrix (Fin n) (Fin n) F → Prop :=
+fun {n} {F} [CommRing F] A => ∃ x, AlonJaegerTarsi.NowhereZero x ∧ AlonJaegerTarsi.NowhereZero (A *ᵥ x)
+AlonJaegerTarsi.hasAJTVector_five_dim_thirteen_of_primal_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A →
+        ∀ (i j : ℕ), 0 < i → 0 < j → i + j = 7 → AlonJaegerTarsi.WeightTransform.counts A i j = 0) →
+  ∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)), A.det ≠ 0 → AlonJaegerTarsi.HasAJTVector A
+IndependentN13Audit.dim13_of_no_weight_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A → ∀ (x : Fin 13 → ZMod 5), {i | x i ≠ 0}.card + {i | (A *ᵥ x) i ≠ 0}.card ≠ 7) →
+  ∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)), A.det ≠ 0 → AlonJaegerTarsi.HasAJTVector A
+'AlonJaegerTarsi.hasAJTVector_five_dim_thirteen_of_primal_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentN13Audit.dim13_of_no_weight_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AlonJaegerTarsi.NowhereZero.{u_1, u_2} : {α : Type u_1} → {F : Type u_2} → [Zero F] → (α → F) → Prop :=
+fun {α} {F} [Zero F] x => ∀ (i : α), x i ≠ 0
+def AlonJaegerTarsi.HasAJTVector.{u_1} : {n : ℕ} → {F : Type u_1} → [CommRing F] → Matrix (Fin n) (Fin n) F → Prop :=
+fun {n} {F} [CommRing F] A => ∃ x, AlonJaegerTarsi.NowhereZero x ∧ AlonJaegerTarsi.NowhereZero (A *ᵥ x)
+AlonJaegerTarsi.hasAJTVector_five_dim_le_thirteen_of_dim13 : (∀ (B : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    B.det ≠ 0 → AlonJaegerTarsi.HasAJTVector B) →
+  ∀ {n : ℕ}, n ≤ 13 → ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)), A.det ≠ 0 → AlonJaegerTarsi.HasAJTVector A
+AlonJaegerTarsi.affine_five_dim_le_thirteen_of_dim13 : (∀ (B : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    B.det ≠ 0 → AlonJaegerTarsi.HasAJTVector B) →
+  ∀ {n : ℕ}, n ≤ 13 → ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)), A.det ≠ 0 → AlonJaegerTarsi.AffineReduction.AffineAJT A
+AlonJaegerTarsi.symmetric_affine_five_dim_le_twenty_seven_of_dim13 : (∀ (B : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    B.det ≠ 0 → AlonJaegerTarsi.HasAJTVector B) →
+  ∀ {n : ℕ},
+    n ≤ 27 → ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)), A.det ≠ 0 → A.IsSymm → AlonJaegerTarsi.AffineReduction.AffineAJT A
+AlonJaegerTarsi.hasAJTVector_five_dim_le_thirteen_of_primal_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A →
+        ∀ (i j : ℕ), 0 < i → 0 < j → i + j = 7 → AlonJaegerTarsi.WeightTransform.counts A i j = 0) →
+  ∀ {n : ℕ}, n ≤ 13 → ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)), A.det ≠ 0 → AlonJaegerTarsi.HasAJTVector A
+AlonJaegerTarsi.affine_five_dim_le_thirteen_of_primal_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A →
+        ∀ (i j : ℕ), 0 < i → 0 < j → i + j = 7 → AlonJaegerTarsi.WeightTransform.counts A i j = 0) →
+  ∀ {n : ℕ}, n ≤ 13 → ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)), A.det ≠ 0 → AlonJaegerTarsi.AffineReduction.AffineAJT A
+AlonJaegerTarsi.symmetric_affine_five_dim_le_twenty_seven_of_primal_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A →
+        ∀ (i j : ℕ), 0 < i → 0 < j → i + j = 7 → AlonJaegerTarsi.WeightTransform.counts A i j = 0) →
+  ∀ {n : ℕ},
+    n ≤ 27 → ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)), A.det ≠ 0 → A.IsSymm → AlonJaegerTarsi.AffineReduction.AffineAJT A
+IndependentN13CorAudit.affine13_of_no_weight_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A → ∀ (x : Fin 13 → ZMod 5), {i | x i ≠ 0}.card + {i | (A *ᵥ x) i ≠ 0}.card ≠ 7) →
+  ∀ n ≤ 13,
+    ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)),
+      A.det ≠ 0 → ∀ (b : Fin n → ZMod 5), ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), (A *ᵥ x + b) i ≠ 0
+IndependentN13CorAudit.symmetric27_of_no_weight_seven : (∀ (A : Matrix (Fin 13) (Fin 13) (ZMod 5)),
+    A.det ≠ 0 →
+      ¬AlonJaegerTarsi.HasAJTVector A → ∀ (x : Fin 13 → ZMod 5), {i | x i ≠ 0}.card + {i | (A *ᵥ x) i ≠ 0}.card ≠ 7) →
+  ∀ n ≤ 27,
+    ∀ (A : Matrix (Fin n) (Fin n) (ZMod 5)),
+      A.det ≠ 0 → Aᵀ = A → ∀ (b : Fin n → ZMod 5), ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), (A *ᵥ x + b) i ≠ 0
+'AlonJaegerTarsi.hasAJTVector_five_dim_le_thirteen_of_dim13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.affine_five_dim_le_thirteen_of_dim13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.symmetric_affine_five_dim_le_twenty_seven_of_dim13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlonJaegerTarsi.hasAJTVector_five_dim_le_thirteen_of_primal_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlonJaegerTarsi.affine_five_dim_le_thirteen_of_primal_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.symmetric_affine_five_dim_le_twenty_seven_of_primal_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentN13CorAudit.affine13_of_no_weight_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN13CorAudit.symmetric27_of_no_weight_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+check13: PASS (weight-seven hypothesis retained)

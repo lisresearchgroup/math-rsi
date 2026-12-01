@@ -1,0 +1,31 @@
+n=13 extra_dual_zero(flag)=[] extra_primal_zero(flag)=[(1, 6), (2, 5), (3, 4)]
+  primal exempt ordered cells=49 upper=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (13, 13)] + axes + (0,0)
+  dual   exempt ordered cells=33 upper=[(1, 1), (1, 2), (1, 3), (2, 2)] + axes + (0,0)
+  checked cells: primal=147 dual=163  min P=0 min Q=0
+  P00=1219933882029613875263671875000 Q00=0 R=0
+  gap=P00+Q00-R=1219933882029613875263671875000
+  certificate.json: RESULT: PASS
+certificate=certificate.json n=13 primal_bound=7
+  zero_cells primal=49 dual=33
+  checked_cells primal=147 dual=163
+  minimum_coefficients primal=0 at=(1,7) dual=0 at=(1,4)
+  P00=1219933882029613875263671875000 Q00=0 rhs=0 gap=P00+Q00-rhs=1219933882029613875263671875000
+  RESULT=PASS
+verify_literals: kernel13 = kraw(5,13), u/v/t = JSON (14x14)
+n=2: invertible matrices checked 480; solution set not spanning: 0; min #solutions with z_0=1: 2
+n=3: invertible matrices checked 1488000; solution set not spanning: 0; min #solutions with z_0=1: 6
+n=4: invertible matrices checked 453375000 (rows normalised; x 4^4 = all of GL_4); solution set not spanning: 0; min #solutions with z_0=1: 16
+t=2 mode=direct-GL
+  invertible_matrices_covered=480
+  non_spanning=0
+  minimum_solutions=8
+t=3 mode=direct-GL
+  invertible_matrices_covered=1488000
+  non_spanning=0
+  minimum_solutions=24
+t=4 mode=column-normalized-and-column-sorted
+  representatives_enumerated=23738715
+  invertible_matrices_covered=18890625
+  non_spanning=0
+  minimum_solutions=64
+thirteen exact replay: PASS

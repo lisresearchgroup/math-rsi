@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "entry_point": "bash verify.sh",
+  "exit_code": 0,
+  "integer_certificate": {
+    "primal_checked_cells": 147,
+    "dual_checked_cells": 163,
+    "minimum_primal": 0,
+    "minimum_dual": 0,
+    "gap": "1219933882029613875263671875000",
+    "two_exact_implementations": "PASS",
+    "lean_literal_and_krawtchouk_table_equality": "PASS"
+  },
+  "lemma_7_1": {
+    "dimensions": [
+      2,
+      3,
+      4
+    ],
+    "row_normalized_t4_invertible_representatives": 453375000,
+    "column_normalized_t4_candidate_sets": 23738715,
+    "column_normalized_t4_invertible_representatives": 18890625,
+    "non_spanning_inputs": 0,
+    "coverage_gl4": 116064000000
+  },
+  "comparison_with_supplied_full_replay": {
+    "matched_spanning_output_lines": 16,
+    "certificate_cell_counts_minima_and_gap_match": true
+  },
+  "formalization_scope": "Finite programs and exact integer arithmetic; the paper structural theorem is not formalized."
+}
