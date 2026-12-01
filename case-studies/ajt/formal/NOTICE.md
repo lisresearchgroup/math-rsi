@@ -9,7 +9,9 @@ The two benchmark proof slots were removed and a change notice was added. See
 and [the enclosed license](LICENSE-TCSEXAM).
 
 The other `Task/*.lean` proof modules come from the MathRSI AJT research run.
-The audit files are separate, direct callers of those proofs. The upstream
+The `Twelve/*.lean` modules and `Twelve.lean` come from the subsequent
+dimension-twelve AJT research run. The audit files are separate, direct callers
+of those proofs. The upstream
 TCSExam license covers the reused task statement. Any terms for the research
 contributions are supplied separately by the distributing project.
 Lean and Mathlib are fetched as external dependencies under their own licenses.

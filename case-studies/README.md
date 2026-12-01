@@ -80,9 +80,9 @@ The new chains are same-session, unreviewed and unaccepted analytical manuscript
 
 ## Alon–Jaeger–Tarsi (AJT)
 
-**Every invertible matrix over a prime field $\mathbb F_p$ with $p\ge5$ in dimensions $n\le11$ admits a vector whose coordinates and image coordinates are all nonzero.** The Lean proofs extend the cited five-element-field result from dimension nine to dimensions ten and eleven. General invertible 12-dimensional matrices over $\mathbb F_5$ remain open. For symmetric matrices the proof extends through dimension 23.
+**Every invertible matrix over a prime field $\mathbb F_p$ with $p\ge5$ in dimensions $n\le12$ admits a vector whose coordinates and image coordinates are all nonzero.** The Lean proofs extend the five-element-field result reported in TCSExam from dimension nine through twelve. General dimensions $n\ge13$ over $\mathbb F_5$ remain outside the proved scope. The affine result holds through dimension 12, and symmetric matrices are covered through dimension 25.
 
-The team used MathRSI v8 with GPT-6.2 Astra and Gemini Neon, reusing the ECC plugin. The supplement includes coordinate-level Lean statements and scripts to replay the integer certificates. The all-dimensional conjecture remains open.
+The initial dimension-ten and dimension-eleven research used MathRSI v8 with GPT-6.2 Astra and Gemini Neon, reusing the ECC plugin. The revised paper dated 29 November 2026 incorporates a colleague’s dimension-twelve proof supplement, with coordinate-level Lean statements and scripts to replay the integer certificates. The all-dimensional conjecture remains open.
 
 [Case, proof supplement & replay](ajt/README.md) · [Preprint (PDF)](ajt/paper.pdf) · [Lean project](ajt/formal/README.md) · [Merged contribution #67](https://github.com/lisresearchgroup/math-rsi/pull/67)
 

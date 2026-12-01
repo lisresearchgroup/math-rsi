@@ -8,22 +8,39 @@ independent vectors *a* and *b* of forbidden values and asks for
 
 | Field and dimension | All nonsingular matrices | All nonsingular symmetric matrices |
 | --- | --- | --- |
-| Every prime p ≥ 5, n ≤ 11 | Affine and homogeneous | Affine and homogeneous |
-| p = 5, n = 12 | Open in this work | Affine and homogeneous |
-| Every prime p ≥ 7, n = 12 | Affine and homogeneous | Affine and homogeneous |
+| Every prime p ≥ 5, n ≤ 12 | Affine and homogeneous | Affine and homogeneous |
 
-For all primes p ≥ 5, the symmetric affine and homogeneous results hold
-through dimension 23. The proof uses the fact that if all nonsingular
+For all primes p ≥ 5, the symmetric affine and homogeneous consequences hold
+through dimension 25. The proof uses the fact that if all nonsingular
 matrices satisfy the affine conclusion in every dimension through *k*, then
 for each nonsingular *A* of dimension at most 2*k* + 1, one of *A* and its
-transpose satisfies the affine conclusion.
+transpose satisfies the affine conclusion. The same-dimension affine reduction
+applied to the new homogeneous theorem gives *k* = 12. The delivered new
+`Audit12.lean` directly audits the homogeneous statements through dimension 12;
+[Audit12Consequences.lean](Audit12Consequences.lean) additionally exports and
+audits `IndependentN12Consequences.affine_all_n_le_12` and
+`IndependentN12Consequences.symmetric_affine_all_n_le_25`, using the existing
+reduction theorems. Its coordinate statements allow any output shift `b`;
+an arbitrary input forbidden vector is absorbed by translating the input.
 
 The prime-dependent permanent bound for general matrices is n < 2<sup>p−2</sup>.
-It covers n = 12 for every prime p ≥ 7, since 12 < 32 ≤ 2<sup>p−2</sup>.
-For p = 5 it covers n < 8. The separate dimension-eleven proof over
-the field of order five uses a marked MacWilliams inequality.
+It covers n = 12 for every prime p ≥ 7. For p = 5 it covers n < 8;
+the dimension-eleven argument uses a marked MacWilliams inequality, and the
+new dimension-twelve argument uses the weight-sum-six repair lemma and an
+ordinary double-block integer certificate.
 
 ## Lean declarations
+
+- [Twelve/DimensionTwelve.lean](Twelve/DimensionTwelve.lean) exports
+  `AlonJaegerTarsi.hasAJTVector_five_dim_twelve` and
+  `AlonJaegerTarsi.hasAJTVector_dim_le_twelve`.
+- [Twelve/PrimalSix.lean](Twelve/PrimalSix.lean) proves the weight-sum-six
+  repair lemma and the corresponding zero cells for actual counterexamples.
+- [Twelve/OrdinarySix.lean](Twelve/OrdinarySix.lean) checks the integer
+  coefficient inequalities by kernel `decide`; no native evaluation is used.
+- [Audit12.lean](Audit12.lean) restates the new conclusions with the original
+  coordinate quantifiers. [Audit12Explicit.lean](Audit12Explicit.lean) additionally
+  checks fully qualified operations and explicit canonical instances.
 
 - [Task/DimensionEleven.lean](Task/DimensionEleven.lean) exports
   `AlonJaegerTarsi.hasAJTVector_dim_le_eleven` and
@@ -47,8 +64,8 @@ original coordinate statement, including the field of order five in dimension 11
 primes p ≥ 7 in dimension 12. [AuditAffine.lean](AuditAffine.lean) checks
 the affine results directly for independently specified forbidden coordinates.
 Both audits print the actual Lean types and transitive axioms. The source tree
-contains the definitions of the original problem and 44 local dependency
-modules in the proof closure. The original task proof slots were removed.
+contains the definitions of the original problem, 44 `Task` modules, and
+four additional `Twelve` modules with their root import. The original task proof slots were removed.
 See [attribution and licensing](NOTICE.md).
 
 ## Replay
@@ -58,18 +75,18 @@ this directory:
 
 ```sh
 lake exe cache get
-bash check.sh
+bash check12.sh
 ```
 
 The cache is optional. If a prebuilt cache is unavailable, install a C/C++
 build toolchain and Node.js with npm for the upstream dependencies, then run
-`bash check.sh` to build them from source. The lockfile pins
+`bash check12.sh` to build them from source. The lockfile pins
 [Mathlib](https://github.com/leanprover-community/mathlib4/commit/5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3)
 and its transitive packages. The Lean toolchain is
 `leanprover/lean4:v4.33.0-rc1`. The project requires no benchmark runner,
 test suite, or verifier image.
 
-## Verification record
+## Earlier through-eleven verification record
 
 All 44 local modules were rebuilt from the delivered source in a fresh
 network-disabled Linux container with 2 CPUs and 8 GiB RAM. The run used
@@ -79,3 +96,49 @@ directory started empty. The build and both independent import audits exited
 with status 0. All 19 printed declarations depend on exactly `propext`,
 `Classical.choice` and `Quot.sound`, including both dimension-12 specializations.
 [Source build](evidence/source-rebuild.log) · [Actual types and axioms](evidence/caller-and-axioms.log).
+
+
+### Dimension-twelve verification record
+
+The four new `Twelve/*.lean` files, `Twelve.lean`, `Audit12.lean`, the explicit
+caller are copied unchanged from the verified dimension-twelve package.
+`check12.sh` additionally runs the explicit caller and the new affine/symmetric
+consequence caller, checking every printed axioms list. All 44 `Task/*.lean` files, the old audits, the dependency manifest,
+and the toolchain file were compared byte for byte and agree with that package.
+The new Lake configuration adds `Twelve` to the default build targets.
+No new full Lean build was run while assembling this supplement.
+
+The supplied package records a clean local build directory, 44 rebuilt `Task`
+modules plus five `Twelve` targets, and successful execution of all three audits
+(`check12: PASS`). Its additional explicit caller also exited 0. All four new
+printed theorem/caller axioms lists contain exactly `propext`, `Classical.choice`,
+and `Quot.sound`. Independent kernel replay of the four new modules and a fresh
+replay including their transitive dependencies also exited 0. These are source
+package records, not claims of a new machine reproduction:
+
+- [Clean build and audits](evidence/check12-clean-build.log)
+- [Second-directory rebuild](evidence/check12-extracted-package-build.log)
+- [Explicit caller](evidence/audit12-explicit.log)
+- [New-module kernel replay](evidence/leanchecker-twelve.log)
+- [Fresh transitive kernel replay](evidence/leanchecker-fresh.log)
+
+On 29 November 2026 the new affine-through-12 and symmetric-through-25 caller
+was compiled successfully in an isolated cached Linux container. The missing
+`Task.SameDimensionAffine` dependency chain was compiled, then
+`lake env lean Audit12Consequences.lean` exited 0. Both exported statements
+have exactly the three standard axioms. This was incremental compilation by
+the same executor, reusing the successful Twelve cache, rather than another
+clean Twelve build or an independent-person reproduction.
+[Receipt and exact stdout](evidence/affine12-symmetric25.log).
+
+From the parent `ajt/` directory, the standard-library integer replay is:
+
+```sh
+python3 -B replay_six.py
+```
+
+It checks all 152 primal and 165 dual constrained cells, the strictly positive
+corner gap, equality of all certificate literals with the Lean source, and the
+Krawtchouk table against its defining coefficient formula. This arithmetic
+replay complements the Lean proof; it is not an extra hypothesis of the theorem.
+The older `check.sh`, ordinary/marked replays, and their evidence remain available.

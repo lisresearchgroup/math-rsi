@@ -1,0 +1,66 @@
+\section{Dimension twelve and total weight six}\label{sec:twelve}
+
+In dimension eleven we marked five coordinates to retain a linear relation between them. In dimension twelve the ordinary split weights suffice once we know which small cells of the table must vanish. The key case is a vector supported on two coordinates whose image is supported on four. Along a line in this direction, six forms can change value. We arrange that at least two pairs of them forbid the same translation, leaving one of the five field elements available.
+
+\begin{lemma}[Total weight six]\label{lem:weight-six}
+Suppose every invertible matrix over $\F$ in dimensions smaller than $n$ has a solution. If $A\in\GL_n(\F)$ and some $x\ne0$ satisfies
+\[
+                       \wt(x)+\wt(Ax)\le6,
+\]
+then $A$ has a solution.
+\end{lemma}
+\begin{proof}
+Let $I=\operatorname{supp}(x)$ and $J=\operatorname{supp}(Ax)$, of sizes $s$ and $t$. Exchanging $A$ with $A^{-1}$ and $x$ with $Ax$ interchanges the two supports and preserves solvability, so assume $s\le t$. In $E=(\F^n)^*$ write $e_i(z)=z_i$ and $a_j(z)=(Az)_j$. Each family is a basis. A form $f$ in these bases is fixed if $f(x)=0$ and moving otherwise. For each moving form put $p_f=f/f(x)$, and let $\mathcal P$ be the set of these normalized forms. Our aim is to choose $y$ where all fixed forms are nonzero and the values $p_f(y)$ take at most four distinct values. Then $y+cx$ is a solution for any $c$ outside $\{-p_f(y)\}$.
+
+When $s+t\le4$, the fixed coordinate forms and the fixed row forms are two independent families on $\F^n/\langle x\rangle$. Extend each to a basis and apply the smaller-dimensional hypothesis, as in Lemma~\ref{lem:support}. Any lift of the resulting point gives the desired $y$.
+
+Now $s+t$ is five or six. Put $k=s+t-4$ and $m=\max(0,t-3)$. We shall move $m$ fixed coordinate forms into the family of fixed row forms. The choice must preserve two ranks. Write $B=A^{-1}$. We claim there is a set $M\subset I^c$ of size $m$ for which $A[J,M]$ has full column rank and $B[M,J]$ has full row rank. The empty set works for $m=0$. Otherwise
+\[
+              A[J,I^c]B[I^c,J]=I_t-A[J,I]B[I,J]
+\]
+has rank at least $t-s\ge m$, since $s\le3$. Expand a nonzero minor of order $m$ on the left by Cauchy--Binet. A nonzero summand supplies a single set $M$ with both required ranks.
+
+Let $U_1,U_2$ be the spans of the respective families
+\[
+ L_1=\{e_i:i\notin I\cup M\},\qquad
+ L_2=\{e_i:i\in M\}\cup\{a_j:j\notin J\}.
+\]
+Both are independent. For $L_2$, evaluate a putative relation at $Bu$ for all $u$ supported on $J$. The row forms in the relation vanish there, and the full row rank of $B[M,J]$ forces the coefficients on $M$ to vanish. The remaining row forms are independent. The sizes of both families are at most $n-1-k$, as the five possibilities show.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$(s,t)$ & $k$ & $m$ & $|L_1|$ & $|L_2|$\\
+\midrule
+$(1,4)$ & 1 & 1 & $n-2$ & $n-3$\\
+$(2,3)$ & 1 & 0 & $n-2$ & $n-3$\\
+$(1,5)$ & 2 & 2 & $n-3$ & $n-3$\\
+$(2,4)$ & 2 & 1 & $n-3$ & $n-3$\\
+$(3,3)$ & 2 & 0 & $n-3$ & $n-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover $U_i+\langle\mathcal P\rangle=E$ for $i=1,2$. For $U_2$ this sum contains all row forms, up to nonzero scalar factors. For $U_1$ it already contains every coordinate form outside $M$. Modulo these forms the moving rows span the remaining coordinate directions because $A[J,M]$ has column rank $m$. This is where the second rank condition enters.
+
+We can now identify $k$ pairs of normalized forms while keeping both fixed families independent. Start with $S=0$ in $E$. After $r<k$ steps, assume $\dim S=r$ and $S\cap U_i=0$ for both $i$. The images of $\mathcal P$ in $E/(U_i+S)$ cannot all coincide. If they did, $U_i+S$ and one further vector would span $E$, although their combined dimension is at most $(n-1-k)+r+1<n$. As in Lemma~\ref{lem:support}, the two quotient maps therefore separate a common pair $p,p'\in\mathcal P$. Adjoin $p-p'$ to $S$. This increases its dimension by one, preserves $S\cap U_i=0$ for both $i$, and merges two previously distinct images modulo $S$.
+
+After $k$ steps restrict all forms to the annihilator $Y=S^\perp\subset\F^n$. Each fixed family stays independent on $Y$, of dimension $n-k<n$. The lower-dimensional theorem gives $y\in Y$ where all fixed forms are nonzero. At most $s+t-k=4$ values $p_f(y)$ remain. Choosing $c$ as above gives the desired solution in the original space.
+\end{proof}
+
+For $(s,t)=(2,4)$ the original fixed families have sizes $n-2$ and $n-4$. Moving one coordinate form makes both sizes $n-3$ and permits the two identifications in the proof. In particular, a least-dimensional counterexample over $\F$ would give a graph code $C_A$ of minimum distance at least seven.
+
+\begin{proposition}\label{prop:twelve}
+Every invertible $12\times12$ matrix over $\F$ has a solution.
+\end{proposition}
+\begin{proof}
+Suppose $A$ has none. By Corollary~\ref{cor:ten} and Section~\ref{sec:marked}, the hypothesis of Lemma~\ref{lem:weight-six} holds. In the ordinary tables of Section~\ref{sec:ordinary}, $W_{12,12}=0$ and $W_{ij}=0$ for $i,j\ge1$ with $i+j\le6$. Lemma~\ref{lem:support} also gives $V_{11}=V_{12}=V_{21}=0$.
+
+Use the integer multipliers $(u,v,T)$ in \texttt{cert\_n12\_six.json} to form $P,Q,R$ as in Proposition~\ref{prop:ordinary}. The split-weight transform gives
+\[
+                    \langle W,P\rangle+\langle V,Q\rangle=2R .
+\]
+Apart from the origin and the specified zero cells, all coefficients are nonnegative. The certificate checks this on 152 entries of $P$ and 165 of $Q$ and gives
+\[
+             P_{00}+Q_{00}-R=20\,070\,228\,266\,578\,125\,000\,000>0 .
+\]
+Since $W_{00}=V_{00}=2$, the left side of the identity is at least $2(P_{00}+Q_{00})$, a contradiction. Thus $H_{12,12}>0$, and a word counted there supplies a solution for $A$.
+\end{proof}

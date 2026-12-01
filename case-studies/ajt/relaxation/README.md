@@ -1,6 +1,6 @@
 # Exact obstructions to the real double-block Delsarte relaxation
 
-There are exact rational false joint enumerators in dimensions 12 and 16. They give false enumerators in all positive multiples of these dimensions by convolution. These distributions certify that the specified real linear constraints cannot force a positive full-weight cell \(A_{n,n}\) in all dimensions. Their entries are rational formal counts.
+There are exact rational false joint enumerators for the older relaxation in dimensions 12 and 16. They give false enumerators in all positive multiples of these dimensions by convolution. These distributions certify that the specified real linear constraints cannot force a positive full-weight cell \(A_{n,n}\) in all dimensions. Their entries are rational formal counts.
 
 ## Constraints and witnesses
 
@@ -42,3 +42,33 @@ python3 verify.py --twice
 ~~~
 
 [explore.py](explore.py) and [certify.py](certify.py) record how the seeds were found. HiGHS proposed strictly feasible values in normalized coordinates. Exact rational elimination then enforced the required equalities. The verification above does not use the optimizer or floating-point arithmetic.
+
+
+## Weight-sum-six relaxation in dimensions 13 and 14
+
+The dimension-twelve theorem adds the necessary primal zero rule
+`W[i,j] = 0` for positive `i,j` with `i+j <= 6`. The old dimension-12 table
+above does not satisfy that rule (its `(2,4)` and `(3,3)` cells are positive),
+so it is compatible with the theorem rather than an obstruction to its proof.
+
+[six/witness_n13_six.json](six/witness_n13_six.json) and
+[six/witness_n14_six.json](six/witness_n14_six.json) are exact rational feasible
+witnesses for the strengthened six-system. In this normalization the two tables
+`W,V` have origin 2 and row sums `2*binom(n,i)*4^i`; equivalently, divide both
+by 2 for origin 1. The common denominator is stored in each JSON file.
+The verifier checks symmetry, nonnegativity, all row sums, the zero axes,
+`W[n,n]=0`, all positive primal cells `i+j<=6`, the dual cells
+`(1,1),(1,2),(2,1)`, and the exact relation `K W K^T = 5^n V`.
+These are rational formal tables, not AJT counterexamples or integral graph-code
+enumerators. Their feasibility shows only that these specified constraints
+alone do not extend the dimension-twelve certificate argument to 13 or 14.
+
+Run from this `relaxation/` directory, using Python's standard library only:
+
+```sh
+python3 -B six/verify.py six/witness_n13_six.json six/witness_n14_six.json
+```
+
+The witness data and verifier are copied unchanged from the verified input
+package's independent SOL-C implementation. The older `verify.py --twice`
+command remains unchanged and checks a different relaxation.

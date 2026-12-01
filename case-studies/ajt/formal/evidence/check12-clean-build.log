@@ -1,0 +1,248 @@
+2026-11-27T14:01:33Z
+empty local build dir: yes
+Lean (version 4.33.0-rc1, x86_64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)
+✔ [8689/8740] Built Task.Basic (2.8s)
+✔ [8690/8740] Built Task.PermanentApproach (12s)
+✔ [8691/8740] Built Task.PolynomialCharacters (12s)
+✔ [8692/8740] Built Task.CoverApproach (13s)
+⚠ [8693/8740] Built Task.PermanentDiagonal (16s)
+warning: Task/PermanentDiagonal.lean:247:24: This simp argument is unused:
+  diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [partialRows, Matrix.one_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Task/PermanentDiagonal.lean:247:39: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [partialRows, diagonal_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8694/8740] Built Task.WeightTransform (12s)
+⚠ [8695/8740] Built Task.BalancedRepair (14s)
+warning: Task/BalancedRepair.lean:18:0: automatically included section variable(s) unused in theorem `AlonJaegerTarsi.BalancedCover.represents_of_coeff_ne`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8696/8740] Built Task.CoverProjective (14s)
+✔ [8697/8740] Built Task.PermanentRank (17s)
+✔ [8698/8740] Built Task.PermanentSymmetric (17s)
+✔ [8699/8740] Built Task.PolynomialCertificate (16s)
+✔ [8700/8740] Built Task.MarkedNormalization (16s)
+⚠ [8701/8740] Built Task.WeightFourier (20s)
+warning: Task/WeightFourier.lean:26:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8702/8740] Built Task.CoverMinimal (25s)
+✔ [8703/8740] Built Task.DualReductions (34s)
+✔ [8704/8740] Built Task.PolynomialMarkedData (22s)
+✔ [8705/8740] Built Task.WeightTables (23s)
+✔ [8706/8740] Built Task.CoverWeightZeros (21s)
+✔ [8707/8740] Built Task.CoverSeparation (25s)
+✔ [8708/8740] Built Task.PolynomialCertificateEleven (41s)
+✔ [8709/8740] Built Task.PolynomialMarkedScore (21s)
+✔ [8710/8740] Built Twelve.OrdinarySix (44s)
+✔ [8711/8740] Built Task.PolynomialCertificateValues (45s)
+✔ [8712/8740] Built Task.MarkedFourier (20s)
+✔ [8713/8740] Built Task.CoverEssential (19s)
+✔ [8714/8740] Built Task.PermanentPrimalBox (20s)
+✔ [8715/8740] Built Task.DimensionTen (17s)
+✔ [8716/8740] Built Task.MarkedCounts (29s)
+✔ [8717/8740] Built Task.BalancedAJT (20s)
+✔ [8718/8740] Built Task.AffineReduction (17s)
+✔ [8719/8740] Built Twelve.PrimalSix (24s)
+✔ [8720/8740] Built Task.BalancedTranspose (9.5s)
+✔ [8721/8740] Built Task.MarkedSemanticFourier (14s)
+⚠ [8722/8740] Built Task.AffineIrredundance (7.3s)
+warning: Task/AffineIrredundance.lean:72:35: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, d, u]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8723/8740] Built Task.AffineBasisTools (8.4s)
+warning: Task/AffineBasisTools.lean:15:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.containsBasis`:
+  [FiniteDimensional K E]
+  [Finite E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K E] [Finite E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/AffineBasisTools.lean:24:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.extendsToBasis`:
+  [FiniteDimensional K E]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K E] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/AffineBasisTools.lean:70:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Task/AffineBasisTools.lean:63:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.addAt_ne`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/AffineBasisTools.lean:73:8: automatically included section variable(s) unused in theorem `_private.Task.AffineBasisTools.0.AlonJaegerTarsi.AffineBasisTools.addAt_sum`:
+  [FiniteDimensional K E]
+  [Finite E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K E] [Finite E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8724/8740] Built Task.PolynomialMarkedValues (187s)
+✔ [8725/8740] Built Task.MarkedCounterexample (9.9s)
+✔ [8726/8740] Built Task.PolynomialMarkedTagValues (385s)
+✔ [8727/8740] Built Task.PolynomialMarkedTags (4.1s)
+✔ [8728/8740] Built Task.PolynomialMarkedDotData (158s)
+✔ [8729/8740] Built Task.PolynomialMarkedDotValues (241s)
+✔ [8730/8740] Built Task.PolynomialMarkedDot (3.2s)
+✔ [8731/8740] Built Task.DimensionEleven (3.1s)
+✔ [8732/8740] Built Twelve.DimensionTwelveCore (4.8s)
+⚠ [8733/8740] Built Task.TransposeHalf (6.4s)
+warning: Task/TransposeHalf.lean:181:49: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8734/8740] Built Twelve.DimensionTwelve (4.1s)
+⚠ [8735/8740] Built Task.SameDimensionAffine (4.4s)
+warning: Task/SameDimensionAffine.lean:39:16: This simp argument is unused:
+  updateCol_ne hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, vecMulVec_apply, Pi.single_apply, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Task/SameDimensionAffine.lean:39:48: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, updateCol_ne hk, vecMulVec_apply, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8736/8740] Built Twelve (3.6s)
+✔ [8738/8740] Built Task.SymmetricDimensions (3.7s)
+✔ [8739/8740] Built Task (2.7s)
+Build completed successfully (8740 jobs).
+def AlonJaegerTarsi.NowhereZero.{u_1, u_2} : {α : Type u_1} → {F : Type u_2} → [Zero F] → (α → F) → Prop :=
+fun {α} {F} [Zero F] x => ∀ (i : α), x i ≠ 0
+def AlonJaegerTarsi.HasAJTVector.{u_1} : {n : ℕ} → {F : Type u_1} → [CommRing F] → Matrix (Fin n) (Fin n) F → Prop :=
+fun {n} {F} [CommRing F] A => ∃ x, AlonJaegerTarsi.NowhereZero x ∧ AlonJaegerTarsi.NowhereZero (A *ᵥ x)
+def AlonJaegerTarsi.AJTConjecture : Prop :=
+∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  5 ≤ p → ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod p)), A.det ≠ 0 → AlonJaegerTarsi.HasAJTVector A
+AlonJaegerTarsi.hasAJTVector_five_dim_eleven (A : AlonJaegerTarsi.MarkedEleven.Matrix11) (hA : det A ≠ 0) :
+  AlonJaegerTarsi.HasAJTVector A
+AlonJaegerTarsi.hasAJTVector_dim_le_eleven {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 11)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) : AlonJaegerTarsi.HasAJTVector A
+IndependentN11Audit.original_shape_all_n_le_11 (p n : ℕ) [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 11)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) :
+  ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ 0
+IndependentN11Audit.original_shape_n11 (p : ℕ) [Fact (Nat.Prime p)] (hp : 5 ≤ p) (A : Matrix (Fin 11) (Fin 11) (ZMod p))
+  (hA : A.det ≠ 0) : ∃ x, (∀ (i : Fin 11), x i ≠ 0) ∧ ∀ (i : Fin 11), ∑ j, A i j * x j ≠ 0
+IndependentN11Audit.original_shape_F5_n11 (A : Matrix (Fin 11) (Fin 11) (ZMod 5)) (hA : A.det ≠ 0) :
+  ∃ x, (∀ (i : Fin 11), x i ≠ 0) ∧ ∀ (i : Fin 11), ∑ j, A i j * x j ≠ 0
+'AlonJaegerTarsi.hasAJTVector_five_dim_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.hasAJTVector_dim_le_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN11Audit.original_shape_all_n_le_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN11Audit.original_shape_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN11Audit.original_shape_F5_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonJaegerTarsi.PermanentApproach.hasAJTVector_prime_dim_lt {n p : ℕ} [Fact (Nat.Prime p)]
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) (h : n < 2 ^ (p - 2)) : AlonJaegerTarsi.HasAJTVector A
+IndependentN11Audit.original_shape_below_power (p n : ℕ) [Fact (Nat.Prime p)] (hn : n < 2 ^ (p - 2))
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) :
+  ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ 0
+IndependentN11Audit.original_shape_n12_prime_ge_7 (p : ℕ) [Fact (Nat.Prime p)] (hp : 7 ≤ p)
+  (A : Matrix (Fin 12) (Fin 12) (ZMod p)) (hA : A.det ≠ 0) :
+  ∃ x, (∀ (i : Fin 12), x i ≠ 0) ∧ ∀ (i : Fin 12), ∑ j, A i j * x j ≠ 0
+'AlonJaegerTarsi.PermanentApproach.hasAJTVector_prime_dim_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN11Audit.original_shape_below_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN11Audit.original_shape_n12_prime_ge_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AlonJaegerTarsi.AffineBasisTools.AtDim.{u_5} : (K : Type u_5) → [Field K] → ℕ → Prop :=
+fun K [Field K] d => ∀ (M : Matrix (Fin d) (Fin d) K), M.det ≠ 0 → AffineAJT M
+def AlonJaegerTarsi.AffineReduction.AffineAJT.{u_1} : {K : Type u_1} →
+  [Field K] → {n : ℕ} → Matrix (Fin n) (Fin n) K → Prop :=
+fun {K} [Field K] {n} A => ∀ (b : Fin n → K), ∃ x, NowhereZero x ∧ NowhereZero (A *ᵥ x + b)
+def SolSameDimensionAudit.RawHomogeneous : {p n : ℕ} → Matrix (Fin n) (Fin n) (ZMod p) → Prop :=
+fun {p n} A => ∃ x, (∀ (j : Fin n), x j ≠ 0) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ 0
+def SolSameDimensionAudit.RawAffine : {p n : ℕ} → Matrix (Fin n) (Fin n) (ZMod p) → Prop :=
+fun {p n} A => ∀ (a b : Fin n → ZMod p), ∃ x, (∀ (j : Fin n), x j ≠ a j) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ b i
+AlonJaegerTarsi.AffineReduction.affine_of_same_dimension.{u_1} {K : Type u_1} [Field K] [Fintype K]
+  (hq : 2 < Fintype.card K) {n : ℕ} (hom : ∀ (M : Matrix (Fin n) (Fin n) K), M.det ≠ 0 → HasAJTVector M) : AtDim K n
+AlonJaegerTarsi.AffineReduction.affine_prime_dim_le_eleven {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 11) :
+  AtDim (ZMod p) n
+AlonJaegerTarsi.AffineReduction.symmetric_affine_dim_le_twenty_three {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p)
+  (hn : n ≤ 23) (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) (hs : A.IsSymm) : AffineAJT A
+AlonJaegerTarsi.TransposeHalf.affine_or_transpose {p n k : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p)
+  (hsmall : ∀ d ≤ k, AtDim (ZMod p) d) (hn : n ≤ 2 * k + 1) (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) :
+  AffineAJT A ∨ AffineAJT Aᵀ
+AlonJaegerTarsi.TransposeHalf.affine_symmetricLift_iff.{u_1} {K : Type u_1} [Field K] {d : ℕ}
+  (A : Matrix (Fin d) (Fin d) K) : AffineAJT (symmetricLift A) ↔ AffineAJT A ∧ AffineAJT Aᵀ
+AlonJaegerTarsi.TransposeHalf.symmetric_dimensions_iff {p k : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) :
+  (∀ d ≤ 2 * k + 1, ∀ (A : Matrix (Fin d) (Fin d) (ZMod p)), A.det ≠ 0 → A.IsSymm → AffineAJT A) ↔
+    ∀ d ≤ k, AtDim (ZMod p) d
+SolSameDimensionAudit.raw_same_dimension_iff {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) :
+  (∀ (A : Matrix (Fin n) (Fin n) (ZMod p)), A.det ≠ 0 → SolSameDimensionAudit.RawHomogeneous A) ↔
+    ∀ (A : Matrix (Fin n) (Fin n) (ZMod p)), A.det ≠ 0 → SolSameDimensionAudit.RawAffine A
+SolSameDimensionAudit.raw_affine_eleven {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 11)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) (a b : Fin n → ZMod p) :
+  ∃ x, (∀ (j : Fin n), x j ≠ a j) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ b i
+SolSameDimensionAudit.raw_symmetric_affine_twenty_three {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 23)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) (hs : ∀ (i j : Fin n), A i j = A j i) (a b : Fin n → ZMod p) :
+  ∃ x, (∀ (j : Fin n), x j ≠ a j) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ b i
+SolSameDimensionAudit.raw_least_symmetric_affine_failure {p r : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p)
+  (below : ∀ d < r, ∀ (A : Matrix (Fin d) (Fin d) (ZMod p)), A.det ≠ 0 → SolSameDimensionAudit.RawHomogeneous A)
+  (bad : ∃ A, A.det ≠ 0 ∧ ¬SolSameDimensionAudit.RawHomogeneous A) :
+  (∀ d < r + r, ∀ (S : Matrix (Fin d) (Fin d) (ZMod p)), S.det ≠ 0 → S.IsSymm → SolSameDimensionAudit.RawAffine S) ∧
+    ∃ S, S.det ≠ 0 ∧ S.IsSymm ∧ ¬SolSameDimensionAudit.RawAffine S
+'AlonJaegerTarsi.AffineReduction.affine_of_same_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.AffineReduction.affine_prime_dim_le_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.AffineReduction.symmetric_affine_dim_le_twenty_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlonJaegerTarsi.TransposeHalf.affine_or_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.TransposeHalf.affine_symmetricLift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.TransposeHalf.symmetric_dimensions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolSameDimensionAudit.raw_same_dimension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolSameDimensionAudit.raw_affine_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolSameDimensionAudit.raw_symmetric_affine_twenty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolSameDimensionAudit.raw_least_symmetric_affine_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SolSameDimensionAudit.raw_affine_twelve_prime_ge_seven {p : ℕ} [Fact (Nat.Prime p)] (hp : 7 ≤ p)
+  (A : Matrix (Fin 12) (Fin 12) (ZMod p)) (hA : A.det ≠ 0) (a b : Fin 12 → ZMod p) :
+  ∃ x, (∀ (j : Fin 12), x j ≠ a j) ∧ ∀ (i : Fin 12), ∑ j, A i j * x j ≠ b i
+'SolSameDimensionAudit.raw_affine_twelve_prime_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AlonJaegerTarsi.NowhereZero.{u_1, u_2} : {α : Type u_1} → {F : Type u_2} → [Zero F] → (α → F) → Prop :=
+fun {α} {F} [Zero F] x => ∀ (i : α), x i ≠ 0
+def AlonJaegerTarsi.HasAJTVector.{u_1} : {n : ℕ} → {F : Type u_1} → [CommRing F] → Matrix (Fin n) (Fin n) F → Prop :=
+fun {n} {F} [CommRing F] A => ∃ x, AlonJaegerTarsi.NowhereZero x ∧ AlonJaegerTarsi.NowhereZero (A *ᵥ x)
+AlonJaegerTarsi.hasAJTVector_five_dim_twelve (A : Matrix (Fin 12) (Fin 12) (ZMod 5)) (hA : A.det ≠ 0) :
+  AlonJaegerTarsi.HasAJTVector A
+AlonJaegerTarsi.hasAJTVector_dim_le_twelve {p n : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 12)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) : AlonJaegerTarsi.HasAJTVector A
+IndependentN12Audit.original_shape_all_n_le_12 (p n : ℕ) [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hn : n ≤ 12)
+  (A : Matrix (Fin n) (Fin n) (ZMod p)) (hA : A.det ≠ 0) :
+  ∃ x, (∀ (i : Fin n), x i ≠ 0) ∧ ∀ (i : Fin n), ∑ j, A i j * x j ≠ 0
+IndependentN12Audit.original_shape_F5_n12 (A : Matrix (Fin 12) (Fin 12) (ZMod 5)) (hA : A.det ≠ 0) :
+  ∃ x, (∀ (i : Fin 12), x i ≠ 0) ∧ ∀ (i : Fin 12), ∑ j, A i j * x j ≠ 0
+'AlonJaegerTarsi.hasAJTVector_five_dim_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonJaegerTarsi.hasAJTVector_dim_le_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN12Audit.original_shape_F5_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentN12Audit.original_shape_all_n_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+check12: PASS
+
+real	14m51.935s
+user	19m6.920s
+sys	1m28.718s
+CHECK12_EXIT=0
