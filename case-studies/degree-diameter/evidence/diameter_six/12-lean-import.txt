@@ -1,0 +1,15 @@
+D12Record.record364392 :
+  Fintype.card D12Record.Vertex = 364392 ∧
+    364272 < Fintype.card D12Record.Vertex ∧
+      (∀ (u : D12Record.Vertex), D12Record.recordGraph.degree u = 12) ∧
+        DegreeDiameter.Portfolio.DiameterAtMost D12Record.recordGraph 6 ∧
+          ¬DegreeDiameter.Portfolio.DiameterAtMost D12Record.recordGraph 5
+'D12Record.record364392' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m3.729s
+user	0m1.265s
+sys	0m2.281s

@@ -1,0 +1,2 @@
+PASS vertices 77458 edges 348561 min_degree 9 max_degree 9 roots [0,77458) ordered_closed_pairs 5999741764 distinct_unordered_pairs 2999832153 cpu 1.09519
+exact_six 64 0 path 64 37964 33281 74826 37441 37451 0

@@ -1,0 +1,11 @@
+D9Record.record77458 :
+  Fintype.card D9Record.Vertex = 77458 ∧
+    77418 < Fintype.card D9Record.Vertex ∧
+      (∀ (u : D9Record.Vertex), D9Record.recordGraph.degree u = 9) ∧
+        DegreeDiameter.Portfolio.DiameterAtMost D9Record.recordGraph 6 ∧
+          ¬DegreeDiameter.Portfolio.DiameterAtMost D9Record.recordGraph 5
+'D9Record.record77458' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+
+real	0m3.839s
+user	0m1.288s
+sys	0m2.167s

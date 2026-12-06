@@ -1,0 +1,12 @@
+Removed-edge original radius-two neighborhood 97884 size 226
+Removed-edge original radius-two neighborhood 1427758 size 226
+Removed-edge original radius-two neighborhood 1088116 size 226
+Removed-edge original radius-two neighborhood 1418397 size 226
+Literal match 1428363 vertices 10692046 edges, true degree counts 13:9307 14:22739 15:1396317 changed endpoints 36
+844 affected original roots all reach 1428363 vertices within 6. Checked ordered pairs 1205538372
+New root eccentricities 6 6. Distance 6 shortest actual route 1428361 13246 1253338 1094983 1323864 1070485 1428362
+CPU 4.39134
+
+real	0m4.627s
+user	0m5.773s
+sys	0m0.529s
