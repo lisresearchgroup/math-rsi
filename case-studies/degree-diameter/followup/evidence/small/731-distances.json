@@ -1,0 +1,19 @@
+{
+  "vertices": 731,
+  "edges": 3977,
+  "degrees": {
+    "9": 3,
+    "10": 81,
+    "11": 647
+  },
+  "bfs_roots": 731,
+  "max_degree": 11,
+  "diameter": 3,
+  "unordered_distinct_pairs": 266815,
+  "pairs_by_distance": {
+    "1": 3977,
+    "2": 31203,
+    "3": 231635
+  },
+  "pairs_beyond_three": 0
+}

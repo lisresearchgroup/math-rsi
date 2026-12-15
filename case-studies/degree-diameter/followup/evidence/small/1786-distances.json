@@ -1,0 +1,21 @@
+{
+  "vertices": 1786,
+  "edges": 8037,
+  "simple_undirected": true,
+  "degrees": {
+    "9": 1786
+  },
+  "diameter": 4,
+  "source_1700_recipe_exactly_matches_literal": true,
+  "all_bfs_roots": 1786,
+  "unordered_pairs": 1594005,
+  "unordered_pairs_by_distance": {
+    "1": 8037,
+    "2": 61589,
+    "3": 431567,
+    "4": 1092812
+  },
+  "eccentricities": {
+    "4": 1786
+  }
+}

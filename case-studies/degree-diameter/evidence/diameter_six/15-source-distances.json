@@ -1,0 +1,31 @@
+{
+  "source_order": 1428361,
+  "source_edges": 10692016,
+  "simple_undirected": true,
+  "degree_maximum": 15,
+  "diameter": 6,
+  "core_same_coordinate_count": 4,
+  "all_177156_core_points_to_all_177156_lines_within_5_pairs": 31384248336,
+  "cross_matching_exception_pairs_by_block_pair": {
+    "01": 0,
+    "02": 297528,
+    "03": 0,
+    "12": 297528,
+    "13": 297528,
+    "23": 0
+  },
+  "tail_only_misses_verified_in_actual_source": 170982,
+  "all_unordered_distinct_pairs": 1020106858980,
+  "all_ordered_pairs_with_diagonal": 2040215146321,
+  "unordered_categories": {
+    "same_core": 251073278064,
+    "different_core_same_color": 376610980032,
+    "different_core_opposite_color_matching_walk": 376610087448,
+    "different_core_opposite_color_literal_witness": 892584,
+    "core_and_tail": 15749877024,
+    "tail_inside_tail": 61572846,
+    "tail_literal_witness": 170982
+  },
+  "pairs_beyond_six": 0,
+  "maximum_for_degree_15_diameter_5": 620566
+}

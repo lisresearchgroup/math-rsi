@@ -1,0 +1,5 @@
+n=364392 m=2186352 min_degree=12 max_degree=12 diameter=6
+root_shards=17 covered_root_interval=[0,364392)
+ordered_with_diagonal=132781529664 distinct_unordered=66390582636
+cpu_seconds_total=62.01717 cpu_seconds_max_shard=4.03303
+exact_six 1 0 path 1 25379 159516 142500 65604 153643 0

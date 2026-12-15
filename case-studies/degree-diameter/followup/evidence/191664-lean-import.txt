@@ -1,0 +1,34 @@
+D11D6Batch.record191664 : Fintype.card D11D6Batch.Vertex = 191664 ∧
+  191658 < Fintype.card D11D6Batch.Vertex ∧
+    191656 < Fintype.card D11D6Batch.Vertex ∧
+      (∀ (u : D11D6Batch.Vertex), D11D6Batch.actualGraph.degree u ≤ 11) ∧
+        D11D6Batch.actualGraph.degree (D11D6Batch.newRoot 5) = 11 ∧
+          D11D6Batch.actualGraph.Connected ∧ D11D6Batch.actualGraph.diam = 6
+D11D6Batch.allPairs : ∀ (x y : D11D6Batch.Vertex), D11D6Batch.ActualNear 6 x y
+D11D6Batch.allAddedEdges : ∀ (i : Fin 164),
+  D11D6Batch.actualGraph.Adj (D11D6Batch.additionStart i) (D11D6Batch.additionTarget i)
+D11D6Batch.newPairsLandmark : ∀ (i j : Fin 6), D11D6Batch.ActualNear 6 (D11D6Batch.newRoot i) (D11D6Batch.newRoot j)
+'D11D6Batch.preserveOld' depends on axioms: [propext]
+'D11D6Batch.allAddedEdges' depends on axioms: [propext]
+'D11D6Batch.graph_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D11D6Batch.lastRootDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D11D6Batch.newPairsLandmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D11D6Batch.oldPairs' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root0Check' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root1Check' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root2Check' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root3Check' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root4Check' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root5CheckA' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root5CheckB' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.root5Rows' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.allPairs' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'D11D6Batch.record191664' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m4.781s
+user	0m2.028s
+sys	0m2.484s

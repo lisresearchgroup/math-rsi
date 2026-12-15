@@ -1,0 +1,1 @@
+{"n": 191664, "edges": 1046642, "degree_counts": {"10": 15020, "11": 176644}, "maximum_degree": 11, "diameter": 6, "all_roots": 191664, "ordered_pairs_including_diagonal": 36735088896, "unordered_distinct_pairs": 18367448616, "pairs_beyond_six": 0, "pair_at_distance_six": [191663, 0]}

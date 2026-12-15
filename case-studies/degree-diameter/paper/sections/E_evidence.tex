@@ -1,0 +1,13 @@
+\section{Computational checks and Lean proofs}
+\label{app:evidence}
+
+\paragraph{Diameter three.}
+For each affine graph, we checked the matrices for the two orientations of every edge and the directions they carry. At degree 20, for each of the 3,300 ordered pairs of equal or nonadjacent controller vertices we checked a three-step walk whose three displacement directions are independent. For the 300 directed edges we checked that the detours reach the entire destination fiber. The corresponding counts at degree 54 are 5,616 ordered pairs and 468 directed edges. \Cref{thm:affine} extends these checks to every starting coordinate.
+
+For each generalized quadrangle, we checked the point--line incidences, the unique projection of a point onto a line that does not contain it, and the spread and ovoid conditions used by that construction. Independent checks compared the graph edges and degrees with the geometric construction. For the 6,160-vertex graph we also searched from every vertex. For the larger instances the path proofs cover the old pairs, and the distance checks cover the newly added vertices.
+
+\paragraph{Diameters four and five.}
+For the 2,567-vertex graph, searches from every vertex reached the whole graph within four steps. For the 37,632-vertex graph, we independently rebuilt the final core, to which \cref{lem:hexagon} applies. We checked distances from each of the 160 vertices outside the original core and from the new vertex. Each search reached all 37,632 vertices within five steps. For the 42,433-vertex graph, an earlier check had established the distance bound from every vertex of the 42,377-vertex graph. The next 25 insertions and the final 31 each preserved all old edges. At each step the distance check from the new vertex included every vertex added earlier (\cref{lem:insertion}).
+
+\paragraph{Lean proofs.}
+The Lean library formalizes vertex insertion, copying a fixed neighborhood, and the short paths used in the geometric constructions. The proofs for individual affine and geometric graphs also specify the finite inputs and establish order, maximum degree and diameter for those inputs. The two diameter-five results in \cref{prop:37632,prop:42433} have independent computational checks. Their Lean proofs were incomplete at the November catalog date. For the degree-11 graph, a remaining step is to identify the 37,471-vertex core formally with the graph defined by its geometric data. At degree 12, the diameter bound for the 42,402-vertex starting graph still needs a Lean proof.

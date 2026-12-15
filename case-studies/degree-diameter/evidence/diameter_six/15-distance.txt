@@ -1,0 +1,1 @@
+vertices 1428363 edges 10692046 maximum_degree 15 removes 2 adds 32 affected_old_roots 844 old_pairs_over6 0 new_root_ecc 6 new_root_over6 0 new_roots_checked 2

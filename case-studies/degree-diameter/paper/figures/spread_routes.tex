@@ -1,0 +1,15 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[ddnode,draw=ddorange] (fi) at(0, 0) {$F_i $};
+\node[ddnode] (a) at(1.8, 0) {$(a,K)$};
+\node[ddnode] (b) at(3.9, 0) {$(b,K)$};
+\node[ddnode,draw=ddorange] (fj) at(5.7, 0) {$F_j $};
+\draw[semithick] (fi)--(a)node[midway,above=3mm]{$a\in S_i $};
+\draw[semithick] (a)--(b)node[midway,above=3mm]{$a,b\in K$};
+\draw[semithick] (b)--(fj)node[midway,above=3mm]{$b\in S_j $};
+\node[align=center,text width=6.6cm]at(2.85,-1){Each flag supplies one unused degree.\\Each spread line groups exactly $\delta $ flags.};
+\end{tikzpicture}
+\caption{A three-edge route between two new fillers. Projection provides collinear points on the two disjoint spread lines. The two middle vertices are flags of the same connector line, so their cross-incidence edge already belongs to the old graph.}
+\label{fig:spread-route}
+\end{figure}

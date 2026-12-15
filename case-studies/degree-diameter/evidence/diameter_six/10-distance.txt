@@ -1,0 +1,13 @@
+PASS vertices 137235 edges 686175 min_degree 10 max_degree 10 roots [0,24576) ordered_closed_pairs 3372687360 cpu 0.887234
+exact_six 1 0 path 1 1917 133886 72160 121488 69139 0
+PASS vertices 137235 edges 686175 min_degree 10 max_degree 10 roots [24576,49152) ordered_closed_pairs 3372687360 cpu 0.915086
+exact_six 24576 0 path 24576 46325 91131 43154 86363 54374 0
+PASS vertices 137235 edges 686175 min_degree 10 max_degree 10 roots [49152,73728) ordered_closed_pairs 3372687360 cpu 0.893485
+exact_six 49154 0 path 49154 65251 73511 89478 33664 79010 0
+PASS vertices 137235 edges 686175 min_degree 10 max_degree 10 roots [73728,98304) ordered_closed_pairs 3372687360 cpu 0.896397
+exact_six 73729 0 path 73729 7899 38703 43154 86363 54374 0
+PASS vertices 137235 edges 686175 min_degree 10 max_degree 10 roots [98304,122880) ordered_closed_pairs 3372687360 cpu 0.89805
+exact_six 98304 0 path 98304 13701 83124 11958 85706 26054 0
+PASS vertices 137235 edges 686175 min_degree 10 max_degree 10 roots [122880,137235) ordered_closed_pairs 1970008425 cpu 0.598556
+exact_six 122880 0 path 122880 5337 25184 83366 128649 79010 0
+verified root scope 137235 unordered pairs 9416653995

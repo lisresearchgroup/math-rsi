@@ -1,0 +1,21 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+ ddstage/.style={ddnode,text width=4.65cm,minimum height=12mm},
+ ddstep/.style={ddnode,text width=4.65cm,minimum height=11mm},
+ node distance=5mm]
+\node[ddstage] (aff) {\textbf{1. Affine construction}\\Controller + field coordinates};
+\node[ddstage,right=5mm of aff] (gq) {\textbf{2. Geometric augmentation}\\$7{,}242$ vertices at degree 25};
+\node[ddstage,right=5mm of gq] (ins) {\textbf{3. Insertion and repair}\\Existing graph};
+\node[ddstep,below=5mm of aff] (aroute) {Compatible edge maps\\Three-step coverage};
+\node[ddstep,below=5mm of gq] (groute) {Copy 289 neighborhoods\\Omit 17 of the proposed edges};
+\node[ddstep,below=5mm of ins] (iroute) {Choose new neighbors\\Preserve or repair paths};
+\node[ddstep,below=5mm of aroute] (aresult) {Diameter-three graphs\\Neighborhood cloning};
+\node[ddstep,below=5mm of groute] (gresult) {Add one more vertex\\$7{,}532$ vertices at degree 26};
+\node[ddstep,below=5mm of iroute] (iresult) {Verified extensions\\Diameter-five instances};
+\foreach \a/\b in {aff/aroute,aroute/aresult,gq/groute,groute/gresult,ins/iroute,iroute/iresult}
+ \draw[ddarrow] (\a)--(\b);
+\end{tikzpicture}
+\caption{Each column traces a construction from its starting graph to its outcome. In the middle example, copying the same 289 neighborhoods in full gives $7{,}531$ vertices at degree 26. See \cref{tab:main-results}.}
+\label{fig:construction-map}
+\end{figure*}

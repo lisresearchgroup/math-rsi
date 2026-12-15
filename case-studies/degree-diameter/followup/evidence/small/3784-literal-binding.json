@@ -1,0 +1,7 @@
+{
+  "vertices": 3784,
+  "undirected_edges": 20779,
+  "maximum_degree": 11,
+  "reciprocal_port_entries": 41624,
+  "compiled_data_source_matches_literal": true
+}

@@ -1,0 +1,61 @@
+\section{Insertion and repair at larger diameters}
+\label{sec:higher}
+
+We seek to enlarge an existing graph while preserving its maximum degree bound $\Delta$ and diameter bound $D$. If we keep the old edges, it suffices to choose at most $\Delta$ neighbors with room for an extra edge so that every old vertex lies within $D-1$ steps of one of them. The new vertex then reaches the whole graph in at most $D$ steps. When we change old edges as well, we use pairs still farther than $D$ apart to guide the repair.
+
+This approach gives two constructions at diameter five. Both starting graphs contain a large subgraph, the \emph{core}, whose geometry provides short paths \citep{rajiv2026folds}. For $(\Delta,D)=(12,5)$, we first choose neighbors that cover the core within four steps, then complete the neighborhood to reach any vertices still uncovered. We insert 31 vertices this way, keeping every old edge and reaching 42,433 vertices. For $(\Delta,D)=(11,5)$, we add one vertex. Pairs still six steps apart guide both the choice of its neighbors and the changes to core edges. We verify the five-step bound for all pairs in the resulting 37,632-vertex graph.
+
+\subsection{Inserting one vertex}
+In a sequence of insertions, the graph $G$ in the following lemma includes all vertices added in earlier steps.
+
+\begin{lemma}[Current-graph insertion]
+\label{lem:insertion}
+Let $G$ have maximum degree at most $\Delta $ and diameter at most $D$. Suppose $S\subseteq V(G)$ satisfies
+\begin{equation}
+ \begin{gathered}
+ |S|\leq\Delta,\qquad \deg_G(s)<\Delta\quad(s\in S),\\
+ \bigcup_{s\in S}B_{D-1}^{G}(s)=V(G).
+ \end{gathered}
+ \label{eq:insertion}
+\end{equation}
+Adjoining one vertex $z $ with neighborhood exactly $S$ preserves both bounds.
+\end{lemma}
+\begin{proof}
+The new vertex has degree $|S|$, and only vertices in $S$ gain an edge. Any old vertex can be reached from $z$ by first visiting $S$ and then taking at most $D-1$ further steps. All old paths remain.
+\end{proof}
+
+\subsection{Degree 12: 31 insertions with all old edges retained}
+When the structure of the starting graph helps us cover a large part of it with a few neighbors, we can use the remaining edges to reach the vertices they miss. For the first insertion, we used the geometry of the core to choose eleven vertices with room for another edge (\cref{app:h9-core}). Every old vertex except eleven outside the core was within four steps of at least one of the chosen vertices. For each of the eleven still out of reach, we listed the vertices within four steps that could take another edge. We chose a vertex common to all eleven lists as the twelfth neighbor, completing the insertion by \cref{lem:insertion}. \Cref{app:d12-chain} links all 31 neighborhoods.
+
+\begin{proposition}[Degree-12 extension]
+\label{prop:42433}
+The insertion sequence gives a graph on 42433 vertices with 246309 edges, maximum degree 12, and diameter exactly five.
+\end{proposition}
+\begin{proof}
+Start with the 42402-vertex graph $G_0$ of maximum degree 12 and diameter five. Let $G_i$ be the graph after $i$ insertions and $S_i$ the twelve distinct neighbors chosen at the next step. For each $i=0,\ldots,30$, an independent reconstruction checked that each chosen neighbor had degree at most 11 in $G_i$. A search from the new vertex in $G_{i+1}$ reached every vertex in at most five steps, which verifies
+\begin{equation}
+ \bigcup_{s\in S_i}B_4^{G_i}(s)=V(G_i).
+ \label{eq:d12-prefix}
+\end{equation}
+This includes vertices added at earlier steps. Applying \cref{lem:insertion} 31 times gives diameter at most five and adds $31\cdot12=372$ edges to the original 245937. Since $42433>M(12,4)=17569$, the diameter is five.
+\end{proof}
+
+Our graph has 42,433 vertices, 81 more than the 42,352 listed for $(12,5)$ in Comellas's degree--diameter table on November 17, 2026 (\cref{tab:headline}).
+
+\input{tables/numerical_comparisons}
+
+\subsection{Degree 11: repairing old paths while adding a vertex}
+We began with a 37,631-vertex graph of diameter five and sought to add one vertex $z$. As in the degree-12 construction, we first looked for neighbors that together reached the core within four steps. Here we could also change edges inside the core. Its geometric construction allows several ways to connect the same 37,471 vertices, each keeping them within five steps of one another \citep[Lemma~3.1]{rajiv2026folds}. The 160 vertices outside the core kept all their old edges, but their routes through the core could change.
+
+We chose a first arrangement of the core edges together with ten neighbors for $z$. Seven pairs were then six steps apart. Four lay entirely outside the core among the old vertices, and three involved $z$. For one of the four old pairs, the only edge from $z$ that could shorten the route would end at a vertex already of degree eleven. We kept the ten neighbors and switched to another allowed arrangement of core edges. All four old pairs were then within five steps. We then found an old vertex with room for another edge that was within four steps of all three remaining targets. Joining $z$ to it brought all three within reach. \Cref{app:d11-repair} gives the two arrangements and the choice of the last neighbor.
+
+\begin{proposition}[Degree-11 joint repair]
+\label{prop:37632}
+The resulting graph has 37632 vertices and 205366 edges, maximum degree 11, and diameter exactly five.
+\end{proposition}
+\begin{proof}
+We independently rebuilt the final graph and checked its edges. The graph is simple, has 205,366 edges and has maximum degree eleven. The rebuilt core has exactly the edges specified by \cref{eq:core-edges}, so \cref{lem:hexagon} gives a path of length at most five between every two core vertices. Every other pair has an endpoint among the 160 old vertices outside the core or at $z$. A breadth-first search from each of these 161 vertices reached the entire graph within five steps. Since $37{,}632>M(11,4)=12{,}222$, the diameter is exactly five.
+\end{proof}
+
+\subsection{The historical degree-10, diameter-four construction}
+Starting from a public 2557-vertex graph, we removed edges to free degree at their endpoints, inserted vertices, and repaired short paths where necessary. In the final step we removed five disjoint edges and joined a new vertex to their ten endpoints. This gave a 10-regular graph on 2567 vertices with 12835 edges. Searches from every vertex verified diameter at most four, and $2567>M(10,3)=911$ gives equality. The graph exceeded the entry of 2566 on November 4, 2026. The November 17 table lists 2614. \Cref{app:d10-edits} illustrates the last step and links the full sequence of edge changes.

@@ -1,0 +1,39 @@
+\section{Introduction and main results}
+\label{sec:introduction}
+
+How many vertices can a graph have if each vertex has at most $\Delta$ neighbors and every two vertices are at most $D$ steps apart? The largest possible order of a finite simple undirected graph with these bounds is denoted by $N(\Delta,D)$. Each explicit construction gives a lower bound. The question arises in extremal graph theory and in the design of communication networks, where the degree limits the number of links at each node and the diameter bounds the number of hops between nodes \citep{miller2013moore,lakhotia2024polar}.
+
+Adding a vertex to a large graph poses two problems at once. Its neighbors must bring the rest of the graph within reach, and each neighbor must have room for one more edge. If we remove an edge to make room, we must also account for the old paths that used it. \Cref{fig:construction-map} traces each construction from top to bottom. The left column builds a graph from finite-field edge maps, the middle column copies neighborhoods and redirects selected new edges, and the right column inserts vertices and repairs affected paths. \Cref{tab:main-results} lists representative graph orders for all three.
+
+\input{figures/construction_map}
+\input{tables/main_results_overview}
+
+\paragraph{Affine-line constructions.}
+We start with a small \emph{controller graph} and replace each of its vertices by a copy of $\F_q^3$, called a fiber. The controller determines which fibers can be joined. Along each controller edge, a finite-field map specifies the neighbors of a given vertex in the next fiber. To prove the diameter bound, fix a starting coordinate and ask which coordinates we can reach in three steps. If the two controller vertices coincide or are nonadjacent, we choose a three-edge walk in the controller. Along that walk the three scalar choices move the endpoint in three independent directions, so every coordinate in the target fiber is reachable. For adjacent controller vertices, varying the scalar choices along each of several short controller walks gives an affine plane of endpoints. Together the planes cover the target fiber (\cref{thm:affine}).
+
+With one set of maps per graph, we meet both tests and the inverse relations on reverse edges. This gives a 20-regular graph on $3{,}840$ vertices and a 54-regular graph on $56{,}862$ vertices. The first uses the 60-vertex controller of \citet{bhakar2026graphs} with different fibers and maps. The affine coordinates also identify whole sets of neighborhoods we can copy. An integer allocation on the controller determines which sets can be copied together within the degree bound (\cref{prop:transverse}).
+
+\paragraph{Enlarging a geometric graph.}
+Consider a diameter-three graph on $7{,}242$ vertices, each of degree 25. We obtain it from Delorme's graph on pairs of points and lines \citep{delorme1985bipartite} by adding 17 vertices according to a rule already used in the published degree-15 and degree-16 examples \citep{comellas2026archive}. Raising the degree bound to 26 gives each vertex room for one more edge. We can choose 17 points and 17 lines whose $17\times17=289$ pairs give vertices no two of which share a neighbor (\cref{prop:ovoid-pack}). For each selected vertex, add a copy joined to all its original neighbors. Each old vertex gains at most one edge, giving $7{,}531$ vertices in all.
+
+We can fit one more vertex at the same degree bound. Among the edges proposed for the copies, exactly one ends at each of the 17 vertices added earlier. We leave out those proposed edges and join a single new vertex to the 17 earlier vertices. For each omitted edge there is still a two-step path between its endpoints. \Cref{thm:reallocation} proves the diameter bound for the whole graph, including the new vertex. We thus obtain $7{,}532$ vertices at degree 26.
+
+With $k$ copies per selected vertex, the same argument gives $k$ more vertices than copying the same neighborhoods in full at the same degree bound. Applying it to the degree-25 and degree-81 starting graphs gives
+\begin{equation}
+ \begin{aligned}
+ N(25+k,3)&\geq7242+290k,\\
+ N(81+k,3)&\geq342290+4226k
+ \qquad(k\geq1).
+ \end{aligned}
+ \label{eq:intro-family}
+\end{equation}
+
+\paragraph{Vertex insertion and route repair.}
+At diameter five we start from the geometric cores of \citet{rajiv2026folds}. To insert a vertex while retaining all old edges, we choose at most $\Delta$ neighbors of degree below $\Delta$. Their radius-four balls must cover the current graph (\cref{lem:insertion}). At degree 12 we can do this 31 times. At degree 11 our construction changes some core edges as well. We choose the changes together with the neighbors of the new vertex, then verify the distance bound for the rebuilt core and from every vertex outside it, including the new vertex. The resulting bounds are
+\begin{equation}
+ N(11,5)\geq37632,\qquad N(12,5)\geq42433.
+ \label{eq:headline}
+\end{equation}
+\Cref{prop:37632,prop:42433} establish the two bounds. Compared with the entries of $37{,}631$ and $42{,}352$ in Comellas's table on November~17, 2026, the gains are 1 and 81 vertices, respectively \citep{comellas2026table}.
+
+The November catalog covers 44 parameter pairs, 39 of them at diameter three. The family formulas also cover multiplicities beyond the stored examples. \Cref{tab:headline} gives the numerical comparisons, including the historical diameter-four result. The appendices give the construction parameters and the scope of the verification (\cref{app:evidence}). \Cref{app:followup} reports subsequent constructions separately.

@@ -1,0 +1,20 @@
+{
+  "vertices": 3784,
+  "edges": 20779,
+  "degrees": {
+    "10": 66,
+    "11": 3718
+  },
+  "bfs_roots": 3784,
+  "max_degree": 11,
+  "diameter": 4,
+  "unordered_distinct_pairs": 7157436,
+  "pairs_by_distance": {
+    "1": 20779,
+    "2": 200608,
+    "3": 1819869,
+    "4": 5116180
+  },
+  "pairs_beyond_four": 0,
+  "input": "EXACT_POOL_independent_payments_3784.edges"
+}

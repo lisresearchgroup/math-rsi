@@ -1,0 +1,22 @@
+6 December 2026. Offline replay of the five diameter-six constructions.
+
+Each graph was regenerated from its public source adjacency and its saved
+construction choices. The sorted output edge list matched the entire
+archived final edge list byte for byte.
+
+Maximum degree    Vertices      Matching edges      Exact diameter
+             8      40,640             162,560                   6
+             9      77,458             348,561                   6
+            10     137,235             686,175                   6
+            12     364,392           2,186,352                   6
+            15   1,428,363          10,692,046                   6
+
+The independent distance checker ran from every vertex of the first four
+graphs. The degree-15 source verifier regenerated its complete source
+certificate. The independent final checker compared every edge, checked
+the 844 affected old roots and both new vertices, and found the latter at
+distance six from each other. All five checks passed.
+
+The five Lean import receipts in this directory come from the November
+research runs. The 6 December checks above used the public constructors
+and independent C++ distance verifiers.

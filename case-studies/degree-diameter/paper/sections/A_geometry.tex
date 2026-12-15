@@ -1,0 +1,78 @@
+\section{Coordinates for the generalized-quadrangle constructions}
+\label{app:geometry}
+
+\Cref{sec:geometry} constructs graphs from a generalized quadrangle and a collection of disjoint lines covering all its points (a spread). Here we give the points and lines for the five examples in \cref{tab:gq}. For the graphs enlarged by copying neighborhoods we also specify the sets of points used to choose the centers.
+
+\subsection{Coordinate fields and the trace}
+For $q=4,7,8$, we describe the coordinates using the field $\F_q$ and its quadratic extension $K=\F_{q^2}$. We use the following choices of generators:
+\begin{align*}
+ \F_4&=\F_2[\omega]/(\omega^2+\omega+1),&
+ \F_{16}&=\F_4[\beta]/(\beta^2+\beta+\omega),\\
+ \F_7&=\mathbb Z/7\mathbb Z,&
+ \F_{49}&=\F_7[\beta]/(\beta^2-3),\\
+ \F_8&=\F_2[\alpha]/(\alpha^3+\alpha+1),&
+ \F_{64}&=\F_8[\beta]/(\beta^2+\beta+1).
+\end{align*}
+Each element of $K$ has the form $a+b\beta$ with $a,b\in\F_q$. The trace $\Tr_{K/\F_q}(y)=y+y^q$ takes values in $\F_q$. We use it below to test whether two points lie on a common line. For $q=4,8$, conjugation sends $\beta$ to $\beta+1$, so the trace of $a+b\beta$ is $b$. For $q=7$, it sends $\beta$ to $-\beta$, giving trace $2a$.
+
+\subsection{The quadrangles of orders $(4,4)$, $(7,7)$, and $(8,8)$}
+Regard $K^2$ as a four-dimensional vector space over $\F_q$. Define
+\begin{equation}
+ B((u,v),(u',v'))=\Tr_{K/\F_q}(uv'-vu').
+ \label{eq:symplectic-form}
+\end{equation}
+A point is a nonzero vector up to multiplication by a nonzero scalar in $\F_q$. A line consists of the projective points in a two-dimensional $\F_q$-subspace on which $B$ vanishes. Thus two distinct points $p,x$ share a line exactly when $B(p,x)=0$.
+
+The form $B$ is alternating and nondegenerate. Each line contains $q+1$ points. The lines through $p$ correspond to the one-dimensional subspaces of $p^\perp/p$, so there are also $q+1$ of them. If $p$ lies outside a line $L$, the restriction of $B(p,\cdot)$ to $L$ is nonzero because $L^\perp=L$. Its kernel is one-dimensional and gives the unique point on $L$ collinear with $p$. These are the axioms of $\GQ(q,q)$.
+
+We choose the spread by slope. Its members are the projective lines defined by the subspaces
+\begin{equation}
+ S_m=\{(u,mu):u\in K\}\quad(m\in K),\qquad
+ S_\infty=\{(0,v):v\in K\}.
+ \label{eq:slope-spread}
+\end{equation}
+On each subspace the expression $uv'-vu'$ vanishes. Every point with $u\ne0$ belongs to exactly one $S_m$, with $m=v/u$, and every point with $u=0$ belongs to $S_\infty$. For $q=4$, the sixteen slopes in $\F_{16}$ and the line $S_\infty$ give the seventeen spread lines of the degree-25 example. With $q=7$ and $8$ the same rule gives the degree-64 and degree-81 examples.
+
+\subsection{The quadrangles of orders $(3,5)$ and $(7,9)$}
+For degree 24, take the 64 points $(a,b,c)\in\F_4^3$. Fixing $b,c$ and letting $a$ vary gives sixteen disjoint lines covering all the points. These are our spread. For each point $x=(a,b,c)$ and each direction $[d_1:d_2]\in\PG(1,4)$ we also take the line
+\begin{equation}
+ \{x+t(bd_2+cd_1,d_1,d_2):t\in\F_4\}.
+ \label{eq:derived4-lines}
+\end{equation}
+Starting at another point on this line leaves its direction unchanged, since the first component changes by $t(d_1d_2+d_2d_1)=0$. These lines account for $64\cdot5/4=80$ further lines. Each of the 96 lines has four points and each point lies on six lines. For all 5,760 pairs consisting of a point and a line that does not contain it, an incidence check gives exactly one point on the line collinear with the given point.
+
+For degree 80, start with $\GQ(8,8)$ and write $(u,v)=(x_0+\beta x_1,x_2+\beta x_3)$. The alternating form becomes
+\[
+ B(x,y)=x_0y_3+x_1y_2+x_1y_3+y_0x_3+y_1x_2+y_1x_3.
+\]
+Fix $P=(0,0,1,1)$, for which $B(P,x)=x_0$. Keep the 512 points that can be normalized to $x_0=1$. Each of the 576 original lines not through $P$ contributes eight points. Add the 64 lines
+\begin{equation}
+ H(a,b)=\{(1,a,b+t,t):t\in\F_8\},\qquad a,b\in\F_8.
+ \label{eq:derived8-lines}
+\end{equation}
+The resulting 640 lines have eight points each, with ten lines through every point. An incidence check gives a unique projection for all 322,560 nonincident point--line pairs. To obtain the spread, restrict the 64 finite-slope lines in \cref{eq:slope-spread} to the points with $x_0=1$. Every retained point still has a unique finite slope.
+
+\subsection{Choosing points for neighborhood copying}
+A partial ovoid is a set of points meeting each line at most once. An ovoid meets each line exactly once. In \cref{prop:ovoid-pack}, we pair each selected point with every spread line to obtain the centers whose neighborhoods we copy.
+
+For $q=4$, take coordinates $(u,v)=(x_0+\beta x_1,x_2+\beta x_3)$ and the quadratic form
+\begin{equation}
+ Q(x)=x_0^2+x_0x_3+\omega x_3^2+x_1(x_2+x_3).
+ \label{eq:ovoid4}
+\end{equation}
+Its polar form $Q(x+y)-Q(x)-Q(y)$ equals $B(x,y)$. To count its zeros, set $r=x_1$, $s=x_2+x_3$, $a=x_0$, and $b=x_3$. The binary form $A(a,b)=a^2+ab+\omega b^2$ vanishes only at $(0,0)$ because $z^2+z+\omega$ has no root in $\F_4$. The equation $A(a,b)+rs=0$ has six nonzero solutions in $(r,s)$ when $a=b=0$ and three solutions for each of the 15 remaining pairs $(a,b)$. This gives 51 nonzero vectors. Each projective point accounts for three of them, giving 17 points.
+
+If two of these points lay on a line, $Q$ would vanish throughout their two-dimensional span $W$. Choose a nonzero vector of $W$ with $r=0$. It has $A(a,b)=0$ and hence $a=b=0$, so it lies on the $s$-axis. Every vector of $W$ is orthogonal to it, forcing $r=0$ throughout $W$. Then $A(a,b)=0$ throughout $W$, putting all of $W$ on the $s$-axis, a contradiction. The 17 points therefore meet $17\cdot5=85$ different lines, all the lines of this quadrangle. Together with the 17 spread lines they give the 289 copying centers at degree 26.
+
+For $q=8$, let $N(y)=yy^8$ be the norm from $\F_{64}$ to $\F_8$, and put $c=N(a+b\beta)=a^2+ab+b^2$. Take
+\begin{equation}
+ \{X(a,b)=(1,a,b+c,c):a,b\in\F_8\}\cup\{P\}.
+ \label{eq:ovoid8}
+\end{equation}
+For distinct parameter pairs,
+\[
+ B(X(a,b),X(a',b'))=N((a+a')+(b+b')\beta)\ne0,
+\]
+and $B(P,X(a,b))=1$. The resulting 65 pairwise noncollinear points meet $65\cdot9=585$ different lines, all the lines of $\GQ(8,8)$. In the derived quadrangle the 64 points $X(a,b)$ remain. Each retained original line still meets them once, and each new $H(a,b)$ contains $X(a,b)$ at $t=N(a+b\beta)$.
+
+For $q=7$, a 33-point partial ovoid was reported by \citet[Table~5, p.~140]{cimrakova2007clique}. For the set used here, the \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/source/research/ddp/two_successful_methods_20261101/retained_edge_transfer/opposite_gq77_spread64/published_partial_ovoid33/ACTUAL_POINTS.json}{33 coordinate vectors} satisfy $B(x,y)\ne0$ for all $\binom{33}{2}=528$ pairs. Pairing these points with the 50 spread lines gives the 1,650 centers in \cref{eq:q7-family}.

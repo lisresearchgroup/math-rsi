@@ -1,0 +1,14 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\node[ddnode] (pair) at (0,0) {Where are the two vertices in the final graph?};
+\node[ddnode,draw=ddgreen,text width=5.6cm] (core) at (-3.2,-1.9)
+  {Both in the core\\The geometric path theorem gives a route of at most five steps.};
+\node[ddnode,draw=ddorange,text width=5.6cm] (other) at (3.2,-1.9)
+  {At least one outside the core\\Search from that vertex. There are 160 old vertices outside the core and one new one.};
+\draw[ddarrow] (pair.south west) -- (core.north);
+\draw[ddarrow] (pair.south east) -- (other.north);
+\end{tikzpicture}
+\caption{The diameter proof for the 37,632-vertex graph. The theorem applies to the rebuilt core. Searches from the 161 vertices outside it cover every remaining pair.}
+\label{fig:joint-repair}
+\end{figure}

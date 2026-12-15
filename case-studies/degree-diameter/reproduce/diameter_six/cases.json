@@ -1,0 +1,37 @@
+{
+  "8": {
+    "source_file": "deg8_diam6_n40637.txt.xz",
+    "source_url": "https://zenodo.org/api/records/24478282/files/deg8_diam6_n40637.txt.xz/content",
+    "table_order": 40637,
+    "order": 40640,
+    "edges": 162560
+  },
+  "9": {
+    "source_file": "deg9_diam6_n77418_adjlist.txt",
+    "source_url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/adjacencies/adjD6/deg9_diam6_n77418_adjlist.txt",
+    "table_order": 77418,
+    "order": 77458,
+    "edges": 348561
+  },
+  "10": {
+    "source_file": "deg10_diam6_n137234.txt.xz",
+    "source_url": "https://zenodo.org/api/records/24478282/files/deg10_diam6_n137234.txt.xz/content",
+    "table_order": 137234,
+    "order": 137235,
+    "edges": 686175
+  },
+  "12": {
+    "source_file": "deg12_diam6_n364272.txt.xz",
+    "source_url": "https://zenodo.org/api/records/24478282/files/deg12_diam6_n364272.txt.xz/content",
+    "table_order": 364272,
+    "order": 364392,
+    "edges": 2186352
+  },
+  "15": {
+    "source_file": "deg15_diam6_n1428361.txt.xz",
+    "source_url": "https://zenodo.org/api/records/23691325/files/deg15_diam6_n1428361.txt.xz/content",
+    "table_order": 1428361,
+    "order": 1428363,
+    "edges": 10692046
+  }
+}

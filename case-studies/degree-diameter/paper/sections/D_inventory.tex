@@ -1,0 +1,46 @@
+\section{Graph orders by degree and diameter}
+\label{app:inventory}
+
+For each of the 44 parameter pairs, \cref{tab:inventory} gives the largest graph in our catalog on November 17, 2026. Several degrees are covered by the same construction. The formulas in \cref{eq:f9-clones,eq:q7-family,eq:hub-families} also give graphs for every multiplicity in their stated ranges.
+
+In the last column, ``Recorded'' means that the catalog contains a completed Lean proof for the graph in that row. ``Open'' means that the catalog has no completed Lean proof for that graph. The catalog includes intermediate graphs and has completed Lean proofs for 49 of its 195 graph versions. \Cref{app:evidence} describes the mathematical and computational checks.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{0.94}
+\begin{longtable}{rrrrp{0.36\textwidth}l}
+\caption{Largest graph in our catalog for each degree and diameter, November 17, 2026.}\label{tab:inventory}\\
+\toprule
+$\Delta $&$D$&Vertices&Edges&Construction family&Lean proof\\
+\midrule
+\endfirsthead
+\toprule
+$\Delta $&$D$&Vertices&Edges&Construction family&Lean proof\\
+\midrule
+\endhead
+\input{tables/all_results}
+\end{longtable}
+\endgroup
+
+\subsection{Comparison with published diameter-three constructions}
+
+At degree caps 24, 25, 64 and 80, the largest diameter-three graphs we found in our November 17, 2026 comparison have 6,160, 7,242, 160,050 and 327,744 vertices, respectively. The last row gives these four constructions. Each of the preceding rows gives the largest order we obtained from the corresponding published formula over the parameter choices we examined, with the required field orders and congruences.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Construction family & $\Delta\leq24$ & $\Delta\leq25$ & $\Delta\leq64$ & $\Delta\leq80$\\
+\midrule
+Opposite-GQ, unfilled &6144&7225&160000&327680\\
+PolarStar, IQ factor &4368&4914&79506&148962\\
+PolarStar, Paley factor &3991&4641&77613&151739\\
+Folded source with absolute-point replication &1560&1625&65600&82000\\
+Delorme's 12-position construction with replication &1632&1700&65792&82240\\
+Specified polarity products with replication &3120&3250&22035&164000\\
+\midrule
+Spread-augmented explicit instances &6160&7242&160050&327744\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formulas are due to \citet{delorme1985bipartite,delorme1985grands,lakhotia2024polar,isham2026kronecker}. Published examples at degrees 15 and 16 already use the spread augmentation in the last row (\cref{sec:background}).

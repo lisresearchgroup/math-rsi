@@ -1,0 +1,183 @@
+\section{Affine-line constructions of diameter three}
+\label{sec:affine}
+
+Start with a small graph $C$, the \emph{controller}. Replace each vertex $u$ by a group of vertices $(u,x)$, one for each triple $x\in\F_q^3$ over the finite field $\F_q$. This group is the \emph{fiber} over $u$. The controller tells us which fibers to join. How should we join their vertices so that any two vertices in the full graph are at most three steps apart?
+
+\subsection{Edges and path images}
+Suppose $C$ is simple and $r$-regular. At each vertex number the incident edges from $0$ to $r-1$. These numbers are the \emph{ports}. A directed edge (or \emph{dart}) $e=(u,p)$ leaves $u$ at port $p$ and reaches $v=C[u,p]$. Its reverse $\bar e$ leaves $v$ at port $\bar p$, with $\bar{\bar p}=p$. Give each port a nonzero direction $\ell_p\in\F_q^3$ and each dart an invertible matrix $T_e\in\GL(3,q)$.
+
+To find the neighbors of $(u,x)$ over $v$, apply $T_e$ to $x$, then take all $q$ points on the line through $T_ex$ in direction $\ell_{\bar p}$. The edge rule is
+\begin{equation}
+ (u,x)\sim\bigl(v,T_ex+t\ell_{\bar p}\bigr)
+ \qquad(t\in\F_q).
+ \label{eq:affine-edge}
+\end{equation}
+The reverse rule must also connect each of these neighbors back to $(u,x)$. For this we require
+\begin{equation}
+ T_{\bar e}=T_e^{-1},\qquad T_e\ell_p=\ell_{\bar p}.
+ \label{eq:affine-inverse}
+\end{equation}
+Under these conditions the reverse step with scalar $-t$ undoes the forward step with scalar $t$. The graph is therefore undirected. Each vertex has $q$ distinct neighbors in each of $r$ distinct fibers. Since $C$ is simple, the full graph is simple and $rq$-regular, of order $|V(C)|q^3$.
+
+Fix a starting coordinate $x$ and a three-edge walk in the controller. Which points in the final fiber can this walk reach? With successive ports $p_1,p_2,p_3$ and edge maps $T_1,T_2,T_3$, three applications of \cref{eq:affine-edge} give
+\begin{equation}
+ \begin{aligned}
+ y={}&T_3T_2T_1x + t_1T_3T_2\ell_{\bar p_1}\\
+     &+ t_2T_3\ell_{\bar p_2}+t_3\ell_{\bar p_3}.
+ \end{aligned}
+ \label{eq:path-image}
+\end{equation}
+The first step's displacement passes through two more matrices, which is why $t_1$ has coefficient $T_3T_2\ell_{\bar p_1}$. The second displacement passes through $T_3$ alone. If the three resulting directions are independent, they form a basis of $\F_q^3$, so every target $y$ determines a unique choice of the three scalars. Changing $x$ changes only the constant term. We use this test for controller vertices that coincide or are nonadjacent.
+
+Now suppose $e:u\to v$ is a controller edge with ports $p,\bar p$. Crossing $e$ from $(u,x)$ reaches the line through $T_ex$ in direction $\ell_{\bar p}$. A route of length at most three can spend two more steps on a detour. We can take that detour at either end of $e$.
+
+For a detour at $u$, take port $i\ne p$ to $w=C[u,i]$ and return along its reverse. By \cref{eq:affine-inverse}, varying the return scalar lets us come back to any coordinate $x+a\ell_i$ in the fiber over $u$. We then cross $e$ and land at $T_e(x+a\ell_i)+b\ell_{\bar p}$. For a detour at $v$, cross $e$ first, landing at $T_ex+b\ell_{\bar p}$. Taking port $j\ne\bar p$ to $w'=C[v,j]$ and returning adds $a\ell_j$ there. For a target coordinate $y$ over $v$, write $z=y-T_ex$ for the displacement we need. With $a,b\in\F_q$, each walk gives a formula for $z$.
+\begin{equation}
+ \begin{aligned}
+ u\to w\to u\to v &\qquad z=aT_e\ell_i+b\ell_{\bar p},\\
+ u\to v\to w'\to v &\qquad z=a\ell_j+b\ell_{\bar p}.
+ \end{aligned}
+ \label{eq:pencil}
+\end{equation}
+For a fixed edge $e$, list the coordinate triples given by the first row as we vary $i,a,b$, and by the second as we vary $j,a,b$. If the two lists together contain all $q^3$ triples, we can reach any target $y$ from any starting coordinate $x$. An entry for $y-T_ex$ gives a port and two scalars. Its row tells us whether to take the detour before or after crossing. The same lists work for every $x$ because the right-hand sides of \cref{eq:pencil} depend only on the edge and those choices.
+
+\begin{theorem}[A test for diameter at most three]
+\label{thm:affine}
+Assume \cref{eq:affine-inverse} and the following two conditions.
+\begin{enumerate}
+\item For each ordered pair of equal or nonadjacent controller vertices, some three-step walk between them has three independent directions in \cref{eq:path-image}.
+\item For each directed controller edge, every triple in $\F_q^3$ occurs in at least one row of \cref{eq:pencil} for some allowed detour port and scalars $a,b$.
+\end{enumerate}
+Then \cref{eq:affine-edge} defines a simple $rq$-regular graph of order $|V(C)|q^3$ and diameter at most three.
+\end{theorem}
+\begin{proof}
+Take two vertices $(u,x)$ and $(v,y)$. If $u=v$ or $u$ and $v$ are nonadjacent, the three independent directions form a basis. Thus we can solve \cref{eq:path-image} for scalars that take $x$ to $y$. If $u$ and $v$ are adjacent, choose a detour that gives $y-T_ex$ in \cref{eq:pencil} for $e:u\to v$. In both cases the walk takes at most three steps. The order and degree follow from the edge rule as above.
+\end{proof}
+
+\subsection{The 3840-vertex graph}
+Take $q=4$, with $\F_4=\F_2[\omega]/(\omega^2+\omega+1)$, and the 60-vertex five-port controller from Bhakar's published 1620-vertex construction \citep{bhakar2026graphs}. We inherit the controller, while replacing its fiber and edge maps. The five directions are
+\begin{equation}
+ \begin{aligned}
+ &(0,0,1),\ (1,0,0),\ (1,1,1),\\
+ &(1,\omega,\omega+1),\ (1,\omega+1,\omega).
+ \end{aligned}
+ \label{eq:f4-directions}
+\end{equation}
+The reverse ports are $(1, 0, 3, 2, 4)$. Vertices have labels
+\begin{equation}
+ 64u+x_0+4x_1+16x_2.
+ \label{eq:f4-label}
+\end{equation}
+The field elements $0, 1,\omega,\omega+1$ have codes $0, 1, 2, 3$; these are field codes, not residues modulo 4.
+
+Each of the 150 controller edges uses a matrix $T_e$ in one direction and its inverse in the other. We used a SAT solver to choose all 150 matrices together. With those matrices fixed, we applied the two tests in \cref{thm:affine} to verify that any two vertices in the resulting graph are at most three steps apart.
+
+For example, start at coordinate $(1,0,0)$ in fiber 0 and follow the controller walk $0\to6\to26\to5$. The scalar choices reach four distinct coordinates in fiber 6, then 16 in fiber 26, and finally all 64 in fiber 5.
+
+We now check all ordered pairs of controller vertices. For each of the 60 starting vertices, the destination can be the starting vertex itself, one of its five neighbors, or one of the remaining $60-1-5=54$ vertices. For each of the $60(1+54)=3300$ pairs with equal or nonadjacent endpoints, the certificate gives a three-step walk. To check that its three directions in \cref{eq:path-image} are independent, we apply $T_3^{-1}$ to all three and verify that
+\begin{equation}
+ \det\bigl(T_2\ell_{\bar p_1},\ell_{\bar p_2},\ell_{p_3}\bigr)\neq0.
+ \label{eq:central-rank}
+\end{equation}
+There are $60\cdot5=300$ ordered adjacent pairs, one for each choice of a starting vertex and a neighbor. On the edge $0\to6$, detours before crossing give 52 distinct triples in \cref{eq:pencil}. Detours after crossing also give 52. The two lists have 40 triples in common, so together they reach
+\begin{equation}
+ 52+52-40=64
+\end{equation}
+distinct targets from any starting coordinate. On every directed edge, the two lists together contain all $4^3=64$ triples. This accounts for the adjacent pairs and completes the check for all $60^2$ ordered fiber pairs in \cref{thm:affine}.
+
+\begin{corollary}
+\label{cor:3840}
+There is a 20-regular graph on 3840 vertices with diameter exactly three.
+\end{corollary}
+\begin{proof}
+By \cref{thm:affine}, every pair of vertices is at distance at most three. Going from fiber 0 to fiber 5 takes at least three steps because their controller vertices are nonadjacent and have no common neighbor.
+\end{proof}
+
+\subsection{The 56862-vertex graph}
+We use the same edge rule as for the 3840-vertex graph. The new controller has three blocks of 26 vertices and six ports at each vertex. We take $q=9$, so each of the 78 fibers contains $9^3=729$ vertices. Each vertex has nine neighbors in each of six adjacent fibers, giving degree $6\cdot9=54$ and a total of $78\cdot729=56862$ vertices. \Cref{app:affine} gives the controller and the six port directions.
+
+All directed edges draw on the same eight $3\times3$ matrices, arranged in four inverse pairs. For a three-step walk, fix its middle edge. There are five choices for the preceding edge and five for the following edge that avoid immediately retracing a step. For each of the eight matrices on the middle edge, we checked \cref{eq:central-rank} for all $5\cdot5=25$ choices, giving 200 determinant checks.
+
+From each starting controller vertex there are six adjacent destinations. For each of the $78(78-6)=5616$ ordered pairs with equal or nonadjacent endpoints, the route data give a three-step walk that passes the rank test. For each of the $78\cdot6=468$ ordered adjacent pairs, detours before crossing give 369 distinct triples in \cref{eq:pencil}, as do detours after crossing. The two lists have nine triples in common, so together they cover all
+\begin{equation}
+ 369+369-9=729
+\end{equation}
+coordinate triples. Thus \cref{thm:affine} gives diameter at most three. Fibers 0 and 1 require three steps because their controller vertices are nonadjacent and have no common neighbor.
+
+\begin{corollary}
+\label{cor:56862}
+There is a 54-regular diameter-three graph on $78\cdot9^3=56862$ vertices.
+\end{corollary}
+
+\subsection{Copying neighborhoods in the affine graphs}
+\label{sec:augmentation}
+
+Start with a graph $G$ and keep all its vertices and edges. To make a \emph{copy} of a vertex $v$, add a new vertex $v'$ and join it to exactly the neighbors of $v$ in the original graph. We call $v$ the \emph{center} of this copy and write $N_G(v)$ for its original set of neighbors. Every copy uses this original neighbor list, even when we copy the same vertex several times. In particular, two copies are never joined to each other.
+
+\begin{lemma}[Copying a vertex's original neighbors]
+\label{lem:cloning}
+Suppose every vertex of $G$ has a neighbor and any two vertices are at most $D$ steps apart, where $D\geq3$. For each vertex $v$, choose how many copies to add and call this number $m_v$ (possibly zero). In the enlarged graph $G^+$, any two vertices are still at most $D$ steps apart. The number of vertices and the degree of each original vertex $x$ are
+\begin{align}
+ |V(G^+)|&=|V(G)|+\sum_v m_v,\\
+ \deg_{G^+}(x)&=\deg_G(x)+\sum_{v\in N_G(x)}m_v
+ \quad(x\in V(G)). \label{eq:clone-load}
+\end{align}
+Each copy has the same degree as its center had in $G$. Distances between original vertices are unchanged.
+\end{lemma}
+\begin{proof}
+Each copy adds one vertex. An original vertex $x$ gains one edge each time one of its neighbors is copied. This gives both counts above.
+
+First consider a copy $v'$ and an original vertex $x$. If $x\ne v$, take a shortest path from $v$ to $x$ in $G$. Its first step goes to a neighbor of $v$, so we can start at $v'$ and follow the same path from that neighbor onward. To reach $v$ itself, go from $v'$ to any neighbor of $v$ and then to $v$.
+
+Next consider two distinct copies $v'$ and $w'$. If their centers are the same vertex, both copies can reach any one of its neighbors, so they are two steps apart. If the centers $v$ and $w$ are adjacent, use the three-step path $v'\to w\to v\to w'$. If the centers are distinct and nonadjacent, a shortest path from $v$ to $w$ has at least one vertex between them. Keep the vertices in between and replace the endpoints by $v'$ and $w'$. The first and last edges still exist because each copy is joined to its center's original neighbors. In all three cases the distance is at most $D$.
+
+Finally, take two original vertices. Any route between them that passes through a copy uses two edges of the form $a\to v'\to b$. Both $a$ and $b$ were neighbors of $v$ in $G$, so we can go $a\to v\to b$ in the same number of steps. Replacing every copy this way gives a route in $G$ of the same length. All original routes are still available in $G^+$, so the distance is the same in both graphs.
+\end{proof}
+
+Starting from the 20-regular graph on 3840 vertices, we obtain graphs of diameter three at degree bounds 21, 22, and 23 by choosing which vertices to copy. There is a simple limit on how many copies we can add. If the original graph has $n$ vertices of degree $d$ and we allow degree $d+k$, each original vertex can receive at most $k$ new edges. Each copy uses one such edge at each of $d$ original vertices. Thus
+\begin{equation}
+ d\sum_v m_v\leq nk.
+ \label{eq:total-clone-capacity}
+\end{equation}
+We must also respect the limit at each vertex. For instance, at degree 21 an original vertex can receive only one new edge, so two vertices with a common neighbor cannot both be copied.
+
+We make two choices. First, within a fiber, we select 16 of its 64 vertices to copy as a block. Let $f(x)=x_0+x_1+\omega x_2$. Take all four values for each of $x_1,x_2$ and set $x_0=x_1+\omega x_2$. This gives exactly the 16 addresses satisfying $f(x)=0$. For each selected vertex $u$, we add a copy $u'$ with exactly the same four neighbors as $u$ in each of the five neighboring fibers. Thus $N_{G^+}(u')=N_G(u)$. To see why this choice of 16 vertices spreads the new edges evenly, fix a vertex in an adjacent fiber. Its four neighbors in the chosen fiber have addresses $x+t\ell$, where $t$ ranges over $\F_4$. On the five possible directions $\ell$ in \cref{eq:f4-directions}, the values of $f(\ell)$ are $\omega,1,\omega,\omega,1$. All are nonzero, so $f(x+t\ell)=f(x)+t f(\ell)$ is zero for exactly one $t$. Thus exactly one of those four neighbors is selected. Copying all 16 chosen vertices adds just one edge at each vertex of every adjacent fiber.
+
+Second, we choose which of the 60 fibers supply a block. At degree 21, each fiber can have at most one selected neighbor in the controller. At degree 22 it can have at most two. The following proposition gives the counting rule when a block can also be copied several times.
+
+\begin{proposition}[Copying a block of vertices in a fiber]
+\label{prop:transverse}
+Let $G$ have an $r$-regular controller $C$ and fibers $F_a$ with coordinates in $\F_q^h$, joined by the rule in \cref{eq:affine-edge}. In each fiber choose a linear function $f_a$ nonzero on every incoming port direction. Copy each vertex in $H_a=\{x:f_a(x)=0\}$ exactly $r_a$ times as in \cref{lem:cloning}, where $r_a$ is a nonnegative integer. The maximum degree is at most $rq+k$ exactly when
+\begin{equation}
+ \sum_{a\sim b}r_a\leq k\qquad(b\in V(C)).
+ \label{eq:controller-load}
+\end{equation}
+If $G$ has diameter at most $D$, where $D\geq3$, so does the enlarged graph. Its number of vertices is
+\begin{equation}
+ |V(C)|q^h+q^{h-1}\sum_a r_a.
+ \label{eq:transverse-order}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a copy $u'$ of $u\in F_a$, the copy rule gives it exactly the neighbors $N_G(u)\cap F_b$ in every adjacent fiber $F_b$. These sets partition $N_G(u)$, so $N_{G^+}(u')=N_G(u)$ and $u'$ has degree $rq$.
+
+Now fix an original vertex $v\in F_b$. In each adjacent fiber $F_a$, its neighbors have coordinates $z+t\ell$. Exactly one lies in $H_a$, since $f_a(z+t\ell)=0$ has the unique solution $t=-f_a(z)/f_a(\ell)$. The same block $H_a$ works for every $b\sim a$. Thus $v$ gains exactly $\sum_{a\sim b}r_a$ neighbors, proving \cref{eq:controller-load}. Each block has $q^{h-1}$ points because one coordinate is fixed by the others. This gives \cref{eq:transverse-order}, and \cref{lem:cloning} gives the diameter bound.
+\end{proof}
+
+For the 3840-vertex graph, an integer program found nine fibers satisfying \cref{eq:controller-load} at degree 21 and 22 fibers at degree 22 (\cref{app:affine}). Combining the selections counts repeated blocks twice and raises each original degree by at most $1+2=3$. Each block adds 16 vertices, so
+\begin{equation}
+ \begin{aligned}
+ N(21,3)&\geq3840+9\cdot16=3984,\\
+ N(22,3)&\geq3840+22\cdot16=4192,\\
+ N(23,3)&\geq3840+31\cdot16=4336.
+ \end{aligned}
+ \label{eq:f4-clones}
+\end{equation}
+For degree 24 we use the 6144-vertex geometric graph in \cref{tab:gq}, since copying on the 3840-vertex source gives at most 4608 vertices by \cref{eq:total-clone-capacity}.
+
+In the 56862-vertex graph, 810 centers have pairwise disjoint neighborhoods. For any integer $k\geq0$, copying each center $k$ times raises each original degree by at most $k$, so \cref{lem:cloning} gives
+\begin{equation}
+ N(54+k,3)\geq56862+810k\qquad(k\geq0).
+ \label{eq:f9-clones}
+\end{equation}
+We separately generated and verified the instances $k=1,\ldots,5$.

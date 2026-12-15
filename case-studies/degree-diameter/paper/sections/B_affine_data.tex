@@ -1,0 +1,37 @@
+\section{Controllers and edge maps for the affine constructions}
+\label{app:affine}
+
+\Cref{sec:affine} defines adjacency once the controller and its edge maps have been chosen. We give the two controllers explicitly and describe how the matrices and route data certify diameter three.
+
+\subsection{The degree-20 controller and its edge maps}
+Write a controller vertex as $(i,j)$, with block $i\in\{0,1,2\}$ and position $j\in\mathbb Z/20\mathbb Z$. Bhakar's five-port controller \citep{bhakar2026graphs} has two pairs of mutually inverse steps and a matching. The first forward step sends $(i,j)$ to $(\rho(i),j+\alpha_i)$, where $\rho$ fixes block 0 and interchanges blocks 1 and 2, and $(\alpha_0,\alpha_1,\alpha_2)=(6,3,12)$. The second forward step goes to $(i+1\bmod 3,j)$. Their reverse steps undo these moves. The matching pairs $(0,j)$ with $(1,j+1)$ and $(2,j)$ with $(2,j+10)$. Ports are numbered in the order forward, reverse for the first step, forward, reverse for the second, then matching.
+
+Index the five directions in \cref{eq:f4-directions}, in order, by $\infty,0,1,\omega,\omega+1$. For a finite index $t$, the direction is $(1,t,t^2)$, while the direction at $\infty$ is $(0,0,1)$. Each of the following matrices takes its indexed direction to $(1,0,0)$:
+\[
+ H_t=\begin{pmatrix}1&0&0\\t&1&0\\0&t&1\end{pmatrix},\qquad
+ H_\infty=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}.
+\]
+On a directed edge leaving at port $p$ and arriving at port $r$, first apply $H_p$, keep the first coordinate, and apply the chosen invertible matrix $Q_e$ to the last two coordinates. Returning to the coordinates at port $r$ gives the edge map
+\begin{equation}
+ T_e=H_r^{-1}\operatorname{diag}(1,Q_e)H_p.
+ \label{eq:projective-matrix}
+\end{equation}
+The reverse edge uses $T_e^{-1}$, including on matching edges, where the port number is the same at both ends. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/late_graphs/materials/research/ddp/two_successful_methods_20261101/f4_c60_edge_projective/PARAMETERS.json}{degree-20 construction data} give the matrix choices for all 150 edges.
+
+For each of the 3,300 ordered pairs of equal or nonadjacent controller vertices, a sequence of three port numbers specifies a walk to the target. Its three displacement directions pass the determinant test in \cref{eq:central-rank}. For each of the 300 directed edges, use coordinates in which the arrival direction is the first coordinate axis. In either row of \cref{eq:pencil}, the scalar $b$ sets that coordinate freely once $a$ is chosen. A detour port contributes all scalar multiples of one vector in the other two coordinates. Together the ports at the two ends give all five directions in $\F_4^2$, so the detours reach every target in the adjacent fiber.
+
+To enlarge the graph we copy the sixteen addresses satisfying $x_0+x_1+\omega x_2=0$ in each selected fiber. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/late_graphs/materials/research/ddp/two_successful_methods_20261101/retained_edge_transfer/f4_c60_plane_blocks/RECIPE_d21.json}{degree-21 selection} contains nine fibers, with at most one selected neighbor at any controller vertex. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/late_graphs/materials/research/ddp/two_successful_methods_20261101/retained_edge_transfer/f4_c60_plane_blocks/RECIPE_d22.json}{degree-22 selection} contains 22 fibers, with at most two selected neighbors. At degree 23 we take both selections, copying twice in the two fibers common to them. The number of selected blocks, counting repetitions, is $9+22=31$, and every controller vertex receives at most $1+2=3$ contributions in \cref{eq:controller-load}.
+
+\subsection{The degree-54 controller and its eight edge matrices}
+Use the same three blocks with $j\in\mathbb Z/26\mathbb Z$. For the first forward step, use the same $\rho$ with shifts $(2,6,17)$. The second forward step still cycles the blocks with no shift. The first matching pairs $(0,j)$ with $(1,j+5)$ and $(2,j)$ with $(2,j+13)$. A second matching pairs $(0,j)$ with $(2,j+10)$ and $(1,j)$ with $(1,j+13)$. The two matchings occupy ports 4 and 5. These six ports determine all neighbors of the 78 controller vertices.
+
+Write $\F_9=\F_3[\omega]/(\omega^2+1)$. In field notation the six port directions are
+\[
+ (0,0,1),\quad (1,0,0),\quad (1,1,1),\quad (1,2,1),\quad
+ (1,\omega,2),\quad(1,2\omega,2).
+\]
+Four matrices and their inverses give all eight edge maps. Each forward step uses its assigned matrix, and the reverse step uses the inverse. For each matching we orient edges from the smaller controller label $26i+j$ to the larger one, use the matching's forward matrix in that direction, and use its inverse on the return. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/late_graphs/materials/research/ddp/two_successful_methods_20261101/affine_field_conditions/r6_schreier78_controller/f9_degree54/PARAMETERS.json}{degree-54 construction data} give these matrices, using the integer $a+3b$ to encode the field element $a+b\omega$, $a,b\in\{0,1,2\}$.
+
+For a three-step walk, fix the middle edge. At either end five choices avoid immediately retracing an edge. The determinant in \cref{eq:central-rank} is nonzero for all $5\cdot5=25$ choices for each of the eight middle-edge matrices. To find the walks themselves, we can add the same offset to all positions $j$ in the controller. There are $3\cdot78=234$ pairs with starting position zero, one representative for each translation class. Of these, 18 have adjacent endpoints. A three-step walk is specified for each of the remaining 216 classes, giving $216\cdot26=5,616$ ordered pairs. The middle-edge matrix is read at the translated edge, so this count only uses translation of controller walks. For adjacent pairs the detours give all ten directions in $\F_9^2$ on each of the $18\cdot26=468$ directed edges.
+
+For the extension in \cref{eq:f9-clones}, we select ten controller vertices with pairwise disjoint sets of controller neighbors. In each selected fiber we use the 81 centers with $x_2=(1+\omega)x_0$. This plane meets every incoming line of neighbors in exactly one point, as in \cref{prop:transverse}. A target fiber can receive copies from at most one selected fiber. Within that fiber its individual vertices each receive at most one new edge per round. Hence all $10\cdot81=810$ centers have disjoint neighborhoods.

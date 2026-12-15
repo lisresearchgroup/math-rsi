@@ -1,0 +1,29 @@
+\section{Background and related constructions}
+\label{sec:background}
+
+All graphs are finite, simple, and undirected. In a connected graph $G$, we write $\dist_G(u,v)$ for the length of a shortest path between $u$ and $v$. The \emph{open neighborhood} $N_G(v)$ consists of the neighbors of $v$. The \emph{closed ball} $B_r^G(v)$ contains $v$ and all vertices within distance $r$ of it.
+
+At distance $i\geq1$ from a fixed vertex, there are at most $\Delta(\Delta-1)^{i-1}$ vertices. Summing these bounds gives the Moore bound
+\begin{equation}
+ N(\Delta,D)\leq M(\Delta,D)
+ =1+\Delta\sum_{i=0}^{D-1}(\Delta-1)^i.
+ \label{eq:moore}
+\end{equation}
+In particular, $M(\Delta,2)=\Delta^2+1$. If a graph has maximum degree at most $\Delta$, diameter at most $D$, and more than $M(\Delta,D-1)$ vertices, its diameter must be exactly $D$. We use this observation for the constructions below. See \citet{miller2013moore} for a survey of the degree--diameter problem.
+
+A standard way to enlarge a graph is to add a vertex with the same neighbors as a chosen vertex of the original graph \citep{delorme1985grands,isham2026kronecker}. We use this operation to extend both kinds of diameter-three graph. If two vertices chosen for copying share a neighbor, that neighbor must accommodate two new edges. \Cref{lem:cloning} gives the degree count for any number of copies.
+
+\paragraph{Affine lines over a controller graph.}
+Our degree-20 graph uses the 60-vertex \emph{controller} from Bhakar's construction \citep{bhakar2026graphs}. Each controller vertex stands for a group of vertices, called a \emph{fiber}, and its five neighbors specify the five fibers to which that group can connect. We index the vertices in each fiber by triples over the four-element field, giving $4^3=64$ vertices per fiber. From a fixed vertex, the possible neighbors in an adjacent fiber are the four points of an affine line, with coordinates $a+tv$ as $t$ ranges over $\F_4$. Here $a$ depends on the starting vertex and the controller edge, and $v$ is the direction of the line. The graph therefore has degree $5\cdot4=20$ and order $60\cdot64=3{,}840$.
+
+On Bhakar's controller we change the field and choose a map for each edge. Two edges with the same label can therefore have different maps. Once we choose a walk in the controller, its final fiber is fixed. The maps along the walk determine which coordinates in that fiber we can reach by varying the scalars $t$. The degree-54 example uses a 78-vertex controller (\cref{app:affine}). For both graphs, \cref{sec:affine} gives the edge rules and proves that every target coordinate is reachable in at most three steps.
+
+\paragraph{Delorme's graph and the spread construction.}
+\citet[Section~6]{delorme1985bipartite} constructs a diameter-three graph from a \emph{generalized quadrangle}. In a quadrangle of order $(s,t)$, every line contains $s+1$ points, every point lies on $t+1$ lines, and two distinct points lie on at most one common line. We use $s,t\geq2$. A further incidence rule supplies the short paths in Delorme's graph. Fix a line $L$ and a point $p$ outside it. Exactly one line $M$ through $p$ meets $L$. Their intersection $q$ is the only point on $L$ that shares a line with $p$, and the line they share is $M$.
+
+A vertex of Delorme's graph is any point--line pair $(p,L)$. To find a neighbor $(q,M)$, choose $q$ on $L$ and a line $M$ through $p$. There are $(s+1)(t+1)$ choices. When $p\in L$, one choice returns $(p,L)$ itself and is discarded. Such a pair, called a \emph{flag}, therefore has room for one more edge. For instance, with three points per line and three lines per point, a nonincident pair has nine neighbors and a flag has eight.
+
+The adjacency lists of the published degree-15 and degree-16 graphs show how these spare degrees were used \citep{comellas2026archive}. Choose a \emph{spread}, a set of lines that partitions the points. For each spread line $S$, add a vertex adjacent to the flags whose point lies on $S$. Every flag gains one neighbor because its point lies on exactly one spread line. This takes the degree-15 graph from $1{,}215$ to $1{,}224$ vertices and the degree-16 graph from $1{,}600$ to $1{,}610$. We apply this same rule at larger degrees to obtain the starting graphs for our extensions (\cref{thm:spread}).
+
+\paragraph{Insertion and repair.}
+To add a vertex while keeping maximum degree at most $\Delta$, choose at most $\Delta$ neighbors that can each accept one more edge. If every old vertex is within $D-1$ steps of a chosen neighbor, the new vertex reaches every old vertex in at most $D$ steps (\cref{lem:insertion}). All old paths survive if we keep the old edges. If we change those edges, we must check coverage again after the changes and restore a route of at most $D$ steps for any old pair left too far apart (\cref{sec:higher}).

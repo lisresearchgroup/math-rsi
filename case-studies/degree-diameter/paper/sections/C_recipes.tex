@@ -1,0 +1,73 @@
+\section{Graph constructions and edge data}
+\label{app:recipes}
+
+\subsection{Construction data}
+The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/README.md}{graph catalog and reproduction instructions} include the controller matrices, incidence data, and generators for the diameter-three families and the degree-10, diameter-four construction. For the two diameter-five graphs, the \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/README.txt}{diameter-five construction archive} contains the starting graphs, the vertex and edge choices, and instructions for reconstructing both graphs.
+
+\subsection{The geometric core and its short paths}
+\label{app:h9-core}
+Let $\mathcal H$ be the incidence graph of a finite generalized hexagon. Write $\calP$ and $\calL$ for its points and lines. Every point and line are joined by an odd incidence path of length at most five. For any bijection $\sigma:\calP\to\calL$, define a simple undirected point graph $Q_\sigma $ by inserting $pq $ whenever $p\neq q $ and either $q\in\sigma(p)$ or $p\in\sigma(q)$.
+
+\begin{lemma}[Point--line path conversion, {\citet[Lemma~3.1]{rajiv2026folds}}]
+\label{lem:hexagon}
+The graph $Q_\sigma $ has diameter at most five. Any quotient formed by identifying some of its vertices and deleting loops has the same upper bound.
+\end{lemma}
+\begin{proof}
+For $p,q\in\calP$, take an incidence path from $p $ to $\sigma(q)$. If its length is five, write it as
+\[
+ p,L_1,a,L_2,b,\sigma(q).
+\]
+The corresponding point sequence is
+\begin{equation}
+ p,\sigma^{-1}(L_1),a,\sigma^{-1}(L_2),b,q.
+ \label{eq:h9-route}
+\end{equation}
+Each consecutive pair satisfies the edge rule. Consecutive equal points may be deleted. The shorter odd incidence paths give shorter sequences by the same substitution. Projecting a point walk to a quotient only creates possible repetitions, which can again be deleted.
+\end{proof}
+
+Both diameter-five constructions start from the split Cayley hexagon $H(9)$, with 66,430 points and as many lines. There are ten points on each line and ten lines through each point. Its duality $\tau$ interchanges points and lines. Since $\tau$ has order four, $\phi=\tau^2$ groups the points into singletons and pairs. Give each group one of two colors, $c=0$ or $1$, and set
+\begin{equation}
+ \sigma(p)=
+ \begin{cases}\tau(p),&c(p)=1,\\
+ \tau^{-1}(p),&c(p)=0.
+ \end{cases}
+ \label{eq:sigma-colors}
+\end{equation}
+The map $\sigma$ is a bijection. On a pair, the two color choices assign the same two image lines in opposite orders. On a singleton the assignments agree. To form the core we keep some point pairs separate and identify the two points of every other pair. Under this map $\pi$ the core edges are
+
+\begin{equation}
+ E_{\mathrm{core}}=
+ \{\{\pi(p),\pi(q)\}:q\in\sigma(p),\ \pi(p)\neq\pi(q)\}.
+ \label{eq:core-edges}
+\end{equation}
+For every choice of colors, \cref{lem:hexagon} bounds the distance between any two vertices of this core by five.
+
+To find neighbors for an insertion, we also use the coordinates of $H(9)$ on a quadric (the zero set of a quadratic form). Let $\beta$ be the bilinear form associated with that quadratic form. In these coordinates two points $p,x$ are at incidence distance at most four exactly when $\beta(p,x)=0$ \citep[Section~2.2]{offer2004spreads}. Choose a projective plane $\Pi$ contained in the quadric. On the three-dimensional vector space representing $\Pi$, the linear equation $\beta(p,x)=0$ cuts out at least a projective line. Thus every point $p$ is within four incidence steps of every point on some line of $\Pi$. Replacing each intermediate line by its inverse image under $\sigma$, as in \cref{eq:h9-route}, and then applying $\pi$ gives paths of at most four steps in the core.
+
+The plane has 91 lines of ten points each. For each line list the distinct core vertices represented by its points that can take another edge. A selection that meets all 91 lists therefore reaches the whole core within four steps.
+
+At the first degree-12 insertion, 13,857 old vertices could take another edge. We tried the planes with the fewest eligible vertices first. On the first such plane only fifteen distinct vertices appeared in the lists. On fifteen lines just one eligible vertex remained. Those lines forced nine distinct vertices into the selection. They left eight lines uncovered, and no further vertex covered more than six of those eight. At least eleven vertices were therefore needed on this plane. To find a set we tried candidates from the shortest uncovered list at each step. The first set that met all 91 lines had eleven vertices. Even all fifteen plane candidates together missed four vertices outside the core, so at least one neighbor had to come from elsewhere. With the chosen eleven, eleven targets outside the core remained beyond their four-step reach. Vertex 41,421 lay within four steps of all eleven and had room for the last edge.
+
+\subsection{Degree 12: the complete insertion chain}
+\label{app:d12-chain}
+The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/inputs/d12_additions.json}{insertion sequence} has one row per new vertex. The row for $z$ lists the twelve old vertices to join to $z$. For example, the last row inserts vertex 42,432 into the graph already containing vertices 0 through 42,431. All earlier edges are retained, so the 31 rows and the \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/inputs/d12_source42402.edges}{starting edge list} determine the final graph.
+
+The 42,402-vertex starting graph extends Yugeswardeenoo's published 42,342-vertex graph \citep{yugeswardeenoo2026h9}. At order 42,377, distances were independently checked from every vertex. Each of the next 25 insertions and the final 31 satisfied \cref{lem:insertion} in the graph at that step. The final 31 vertices add $31\cdot12=372$ edges.
+
+\subsection{Degree 11: repairing the core and choosing the last neighbor}
+\label{app:d11-repair}
+The degree-11 core retains 4,074 split $\phi$-orbits and has 37,471 vertices. Each split orbit is a pair of geometric points that remain distinct in the core. Its color selects one of the two point-to-line assignments in \cref{eq:sigma-colors}. We chose the first coloring together with ten neighbors whose geometric points met every line of a plane, using the four-step criterion in \cref{app:h9-core}.
+
+In the first trial two old vertices $u$ and $v$ were six steps apart, with $\dist(u,z)=4$ and $\dist(v,z)=5$. A five-step path using one new edge at $z$ would have to run from $u$ to $z$ in four steps and then directly to $v$. But $v$ already had degree eleven. We reversed the colors on a connected component of split orbits, retaining the first ten neighbors. The core degrees stayed the same, and the same ten neighbors still reached the entire core within four steps. After the switch, 161 eligible vertices lay within four steps of all three targets still six steps from $z$. We chose vertex 31, the smallest of their labels.
+
+Relative to the 37,631-vertex source, the final coloring changes 105 orbit assignments, removing 186 core edges and adding 212. We retained all 1,608 source edges incident to the 160 old vertices outside the core.
+
+For example, at vertex 27 the edge to 11,990 was removed and the edge to 30,923 was added. All endpoint changes can be read by comparing the \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/inputs/h9_source37631.edges}{starting edge list} with the \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/graphs/graph_d11_D5_n37632.edges}{final edge list}. Both use the same labels for old vertices. Edges incident to the new vertex have endpoint 37,631. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/inputs/h9_parameters.json}{final orbit assignments and neighbors} are the inputs to the \href{https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/degree-diameter/archive/dd-latest-two-parameters-20261116/reproduce.py}{reconstruction program}.
+
+The final graph has 203,747 edges inside the core, 1,608 old edges with an endpoint outside it, and eleven edges at $z$. \Cref{fig:joint-repair} shows how the proof covers every pair of vertices.
+
+\input{figures/joint_repair}
+
+\subsection{The final step to 2567 vertices}
+\label{app:d10-edits}
+In the last insertion we removed five disjoint edges from the 10-regular graph on 2,566 vertices and joined the new vertex to their ten endpoints. For instance, removing the edge $\{193,2362\}$ made room for both $\{193,2566\}$ and $\{2362,2566\}$. The same replacement at the four other edges gives $12{,}830-5+10=12{,}835$ edges in all. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/d10_d4/edits.json}{edge changes for all ten insertions} give every endpoint from order 2,557 to 2,567. The steps producing 2,565 and 2,566 vertices each also replace two edges between old vertices with two others. The \href{https://github.com/lisresearchgroup/math-rsi/blob/main/case-studies/degree-diameter/reproduce/d10_d4/README.md}{degree-10 reconstruction instructions} explain how to generate any of the ten graphs.

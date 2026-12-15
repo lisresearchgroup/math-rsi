@@ -1,0 +1,6 @@
+F991.actual_record :
+  Fintype.card F991.V = 991 ∧
+    975 < Fintype.card F991.V ∧
+      (∀ (v : F991.V), F991.G.degree v ≤ 13) ∧
+        DegreeDiameter.Portfolio.DiameterAtMost F991.G 3 ∧ ¬DegreeDiameter.Portfolio.DiameterAtMost F991.G 2
+'F991.actual_record' depends on axioms: [propext, Classical.choice, Quot.sound]

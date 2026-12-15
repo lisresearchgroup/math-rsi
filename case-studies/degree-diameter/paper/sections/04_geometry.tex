@@ -1,0 +1,168 @@
+\section{Opposite-incidence graphs and geometric augmentation}
+\label{sec:geometry}
+
+Delorme's graph has room for one more edge at each incident point--line pair. Adding one vertex per spread line, as in the published degree-15 and degree-16 graphs, fills these gaps and gives a regular graph $H$. From $H$ we construct two extensions. The first copies whole neighborhoods. The second omits a filler edge from certain copies to make room for one more vertex at the same degree bound.
+
+\subsection{Delorme's graph on point--line pairs}
+In a generalized quadrangle $\GQ(s,t)$, every line contains $s+1$ points and every point lies on $t+1$ lines. Two distinct points lie on at most one common line. Given a line $L$ and a point $q$ outside it, there is exactly one point $a$ on $L$ that shares a line with $q$. We call $a$ the projection of $q$ onto $L$. When $q\in L$, we take $a=q$ and use $L$ itself as their common line. Write $\calP$ for the point set, $\calL$ for the line set, and put
+\begin{equation}
+ R=st+1,\qquad \delta=(s+1)(t+1).
+ \label{eq:gq-parameters}
+\end{equation}
+To count the points, fix a line $L$. Each of its $s+1$ points lies on $t$ other lines, giving $st$ points outside $L$ that project to it. Thus $|\calP|=(s+1)R$. Counting incident point--line pairs gives $|\calL|=|\calP|(t+1)/(s+1)=(t+1)R$.
+
+Delorme's opposite-product construction \citep[Section~6, p.328]{delorme1985bipartite} has vertex set
+\begin{equation}
+ U=\calP\times\calL,
+\end{equation}
+so $(p,L)$ is a vertex even when $p\notin L$. A pair $(p,L)$ with $p\in L$ is called a \emph{flag}. Two distinct vertices are adjacent when each point lies on the other vertex's line.
+\begin{equation}
+ (p,L)\sim(q,M)\quad\Longleftrightarrow\quad
+ p\in M\ \text{and}\ q\in L.
+ \label{eq:opposite-edge}
+\end{equation}
+This is Delorme's loopless polarity quotient. Below, $U$ also denotes the graph with this edge rule.
+
+\begin{proposition}[Classical opposite-GQ graph]
+\label{prop:opposite}
+The graph on $U$ has $\delta R^2$ vertices and diameter at most three. Flags have degree $\delta-1$ and all other vertices have degree $\delta$.
+\end{proposition}
+\begin{proof}
+For $(p,L)$, choose $q\in L$ and a line $M$ through $p $. There are $\delta $ choices. Exactly one is the vertex itself when $p\in L$; otherwise none is. Removing the possible loop gives the stated degrees.
+
+Take any two vertices $(p,L)$ and $(q,M)$. Project $q$ onto $L$ to get $a$, and let $K$ be a line containing $a,q$. Project $p$ onto $M$ to get $b$, and let $A$ be a line containing $b,p$. Pairing $a$ with $A$ and $b$ with $K$ gives
+\begin{equation}
+ (p,L),\ (a,A),\ (b,K),\ (q,M).
+ \label{eq:old-route}
+\end{equation}
+The three steps use, in order, $a\in L$ and $p\in A$, $a\in K$ and $b\in A$, and $b\in M$ and $q\in K$. Deleting consecutive repetitions gives a walk of length at most three.
+\end{proof}
+
+\subsection{Filling the deficit with a spread}
+A \emph{line spread} $\calS=\{S_j:j\in J\}$ is a set of lines such that every point belongs to exactly one of them. There are $|\calP|/(s+1)=R$ spread lines. Keep $U$ and add one new vertex $F_j$, called a \emph{filler}, for each $S_j$. Join $F_j$ to every flag whose point lies on $S_j$.
+\begin{equation}
+ N(F_j)=\{(a,B):a\in S_j,\ a\in B\}.
+ \label{eq:spread-pins}
+\end{equation}
+There are no edges between fillers. Call this graph $H$.
+
+\begin{theorem}[Spread augmentation]
+\label{thm:spread}
+If $\GQ(s,t)$ admits a line spread, then \cref{eq:opposite-edge,eq:spread-pins} define a simple $\delta $-regular graph of order
+\begin{equation}
+ |V(H)|=\delta R^2+R
+ \label{eq:spread-order}
+\end{equation}
+and diameter at most three.
+\end{theorem}
+\begin{proof}
+To choose a neighbor of $F_j$, take a point $a$ on $S_j$ and any line $B$ through $a$. This gives $(s+1)(t+1)=\delta$ neighbors. Each flag gains exactly one edge because its point lies on exactly one spread line. All other old vertices retain degree $\delta$.
+
+Old--old distances are bounded by \cref{prop:opposite}. To join $F_j $ to $(p,L)$, project $p $ onto $S_j $, obtaining $a\in S_j $ collinear with $p $, and choose a line $A$ through $a,p $. Project $a $ onto $L$, obtaining $c\in L$ collinear with $a $, and choose $B$ through $a,c $. Then
+\begin{equation}
+ F_j,\ (a,B),\ (c,A),\ (p,L)
+ \label{eq:filler-old-route}
+\end{equation}
+is a walk after consecutive repetitions are removed. The first step uses $a\in S_j$ and $a\in B$. The last two use $a\in A$, $c\in B$ and then $c\in L$, $p\in A$.
+
+For distinct fillers $F_i,F_j $, choose $a\in S_i $ and its projection $b\in S_j $. The spread lines are disjoint, so $a\neq b $. Their joining line $K$ gives
+\begin{equation}
+ F_i,\ (a,K),\ (b,K),\ F_j.
+ \label{eq:filler-filler-route}
+\end{equation}
+The middle edge exists because both $a$ and $b$ lie on $K$. Thus any two fillers are within three steps as well.
+\end{proof}
+
+\input{figures/spread_routes}
+
+The interior vertices of both routes lie in $U$, so the diameter bound holds after adding any subset of the fillers. Each prefix therefore satisfies the insertion criterion stated in \cref{lem:insertion}.
+
+\begin{table}[t]
+\centering\small
+\caption{Adding one vertex per spread line to Delorme's graph. The last three columns give the initial order, the number of fillers, and the resulting order.}
+\label{tab:gq}
+\begin{tabular}{rrrrr}
+\toprule
+$\delta $ & $(s,t)$ & $\delta R^2$ & $R$ & $|V(H)|$\\
+\midrule
+24 & $(3, 5)$ &6144&16&6160\\
+25 & $(4, 4)$ &7225&17&7242\\
+64 & $(7, 7)$ &160000&50&160050\\
+80 & $(7, 9)$ &327680&64&327744\\
+81 & $(8, 8)$ &342225&65&342290\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The five explicit geometries and spreads in \cref{app:geometry} give \cref{tab:gq}. The balanced cases use symplectic quadrangles over $\F_4$, $\F_7$, and $\F_8$. The other two use the derived quadrangles of orders $(3, 5)$ and $(7, 9)$. In each case the order exceeds $\delta^2+1$, so the diameter is exactly three.
+
+Delorme gives the base formula and also discusses augmentation and replication \citep[Section~8]{delorme1985bipartite,delorme1985grands}. The archived degree-15 and degree-16 examples use the same spread rule. Their adjacency lists show 9 and 10 new vertices added to bases of orders 1215 and 1600, giving 1224 and 1610, respectively \citep{comellas2026archive}. We use the same rule for the five starting graphs in \cref{tab:gq}.
+
+\subsection{Copying centers with disjoint neighborhoods}
+We now choose vertices of $H$ whose full neighborhoods are disjoint. A \emph{partial ovoid} $\calO$ is a set of points meeting each line in at most one point. An \emph{ovoid} meets each line in exactly one. Put $p=|\calO|$. Pair each point of $\calO$ with every spread line, whether or not it lies on that line. This gives $pR$ centers
+\begin{equation}
+ \mathcal C=\calO\times\calS\subseteq U.
+\end{equation}
+If $(o,S_i)$ and $(o',S_j)$ have a common neighbor $(v,N)$ in $U$, then $o,o'\in N$ and $v\in S_i\cap S_j$ by \cref{eq:opposite-edge}. The partial ovoid property gives $o=o'$, and the spread property gives $S_i=S_j$. Thus the two centers coincide. Nor can two centers share a filler. By \cref{eq:spread-pins}, a center adjacent to $F_j$ must be $(o,S_j)$ with $o\in S_j$, and $S_j$ contains at most one such $o$.
+
+\begin{proposition}[Product packing]
+\label{prop:ovoid-pack}
+For every integer $k\geq0$, adding $k$ copies of each center in $\mathcal C$, each joined to all of that center's neighbors in $H$, gives a graph of maximum degree at most $\delta+k$, diameter at most three, and order
+\begin{equation}
+ \delta R^2+R+kpR.
+ \label{eq:ovoid-clone-order}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each vertex of $H$ is adjacent to at most one center, so it gains at most $k$ edges. There are $kpR$ new vertices, and \cref{lem:cloning} gives the diameter bound.
+\end{proof}
+
+For $(s,t)=(4, 4)$, an explicit full ovoid has $p=R=17$. Copying each of the $17^2=289$ centers once gives $7242+289=7531$ vertices at degree cap 26. For $(7, 7)$, the supplied partial ovoid has 33 points, giving 1650 centers and
+\begin{equation}
+ N(64+k,3)\geq160050+1650k\qquad(k\geq0).
+ \label{eq:q7-family}
+\end{equation}
+The same 1650 centers give the instances at degrees 65 through 79 by taking $k=1,\ldots,15$.
+
+\subsection{Adding a hub at the same degree bound}
+Return to $H$, the graph with one filler per spread line. Write $N_U(c)$ for the neighbors of a center $c$ in Delorme's graph and $N_H(c)$ for its neighbors after the fillers were added. The two lists differ only for a center $c=(o,S_j)$ with $o\in S_j$, which we call a \emph{diagonal center}. It has one additional neighbor in $H$, namely $F_j$.
+
+To construct $H_1$, keep $H$ and add one vertex $c'$ for each of the $pR$ centers. Join $c'$ to exactly $N_U(c)$. Thus $cF_j$ stays in the graph for every diagonal center, and its copy has no edge to $F_j$. Add one more vertex, called a \emph{hub}, joined to all $R$ fillers. For $H_k$, use $k$ such copies per center and $k$ hubs, all with these same neighbors in $H$. No edges join the new vertices to one another.
+
+\begin{theorem}[Diagonal reallocation]
+\label{thm:reallocation}
+Let $s,t\geq2$, let $\GQ(s,t)$ have a line spread and a nonempty partial ovoid of size $p $, and define $\delta,R$ by \cref{eq:gq-parameters}. For every integer $k\geq1$, the graph $H_k $ is simple, has maximum degree exactly $\delta+k $, diameter exactly three, and
+\begin{align}
+ |V(H_k)|&=\delta R^2+R+k(pR+1),\\
+ |E(H_k)|&=\frac{\delta(\delta R^2+R)}2
+             +k(\delta pR+R-p).
+ \label{eq:reallocation}
+\end{align}
+\end{theorem}
+\begin{proof}
+There is one diagonal center for each $o\in\calO$, since precisely one spread line contains $o$. In each round the $pR$ copies contribute $\delta pR-p$ edges. The $p$ diagonal copies have degree $\delta-1$ and the others have degree $\delta$. The hub adds $R$ edges, one at every filler, including those on spread lines that contain no point of $\calO$. This gives the two counts, starting with the $\delta$-regular graph $H$. An original vertex in $U$ gains at most $k$ edges by disjointness of the center neighborhoods. Each filler gains exactly $k$ hub neighbors, and each hub has degree $R<\delta$. The maximum degree is therefore $\delta+k$.
+
+Consider distances first in $H_1$. All pairs in $H$ keep their old routes. On $U$ together with the copies, we have copied the full neighborhoods in $U$, so \cref{lem:cloning} covers these pairs. To reach a copy $c'$ from a filler $F_i$ not adjacent to $c$ in $H$, use \cref{eq:filler-old-route} from $F_i$ to $c$. All intermediate vertices are in $U$, and the route has at least two steps. Its penultimate vertex is therefore in $N_U(c)$, so the same route can end at $c'$. The remaining case is a diagonal center $c=(o,S_j)$ and its own filler. For any other line $M$ through $o$, we have the two-step route
+\[
+ c',\ (o,M),\ F_j .
+\]
+Indeed, $(o,M)$ is a neighbor of $c$ in $U$ and a flag whose point lies on $S_j$.
+
+To reach a vertex of $U$ or a copy from the hub, it suffices to find a flag adjacent to the target. For a vertex $(a,L)\in U$ with $a\notin L$, project $a$ onto $L$ at $c$ and take the line $M$ through $a,c$. If $a\in L$, take any $c\in L$ distinct from $a$ and set $M=L$. In both cases $(c,M)$ is a flag adjacent to $(a,L)$. Each copy inherits such a flag neighbor from its center. Writing $S_j$ for the spread line containing $c$, we can therefore walk from the hub to $F_j$, then to $(c,M)$, then to the target. The hub is itself adjacent to every filler. A hub and a copy are nonadjacent and have no common neighbor. The hub only meets fillers, and the copy only meets vertices of $U$. Their distance is exactly three.
+
+Finally, to obtain $H_2$ from $H_1$, copy each of the $pR$ new vertices $c'$ and the one hub once. Their neighbors all lie in $H$, so this gives a second set with exactly the same attachments as the first. Making $k-1$ copies of these same vertices of $H_1$ gives $H_k$. By \cref{lem:cloning} the diameter stays at most three, and the distance between the first hub and a first-round copy stays three.
+\end{proof}
+
+For the full ovoids in $\GQ(4,4)$ and $\GQ(8,8)$, each spread line contains one ovoid point, so $p=R$. Each round adds $R^2$ modified copies and one hub, giving
+\begin{align}
+ N(25+k,3)&\geq7242+290k,\\
+ N(81+k,3)&\geq342290+4226k
+ \qquad(k\geq1). \label{eq:hub-families}
+\end{align}
+In $\GQ(4,4)$ the starting graph $H$ has 7242 vertices. At cap 26, full copying adds 289 vertices to $H$ and gives 7531. The hub construction adds 289 copies with neighborhoods in $U$ and one hub to $H$, giving 7532 in $H_1$. Duplicating these 290 new vertices gives 7822 in $H_2$ at cap 27. In $\GQ(8,8)$ it gives 346516 vertices at cap 82, one more than the 346515 from full copying. In both geometries the edge counts agree at the same cap. The $R$ edges from each hub to the fillers exactly replace the $p=R$ filler edges omitted from the proposed copies.
+
+Using $\delta-R=s+t$, the order for $p=R$ can also be written
+\begin{equation}
+ |V(H_k)|=(\delta+k)(R^2+1)-(s+t).
+\end{equation}
+The formulas hold for every integer $k\geq1$. The larger-scale instances generated separately use $k=1,2,5,9,13,17$.

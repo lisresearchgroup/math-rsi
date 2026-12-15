@@ -1,0 +1,16 @@
+D15D6Actual.record1428363 :
+  Fintype.card D15D6Actual.Vertex = 1428363 ∧
+    1428361 < Fintype.card D15D6Actual.Vertex ∧
+      (∀ (u : D15D6Actual.Vertex), D15D6Actual.actualGraph.degree u ≤ 15) ∧
+        (∃ u, D15D6Actual.actualGraph.degree u = 15) ∧
+          DegreeDiameter.Portfolio.DiameterAtMost D15D6Actual.actualGraph 6 ∧
+            ¬DegreeDiameter.Portfolio.DiameterAtMost D15D6Actual.actualGraph 5
+'D15D6Actual.record1428363' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m4.221s
+user	0m1.579s
+sys	0m2.469s

@@ -1,0 +1,15 @@
+H7Record40640.record40640 :
+  Fintype.card H7Record40640.Vertex = 40640 ∧
+    40637 < Fintype.card H7Record40640.Vertex ∧
+      (∀ (u : H7Record40640.Vertex), H7Record40640.recordGraph.degree u = 8) ∧
+        DegreeDiameter.Portfolio.DiameterAtMost H7Record40640.recordGraph 6 ∧
+          ¬DegreeDiameter.Portfolio.DiameterAtMost H7Record40640.recordGraph 5
+'H7Record40640.record40640' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m3.622s
+user	0m1.250s
+sys	0m2.187s

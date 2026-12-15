@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx,booktabs,multirow,array,longtable}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage[preprint]{icml2026}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt}
+\input{math_commands}
+\icmltitlerunning{Explicit Constructions and Augmentations for the Degree--Diameter Problem}
+\hypersetup{pdftitle={Explicit Constructions and Augmentations for the Degree--Diameter Problem},pdfauthor={SII Math RSI team}}
+\begin{document}
+\twocolumn[
+\icmltitle{Explicit Constructions and Augmentations\texorpdfstring{\\}{ }for the Degree--Diameter Problem}
+\begin{icmlauthorlist}
+\icmlauthor{SII Math RSI team}{}
+\end{icmlauthorlist}
+\vskip 0.12in
+]
+\makeatletter
+\global\icml@noticeprintedtrue
+{\let\thefootnote\relax\footnotetext{\textit{Preprint. November 17, 2026. Revised December 15, 2026.}}}
+\makeatother
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+\input{sections/01_introduction}
+\input{sections/06_verification}
+\input{sections/02_background}
+\input{sections/03_affine}
+\input{sections/04_geometry}
+\input{sections/05_insertion_and_repair}
+\input{sections/07_discussion}
+\label{main-text-end}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\onecolumn
+\appendix
+\input{sections/A_geometry}
+\input{sections/B_affine_data}
+\input{sections/C_recipes}
+\input{sections/D_inventory}
+\input{sections/E_evidence}
+\clearpage
+\input{sections/F_followup}
+\section*{Writing and review}
+The human authors and AI systems worked together to write and review this manuscript.
+\end{document}

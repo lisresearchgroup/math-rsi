@@ -1,8 +1,20 @@
 # Degree–diameter: improvements to published records
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Twelve later constructions](followup/README.md) · [Results (CSV)](followup/results.csv) · [中文版](README.zh-CN.md)
+
+**Nine entries in the Comellas table on 8 December 2026.** Our graphs at diameters three, four and six appear in the [table history](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html). At (11,3), the 731-vertex graph improved on Delorme’s 715 vertices from 1985. Comellas later extended our 991-vertex graph at (13,3) to 1,006 vertices. All comparisons below refer to the stated dates.
+
+The preprint by **SII Math RSI team** covers the November catalog of 44 parameter pairs. Appendix F adds twelve later constructions, including the nine above and our [3,784-vertex graph at (11,4)](followup/graphs/graph_11_4_3784.edges). Its two critical paths avoid the new vertex after the repair.
+
+## Five diameter-six entries listed on 8 December
+
+**Five new parameter pairs at diameter six.** MathRSI constructed graphs of orders **40,640**, **77,458**, **137,235**, **364,392** and **1,428,363** for maximum degrees 8, 9, 10, 12 and 15. They exceed the entries in the Comellas table checked on **6 December 2026** by **3, 40, 1, 120 and 2 vertices**, respectively. The five final graphs have independent distance checks and individually compiled Lean theorems. [Five results, methods and evidence](evidence/diameter_six/README.md) · [Rebuild any of the five](reproduce/diameter_six/README.md) · [December replay](evidence/diameter_six/replay-20261206.txt) · [中文版](README.zh-CN.md)
+
+## Earlier results at diameters four and five
+
 **Two new improvements to the Comellas record table.** Our results reported on **16 November 2026** reach **37,632 vertices at (11,5)** and **42,433 at (12,5)**, exceeding the listed records by **1** and **81** vertices. A fresh check on **18 November 2026** confirms the same gains. Earlier record improvements, including **2,567 vertices at (10,4)** and **16,416 at (16,4)**, retain their original comparison dates.
 
-[Latest bilingual result and methods](../../development/homepage-redesign-20261105/site/dd-latest.html) · [中文版](README.zh-CN.md) · [Illustrated case and record timeline](index.html)
+[November D5 results and methods](../../development/homepage-redesign-20261105/site/dd-latest.html) · [中文版](README.zh-CN.md) · [Illustrated case and record timeline](index.html)
 
 ## Record timeline
 
@@ -15,7 +27,7 @@
 
 Each row records an improvement over the public table at the stated time. Later advances extend this record history; they do not change what an earlier construction achieved when reported. [Comparison dates and sources](evidence/record_timeline.md).
 
-## Latest D5 improvements · reported 16 November 2026
+## November D5 improvements · reported 16 November 2026
 
 **Public table last checked: 18 November 2026.**
 

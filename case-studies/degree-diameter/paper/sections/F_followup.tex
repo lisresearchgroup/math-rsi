@@ -1,0 +1,69 @@
+\section{Subsequent constructions through December 9, 2026}
+\label{app:followup}
+
+The November catalog in \cref{app:inventory} is a dated snapshot.
+\Cref{tab:followup} gives twelve later constructions. The gain compares the order of each graph
+with the entry we observed on the date shown. Nine of our graphs appear in the
+\href{https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html}{table history}
+for December~8. Later improvements by other authors have superseded several of these orders.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Later constructions. Dates are in 2026. A dagger marks the nine graphs listed on December~8.}
+\label{tab:followup}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$(\Delta,D)$ & Comparison date & Prior entry & Our order & Gain & Edges \\
+\midrule
+$(11,3)$ & Dec.~8 & 715 & 731$^{\dagger}$ & +16 & 3,977 \\
+$(12,3)$ & Dec.~8 & 810 & 813$^{\dagger}$ & +3 & 4,832 \\
+$(13,3)$ & Dec.~8 & 975 & 991$^{\dagger}$ & +16 & 6,340 \\
+$(9,4)$ & Dec.~8 & 1,781 & 1,786$^{\dagger}$ & +5 & 8,037 \\
+$(11,4)$ & Dec.~9 & 3,783 & 3,784 & +1 & 20,779 \\
+$(12,5)$ & Nov.~22 & 42,352 & 42,438 & +86 & 246,369 \\
+$(8,6)$ & Dec.~8 & 40,637 & 40,640$^{\dagger}$ & +3 & 162,560 \\
+$(9,6)$ & Dec.~8 & 77,418 & 77,458$^{\dagger}$ & +40 & 348,561 \\
+$(10,6)$ & Dec.~8 & 137,234 & 137,235$^{\dagger}$ & +1 & 686,175 \\
+$(11,6)$ & Nov.~28 & 191,656 & 191,664 & +8 & 1,046,642 \\
+$(12,6)$ & Dec.~8 & 364,272 & 364,392$^{\dagger}$ & +120 & 2,186,352 \\
+$(15,6)$ & Dec.~8 & 1,428,361 & 1,428,363$^{\dagger}$ & +2 & 10,692,046 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Diameter three.}
+For degrees 11 and 12 we start from Delorme's 585-vertex polarity graph.
+We copy branches at a root and connect them through shared vertices using the projective planes
+of orders two and three, respectively. At degree 13 we take the 36-vertex controller of
+\href{https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g3.html\#163}{Rajiv's 2,304-vertex graph}
+and use a fiber of 27 points over $\mathbb F_3$ at each controller vertex.
+Duplicating 19 neighborhoods and adding 334 edges gives $36\cdot27+19=991$ vertices.
+\href{https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g3.html\#133}{Comellas subsequently
+extended this graph} to 1,006 vertices.
+
+\paragraph{Diameter four.}
+At degree 9 we insert 86 vertices at selected points on 50 spread lines of a 1,700-vertex graph.
+At degree 11 we start from
+\href{https://zenodo.org/records/24894895}{Yugeswardeenoo's 3,783-vertex graph}.
+In a trial insertion two pairs competed for the last edge at the new vertex.
+Allowing more old edges to change gave the paths
+$98,894,1586,3355,3562$ and $761,1058,2864,1975,1987$, both avoiding the new vertex.
+Relative to the published graph the final construction deletes 93 edges and adds 76, including
+11 incident to the new vertex. Its 20,779 edges give degree 10 at 66 vertices and degree 11 at the rest.
+
+\paragraph{Diameters five and six.}
+Five further applications of \cref{lem:insertion} at degree 12 extend the 42,433-vertex
+graph by 60 edges. At diameter six we change the placement or size of cliques on selected
+lines at degrees 8, 9, 10 and 12. In particular, at degree 12 we enlarge 120 cliques
+from eight vertices to nine and reassign their external edges together.
+At degree 11 the last six new vertices each have a neighbor within two steps of vertex 124777.
+This bounds their mutual distances by six. At degree 15 we delete two edges and add 32 at two insertion sites.
+
+\paragraph{Verification.}
+The \href{https://github.com/lisresearchgroup/math-rsi/tree/main/case-studies/degree-diameter/followup}{construction files}
+give the recipes, input sources and scope of each check.
+Independent distance checks used every starting vertex for the diameter-three and diameter-four graphs
+and the first five diameter-six graphs in the table. For degree 15 we checked the source,
+the endpoints of potentially affected paths and both new vertices.
+For the diameter-five extension we retained the old edges and checked each inserted vertex in turn.

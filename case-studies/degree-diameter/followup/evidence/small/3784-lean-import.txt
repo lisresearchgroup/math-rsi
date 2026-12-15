@@ -1,0 +1,6 @@
+W3784.actual_record :
+  Fintype.card W3784.V = 3784 ∧
+    3783 < Fintype.card W3784.V ∧
+      (∀ (v : W3784.V), W3784.G.degree v ≤ 11) ∧
+        DegreeDiameter.Portfolio.DiameterAtMost W3784.G 4 ∧ ¬DegreeDiameter.Portfolio.DiameterAtMost W3784.G 3
+'W3784.actual_record' depends on axioms: [propext, Classical.choice, Quot.sound]
