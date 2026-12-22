@@ -1,0 +1,17 @@
+# Global full-hull count with a bounded 2-rank loss
+
+Let \(G\) be a finite abelian group of order \(n\), and write \(r=\log_2|G[2]|\). Let \(H=\{(x,y):x\in X,\ y\in Y,\ x+y\in Z\}\) be an arithmetic hull. For any \(B\subseteq H\) of density \(\delta>0\), put \(a=1+\log(1/\delta)\). If \(\log n\ge C(a+r)^{12}\), then at least \(n^3\exp[-C'(a+r)^{12}]\) distinct base-shift pairs have base in \(B\), nonzero step, and both arms in \(H\). Constants are absolute.
+
+Write \(G=G_o\times\prod_{i=1}^r\mathbb Z/m_i\), with \(G_o\) odd and each \(m_i\) a power of two. For each even coordinate partition the canonical representatives in \([0,m_i)\) into at most 16 intervals, each of cardinality at most \(\lceil m_i/16\rceil\). Choose one interval for \(x\) and one for \(y\) in each coordinate, retaining a set \(B'\) of at least \(16^{-2r}|B|\) bases. Denote the chosen intervals by \(I_i,J_i\). Their sum interval \(K_i=I_i+J_i\) has cardinality at most \(2\lceil m_i/16\rceil-1\le m_i\), giving a unique lift for every third-coordinate residue used in a retained base.
+
+Replace each even cyclic coordinate by the odd cyclic group of order \(q_i=8m_i+1\), leaving \(G_o\) unchanged. Model the first role by its integer representatives in \(I_i\), the second in \(J_i\), and the third in \(K_i\). Restrict original masks to these representatives before taking their images. The resulting model role sets are injective images of restrictions, and the base model \(B'\) lies in the modeled hull.
+
+The integer expression \(i+j-k\) with \(i\in I_i,j\in J_i,k\in K_i\) has absolute value less than \(q_i\). Its congruence to zero modulo \(q_i\) gives an integer equality, hence a valid original hull triple. For a model corner, the difference from the first role and the difference from the second role coincide modulo \(q_i\). The difference of these two integer differences again has absolute value less than \(q_i\). They therefore equal as integers and give the same step modulo \(m_i\). If the full model step is nonzero, either its unchanged odd component is nonzero or a change occurs in a first-role interval. This latter integer difference is nonzero modulo \(m_i\) because the interval representatives were injective there. The original base and step determine the model base and step, since every role coordinate lifts uniquely in its interval.
+
+The odd model has size \(N=n\prod_i(q_i/m_i)\), with \(n\le N\le 9^r n\). Its base density is at least \(\delta\cdot16^{-2r}9^{-2r}\). The odd normalization in [HullHoles.md](../next_cyclic/HullHoles.md) applies the diagonal progression count to \(B'\) itself, then puts the two crossed arms in the containing modeled hull. Reflect and inject the resulting crossings as above.
+
+## Weighted consequence
+
+The same degree applies with budget \(a+r\) replaced by \(1+J+r\) in the weighted reference codegree of [OddWeightedCodegree.md](../score_model/OddWeightedCodegree.md). The score modeling into \(G\times\mathbb Z/q\) already preserves the original group coordinate and takes \(q\) odd, so the model has the same 2-rank \(r\). Invoke the count above on the selected model edges, with density at least \(\exp[-O(1+J)]\). The reflected crossings give at least \(n\exp[-O((1+J+r)^{12})]\) good shifts on most bases by the same bad-event argument. The original marginal Cauchy–Schwarz normalization gives the corresponding codegree floor.
+
+The estimate with this budget does not cover growing rank of cyclic factors of order four, where both \(r\) and \([G:G[2]]\) can be large.

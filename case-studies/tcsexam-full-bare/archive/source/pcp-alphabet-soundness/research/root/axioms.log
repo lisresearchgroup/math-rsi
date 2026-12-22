@@ -1,0 +1,21 @@
+@PCPAlphabetSoundness.maximal_zoomout_count : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F]
+  [inst_2 : DecidableEq F],
+  PCPAlphabetSoundness.ManyZoomoutsRefinement F →
+    PCPAlphabetSoundness.GenericZoomSampling F →
+      ∀ {δ : ℝ},
+        0 < δ →
+          ∃ ℓ₀,
+            ∀ (ℓ : ℕ),
+              ℓ₀ ≤ ℓ →
+                ∀ {n : ℕ},
+                  2 ^ 100 * ↑(Fintype.card F) ^ ℓ ≤ ↑n →
+                    ∀ (T : PCPAlphabetSoundness.Tab F n) (Q : Submodule F (Fin n → F)),
+                      ↑(Module.finrank F ↥Q) ≤ 10 / δ →
+                        ∀ (C : ℝ),
+                          ↑(Fintype.card F) ^ (-2 * (1 - δ ^ 3) * ↑ℓ) ≤ C →
+                            ↑(PCPAlphabetSoundness.maximalPairFinset T (2 * ℓ) Q C (1 / 5) (10 / δ)).card ≤
+                              160 / δ * C ^ (-2) *
+                                ↑(Fintype.card F) ^
+                                  (100 * ↑(PCPAlphabetSoundness.tParam δ - 1).factorial * (10 / δ) ^ 2 * ↑ℓ /
+                                    PCPAlphabetSoundness.xiParam δ)
+'PCPAlphabetSoundness.maximal_zoomout_count' depends on axioms: [propext, Classical.choice, Quot.sound]

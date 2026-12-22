@@ -1,0 +1,1009 @@
+{
+  "task": "corners-quasipoly",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "codex_version": "codex-cli 0.167.0",
+  "auth": "Codex ChatGPT",
+  "host": "local WSL2, namespace-isolated",
+  "development_started_at": "2026-12-10T05:31:10.379477+00:00",
+  "development_deadline_unix": 1796923870.3795044,
+  "development_ended_at": "2026-12-10T17:31:11.028449+00:00",
+  "development_stop": "time_budget",
+  "development_seconds": 43200.648972,
+  "completed_cli_turn_usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 500253696,
+    "input_tokens": 504449178,
+    "output_tokens": 2566485,
+    "reasoning_output_tokens": 1834428
+  },
+  "turns": 7,
+  "session_usage": {
+    "thread-01": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 406064952,
+        "cached_input_tokens": 402857984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1589997,
+        "reasoning_output_tokens": 886995,
+        "total_tokens": 407654949
+      }
+    },
+    "thread-02": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 6468429,
+        "cached_input_tokens": 6366464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 145916,
+        "reasoning_output_tokens": 129538,
+        "total_tokens": 6614345
+      }
+    },
+    "thread-03": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2746646,
+        "cached_input_tokens": 2688640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 52944,
+        "reasoning_output_tokens": 43197,
+        "total_tokens": 2799590
+      }
+    },
+    "thread-04": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 656770,
+        "cached_input_tokens": 637568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9666,
+        "reasoning_output_tokens": 5671,
+        "total_tokens": 666436
+      }
+    },
+    "thread-05": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 626283,
+        "cached_input_tokens": 556160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 17493,
+        "reasoning_output_tokens": 9908,
+        "total_tokens": 643776
+      }
+    },
+    "thread-06": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 262608,
+        "cached_input_tokens": 231296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14986,
+        "reasoning_output_tokens": 11371,
+        "total_tokens": 277594
+      }
+    },
+    "thread-07": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 342893,
+        "cached_input_tokens": 327424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 21731,
+        "reasoning_output_tokens": 14124,
+        "total_tokens": 364624
+      }
+    },
+    "thread-08": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 426831,
+        "cached_input_tokens": 399232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 17838,
+        "reasoning_output_tokens": 11118,
+        "total_tokens": 444669
+      }
+    },
+    "thread-09": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 559566,
+        "cached_input_tokens": 504960,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16790,
+        "reasoning_output_tokens": 12036,
+        "total_tokens": 576356
+      }
+    },
+    "thread-10": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2476590,
+        "cached_input_tokens": 2436224,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 25538,
+        "reasoning_output_tokens": 16786,
+        "total_tokens": 2502128
+      }
+    },
+    "thread-11": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 564148,
+        "cached_input_tokens": 491008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22407,
+        "reasoning_output_tokens": 14268,
+        "total_tokens": 586555
+      }
+    },
+    "thread-12": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1072370,
+        "cached_input_tokens": 1017984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18380,
+        "reasoning_output_tokens": 13048,
+        "total_tokens": 1090750
+      }
+    },
+    "thread-13": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 876801,
+        "cached_input_tokens": 796416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19925,
+        "reasoning_output_tokens": 12580,
+        "total_tokens": 896726
+      }
+    },
+    "thread-14": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 999076,
+        "cached_input_tokens": 972416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23809,
+        "reasoning_output_tokens": 14666,
+        "total_tokens": 1022885
+      }
+    },
+    "thread-15": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1487970,
+        "cached_input_tokens": 1408896,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 44851,
+        "reasoning_output_tokens": 29610,
+        "total_tokens": 1532821
+      }
+    },
+    "thread-16": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2236350,
+        "cached_input_tokens": 2173952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39735,
+        "reasoning_output_tokens": 27551,
+        "total_tokens": 2276085
+      }
+    },
+    "thread-17": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1040407,
+        "cached_input_tokens": 987264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22870,
+        "reasoning_output_tokens": 15503,
+        "total_tokens": 1063277
+      }
+    },
+    "thread-18": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 266557,
+        "cached_input_tokens": 236288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2493,
+        "reasoning_output_tokens": 1598,
+        "total_tokens": 269050
+      }
+    },
+    "thread-19": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 449331,
+        "cached_input_tokens": 422400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7090,
+        "reasoning_output_tokens": 5915,
+        "total_tokens": 456421
+      }
+    },
+    "thread-20": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 324959,
+        "cached_input_tokens": 319744,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1379,
+        "reasoning_output_tokens": 880,
+        "total_tokens": 326338
+      }
+    },
+    "thread-21": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 321090,
+        "cached_input_tokens": 314752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1362,
+        "reasoning_output_tokens": 854,
+        "total_tokens": 322452
+      }
+    },
+    "thread-22": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 7427891,
+        "cached_input_tokens": 7375232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 25907,
+        "reasoning_output_tokens": 11358,
+        "total_tokens": 7453798
+      }
+    },
+    "thread-23": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 6200720,
+        "cached_input_tokens": 6149248,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 59302,
+        "reasoning_output_tokens": 45054,
+        "total_tokens": 6260022
+      }
+    },
+    "thread-24": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 5546450,
+        "cached_input_tokens": 5495168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39260,
+        "reasoning_output_tokens": 25938,
+        "total_tokens": 5585710
+      }
+    },
+    "thread-25": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 6986410,
+        "cached_input_tokens": 6942464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 45336,
+        "reasoning_output_tokens": 29736,
+        "total_tokens": 7031746
+      }
+    },
+    "thread-26": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2747688,
+        "cached_input_tokens": 2708480,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8104,
+        "reasoning_output_tokens": 6386,
+        "total_tokens": 2755792
+      }
+    },
+    "thread-27": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 3524908,
+        "cached_input_tokens": 3490048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18314,
+        "reasoning_output_tokens": 13918,
+        "total_tokens": 3543222
+      }
+    },
+    "thread-28": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 5832296,
+        "cached_input_tokens": 5783680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 36424,
+        "reasoning_output_tokens": 29611,
+        "total_tokens": 5868720
+      }
+    },
+    "thread-29": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1223031,
+        "cached_input_tokens": 1214208,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2692,
+        "reasoning_output_tokens": 1949,
+        "total_tokens": 1225723
+      }
+    },
+    "thread-30": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 485390,
+        "cached_input_tokens": 429184,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6448,
+        "reasoning_output_tokens": 3928,
+        "total_tokens": 491838
+      }
+    },
+    "thread-31": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 334684,
+        "cached_input_tokens": 295040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8125,
+        "reasoning_output_tokens": 5730,
+        "total_tokens": 342809
+      }
+    },
+    "thread-32": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1937161,
+        "cached_input_tokens": 1881856,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 44931,
+        "reasoning_output_tokens": 26703,
+        "total_tokens": 1982092
+      }
+    },
+    "thread-33": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1327708,
+        "cached_input_tokens": 1271680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31576,
+        "reasoning_output_tokens": 22640,
+        "total_tokens": 1359284
+      }
+    },
+    "thread-34": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 384639,
+        "cached_input_tokens": 354432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5994,
+        "reasoning_output_tokens": 2106,
+        "total_tokens": 390633
+      }
+    },
+    "thread-35": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1091547,
+        "cached_input_tokens": 1057792,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23619,
+        "reasoning_output_tokens": 11381,
+        "total_tokens": 1115166
+      }
+    },
+    "thread-36": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 3320873,
+        "cached_input_tokens": 3266816,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31506,
+        "reasoning_output_tokens": 18362,
+        "total_tokens": 3352379
+      }
+    },
+    "thread-37": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2582312,
+        "cached_input_tokens": 2541696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37950,
+        "reasoning_output_tokens": 28746,
+        "total_tokens": 2620262
+      }
+    },
+    "thread-38": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1606273,
+        "cached_input_tokens": 1585408,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12602,
+        "reasoning_output_tokens": 6177,
+        "total_tokens": 1618875
+      }
+    },
+    "thread-39": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2300027,
+        "cached_input_tokens": 2266752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14759,
+        "reasoning_output_tokens": 8313,
+        "total_tokens": 2314786
+      }
+    },
+    "thread-40": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 921826,
+        "cached_input_tokens": 852352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9782,
+        "reasoning_output_tokens": 6193,
+        "total_tokens": 931608
+      }
+    },
+    "thread-41": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1136780,
+        "cached_input_tokens": 1053312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19569,
+        "reasoning_output_tokens": 15594,
+        "total_tokens": 1156349
+      }
+    },
+    "thread-42": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1424726,
+        "cached_input_tokens": 1373952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31150,
+        "reasoning_output_tokens": 19878,
+        "total_tokens": 1455876
+      }
+    },
+    "thread-43": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 987679,
+        "cached_input_tokens": 946944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9258,
+        "reasoning_output_tokens": 3536,
+        "total_tokens": 996937
+      }
+    },
+    "thread-44": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 258818,
+        "cached_input_tokens": 235904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5933,
+        "reasoning_output_tokens": 2834,
+        "total_tokens": 264751
+      }
+    },
+    "thread-45": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 541945,
+        "cached_input_tokens": 504192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 21953,
+        "reasoning_output_tokens": 12572,
+        "total_tokens": 563898
+      }
+    },
+    "thread-46": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1072513,
+        "cached_input_tokens": 1015040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23043,
+        "reasoning_output_tokens": 10448,
+        "total_tokens": 1095556
+      }
+    },
+    "thread-47": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 536305,
+        "cached_input_tokens": 495744,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13475,
+        "reasoning_output_tokens": 4350,
+        "total_tokens": 549780
+      }
+    },
+    "thread-48": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 683403,
+        "cached_input_tokens": 650880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 24059,
+        "reasoning_output_tokens": 15481,
+        "total_tokens": 707462
+      }
+    },
+    "thread-49": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2891067,
+        "cached_input_tokens": 2842112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 36912,
+        "reasoning_output_tokens": 23362,
+        "total_tokens": 2927979
+      }
+    },
+    "thread-50": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 478970,
+        "cached_input_tokens": 436480,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9313,
+        "reasoning_output_tokens": 4312,
+        "total_tokens": 488283
+      }
+    },
+    "thread-51": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 3496021,
+        "cached_input_tokens": 3451520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37155,
+        "reasoning_output_tokens": 27741,
+        "total_tokens": 3533176
+      }
+    },
+    "thread-52": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 4131008,
+        "cached_input_tokens": 4086016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 34201,
+        "reasoning_output_tokens": 25166,
+        "total_tokens": 4165209
+      }
+    },
+    "thread-53": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1462173,
+        "cached_input_tokens": 1418112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9688,
+        "reasoning_output_tokens": 2240,
+        "total_tokens": 1471861
+      }
+    },
+    "thread-54": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2316335,
+        "cached_input_tokens": 2272896,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9683,
+        "reasoning_output_tokens": 5057,
+        "total_tokens": 2326018
+      }
+    },
+    "thread-55": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 3908129,
+        "cached_input_tokens": 3858176,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18579,
+        "reasoning_output_tokens": 9821,
+        "total_tokens": 3926708
+      }
+    },
+    "thread-56": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 11148055,
+        "cached_input_tokens": 11059456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47822,
+        "reasoning_output_tokens": 33768,
+        "total_tokens": 11195877
+      }
+    },
+    "thread-57": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 19088125,
+        "cached_input_tokens": 18984320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 76061,
+        "reasoning_output_tokens": 54383,
+        "total_tokens": 19164186
+      }
+    },
+    "thread-58": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 4397017,
+        "cached_input_tokens": 4358272,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 20438,
+        "reasoning_output_tokens": 15764,
+        "total_tokens": 4417455
+      }
+    },
+    "thread-59": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2260101,
+        "cached_input_tokens": 2237312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10780,
+        "reasoning_output_tokens": 7776,
+        "total_tokens": 2270881
+      }
+    },
+    "thread-60": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 12875449,
+        "cached_input_tokens": 12824704,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 33573,
+        "reasoning_output_tokens": 24227,
+        "total_tokens": 12909022
+      }
+    },
+    "thread-61": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 1498879,
+        "cached_input_tokens": 1086848,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23616,
+        "reasoning_output_tokens": 9110,
+        "total_tokens": 1522495
+      }
+    },
+    "thread-62": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 162337380,
+        "cached_input_tokens": 161171968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 434941,
+        "reasoning_output_tokens": 146901,
+        "total_tokens": 162772321
+      }
+    },
+    "thread-63": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 2830200,
+        "cached_input_tokens": 2364032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38260,
+        "reasoning_output_tokens": 21639,
+        "total_tokens": 2868460
+      }
+    },
+    "thread-64": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 3324490,
+        "cached_input_tokens": 2820992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27150,
+        "reasoning_output_tokens": 8771,
+        "total_tokens": 3351640
+      }
+    },
+    "thread-65": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 99022724,
+        "cached_input_tokens": 98014848,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 310379,
+        "reasoning_output_tokens": 130432,
+        "total_tokens": 99333103
+      }
+    },
+    "thread-66": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 88673833,
+        "cached_input_tokens": 88002304,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 342682,
+        "reasoning_output_tokens": 115608,
+        "total_tokens": 89016515
+      }
+    },
+    "thread-67": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 60713849,
+        "cached_input_tokens": 60416000,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 98411,
+        "reasoning_output_tokens": 45064,
+        "total_tokens": 60812260
+      }
+    },
+    "thread-68": {
+      "configuration": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "usage": {
+        "input_tokens": 13396851,
+        "cached_input_tokens": 13209984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 28245,
+        "reasoning_output_tokens": 9526,
+        "total_tokens": 13425096
+      }
+    },
+    "thread-69": {
+      "configuration": {
+        "model": "gpt-6-astra",
+        "effort": "ultra"
+      },
+      "usage": {
+        "input_tokens": 685268,
+        "cached_input_tokens": 619904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6638,
+        "reasoning_output_tokens": 837,
+        "total_tokens": 691906
+      }
+    },
+    "thread-70": {
+      "configuration": {
+        "model": "gpt-6-astra",
+        "effort": "ultra"
+      },
+      "usage": {
+        "input_tokens": 233835,
+        "cached_input_tokens": 211072,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3203,
+        "reasoning_output_tokens": 708,
+        "total_tokens": 237038
+      }
+    }
+  },
+  "verifier": {
+    "exit_code": 0,
+    "reward": 1.0
+  },
+  "verifier_ended_at": "2026-12-10T17:45:16.748826+00:00",
+  "session_usage_basis": "Unique Codex token_usage_record responses grouped by thread_id"
+}

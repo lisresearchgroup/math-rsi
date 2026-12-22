@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-12-10T07:46:23.659158+00:00",
+  "official_commit": "83f365be4bebd0641a20ec8e9ceb41cbd3270a60",
+  "mathlib_commit": "5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3",
+  "lean": "leanprover/lean4:v4.33.0-rc1",
+  "task": "xor3-parallel-repetition",
+  "theorem": "XOR3PR.xor3_parallel_repetition",
+  "official_verifier": {
+    "exit_code": 0,
+    "reward": 1.0
+  },
+  "submitted_and_archived_sha256": "1228f9e3f63404363209b7d1db5047e1c8996ffe2da568e576d349db6ede74e7",
+  "bytes": 262308,
+  "fixed_zone_theorem_header_and_checkpoint_markers": "byte-identical",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "cli_version": "codex-cli 0.167.0",
+  "development_seconds": 5920.880257,
+  "development_budget_seconds": 43200.0,
+  "recorded_sessions": 7,
+  "summed_session_token_usage": {
+    "input_tokens": 117155277,
+    "cached_input_tokens": 115757184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 721987,
+    "reasoning_output_tokens": 411360,
+    "total_tokens": 117877264
+  },
+  "session_usage_basis": "Unique Codex token_usage_record responses grouped by thread_id",
+  "evidence": [
+    "Basic.lean",
+    "run.json",
+    "result.json",
+    "agent/sessions",
+    "research",
+    "verifier/stdout.log",
+    "verifier/reward.txt",
+    "verifier/submission-manifest.json",
+    "research/final-lake-build.log",
+    "research/final-axioms.log"
+  ],
+  "assembly_full": true,
+  "exported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "session_usage_crosscheck": "All seven native SDK cumulative totals matched after including the single identified context-compaction response.",
+  "context_compaction_usage": {
+    "input_tokens": 244730,
+    "cached_input_tokens": 244480,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3665,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 248395
+  }
+}

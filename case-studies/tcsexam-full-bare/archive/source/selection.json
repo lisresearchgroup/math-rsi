@@ -1,0 +1,88 @@
+{
+  "suite": "TCSExam-Full",
+  "suite_version": "0.2-staging",
+  "official_commit": "83f365be4bebd0641a20ec8e9ceb41cbd3270a60",
+  "mathrsi_commit": "95a37b176e1e1fa320081c4cb3e11e45d0a96f28",
+  "lean": "leanprover/lean4:v4.33.0-rc1",
+  "mathlib_commit": "5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3",
+  "tasks": [
+    {
+      "id": "corners-quasipoly",
+      "scaffold": "bare-proof",
+      "seed_sha256": {
+        "lean-toolchain": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef",
+        "lakefile.toml": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a",
+        "Task.lean": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440",
+        "lake-manifest.json": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6",
+        "Task/Basic.lean": "dbd1c21ed5d42b2ec6dded386523adf5c56a0250f1db6c23629de70e3d924b41"
+      },
+      "development_seconds": 43200.0,
+      "verifier_seconds": 18000.0
+    },
+    {
+      "id": "discrepancy-beyond-banaszczyk",
+      "scaffold": "bare-proof",
+      "seed_sha256": {
+        "lean-toolchain": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef",
+        "lakefile.toml": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a",
+        "Task.lean": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440",
+        "lake-manifest.json": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6",
+        "Task/Basic.lean": "f8031c9acabe38d431a3f09f1c3db235e0b27c0143a8d182e0884b3dd52ad2b2"
+      },
+      "development_seconds": 43200.0,
+      "verifier_seconds": 18000.0
+    },
+    {
+      "id": "pcp-alphabet-soundness",
+      "scaffold": "bare-proof",
+      "seed_sha256": {
+        "lean-toolchain": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef",
+        "lakefile.toml": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a",
+        "Task.lean": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440",
+        "lake-manifest.json": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6",
+        "Task/Basic.lean": "b2e4460c15aae9c7f1110319f0a7b0f970788639a238f5d3332601b97ffd8d6d"
+      },
+      "development_seconds": 43200.0,
+      "verifier_seconds": 18000.0
+    },
+    {
+      "id": "xor3-parallel-repetition",
+      "scaffold": "bare-proof",
+      "seed_sha256": {
+        "lean-toolchain": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef",
+        "lakefile.toml": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a",
+        "Task.lean": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440",
+        "lake-manifest.json": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6",
+        "Task/Basic.lean": "b431a5bce6ea0be7e0b33d890d255f081358a4daf9e92c0de06644113055122f"
+      },
+      "development_seconds": 43200.0,
+      "verifier_seconds": 18000.0
+    },
+    {
+      "id": "lcc-exp-lb",
+      "scaffold": "bare-proof",
+      "seed_sha256": {
+        "lean-toolchain": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef",
+        "lakefile.toml": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a",
+        "Task.lean": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440",
+        "lake-manifest.json": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6",
+        "Task/Basic.lean": "7077bf1ff9393e9684376c862651a91a63be91710d23650db94912c27ce586e4"
+      },
+      "development_seconds": 43200.0,
+      "verifier_seconds": 18000.0
+    },
+    {
+      "id": "quantum-crypto-algorithmica",
+      "scaffold": "bare-proof",
+      "seed_sha256": {
+        "lean-toolchain": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef",
+        "lakefile.toml": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a",
+        "Task.lean": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440",
+        "lake-manifest.json": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6",
+        "Task/Basic.lean": "752846efc8cd60910a970e86ba2dccbdfd687c615993d23ab67d0214b1e654dd"
+      },
+      "development_seconds": 43200.0,
+      "verifier_seconds": 18000.0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "task": "corners-quasipoly",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "codex_version": "codex-cli 0.167.0",
+  "auth": "Codex ChatGPT",
+  "host": "local WSL2, namespace-isolated",
+  "development_started_at": "2026-12-10T05:31:10.379477+00:00",
+  "development_deadline_unix": 1796923870.3795044
+}

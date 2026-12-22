@@ -1,0 +1,6 @@
+LCCExpLB.linear_3lcc_exp_lower_bound (h2ldc : LCCExpLB.twoLDCLowerBoundProp) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n k d0 : ℕ) (δ : ℝ) (hkn : k ≤ n) (x : LCCExpLB.NormalFormCode n k d0 hkn),
+        2 ≤ n → 0 < δ → ↑d0 ≥ δ * ↑n → ↑k ≤ C * Real.logb 2 ↑n ^ 8 / δ ^ 2
+'LCCExpLB.linear_3lcc_exp_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

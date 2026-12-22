@@ -1,0 +1,7 @@
+# Pinned library survey
+
+Scope is local Mathlib at /opt/lean-lib/mathlib4. The Bare instructions disallow web or reference proofs, so the survey is of library interfaces. Toolchain leanprover/lean4:v4.33.0-rc1, confirmed with lake env lean --version in /app.
+
+A whole-Mathlib text search for discrepancy theorem names, Banaszczyk, Beck–Fiala, Kadison–Singer, or the probabilistic local lemma returned no relevant declaration. The library does provide general tools in Mathlib/LinearAlgebra/Dimension/RankNullity.lean, Matrix/Rank.lean, Analysis/InnerProductSpace/Trace.lean, Probability/Moments/SubGaussian.lean, and Probability/Martingale. These are possible ingredients rather than an imported discrepancy result. Concrete declarations are checked in scratch as the proof route requires.
+
+Concrete checked interfaces include LinearMap.finrank_le_finrank_of_injective and Module.finrank_fintype_fun_eq_card for a nonzero kernel, Matrix.posSemidef_conjTranspose_mul_self and its Hermitian eigenvector basis for the Frobenius estimate, isCompact_pi_infinite and IsCompact.exists_isMaxOn for a cube-face step, HasDerivAt.fun_sum, Real.hasDerivAt_exp and isLocalMax_of_deriv_deriv_neg for the line potential, and Finset.sum_coe_sort and Fintype.sum_prod_type for live-coordinate and signed-row indexing. The native route uses finite-dimensional analysis and exponential functions. These interfaces are exercised in the compiled focused sources under /research rather than inferred from text search.

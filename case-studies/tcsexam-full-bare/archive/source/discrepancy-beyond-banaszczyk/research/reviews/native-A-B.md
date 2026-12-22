@@ -1,0 +1,43 @@
+# Independent native A/B review
+
+## A — statement read directly from Lean before the natural-language instruction
+
+For each dimension $n$, a coloring is any real-valued function on the $n$ columns. The predicate `IsSign` requires each value to equal $1$ or $-1$. The type `Coloring` itself has no interval constraint. The predicate `discLe A b` asserts that some sign coloring has absolute dot product at most $b$ with every row. The theorem allows arbitrary $m$, including $m=0$, and imposes no row support bound. Column sparsity bounds the cardinality of the nonzero support in each column by $k$, regardless of signs. `EntriesPM` restricts each real entry to $0,1,-1$.
+
+There exist universal positive real constants $c,C$. For every natural $m,n,k$ and real $m\times n$ matrix $A$ with $n\ge2$, the specified entries and column supports, and $c(\log n)^2\le k$, some sign coloring has every row discrepancy bounded by $C\sqrt k$. Lean's `Real.log` is the natural logarithm. The comparison, square, and square root take place over the reals. The theorem is existential and prescribes no numerical constants, algorithm, or probability.
+
+## A — reread against the natural-language instruction
+
+The instruction matches the Lean translation. It distinguishes the large-$k$ theorem from the conjecture for unrestricted $k$. The requested deliverable is a Lean proof of existence of one full sign vector using only standard axioms. All auxiliary material used by the proof must live below the fixed-part marker in the existing file.
+
+## B — adversarial review of the native draft
+
+The direction and phase argument withstood the mathematical checks below. The stated big-row count requires the unweighted incidence bound. The weaker count from the draft's weighted incidence bound also suffices. The phase transitions need explicit record invariants. The review did not compile a Lean implementation.
+
+### Derivatives and linear constraints
+
+- Freeze phase labels, scales, anchors, and fixed coordinates during phase optimization and throughout $x+tu$ for differentiation. A locked row still contributes both signed stage terms to $F$. Big and retired rows contribute constant terms. For fixed coordinates $u_l=0$, differentiating row energy gives the displayed quadratic term because $A_{il}^2$ is the support indicator.
+- For each $l$, $D_l=0$ exactly when no stage row supports $l$. Each $\alpha_r$ is positive. In particular $\mu_r>0$ because a stage row has $s_i>s_*>0$. Set the corresponding column of $B$ to zero. Then $(Bv)_r=\sqrt{\alpha_r}(g_r\cdot u)$, including when the diagonal map $u\mapsto v$ is singular.
+- Differentiating $F$ gives $F''(0)/L=\sum_jh_jq_j''+L\sum_jh_j(q_j')^2$. The first summand is $\|Bv\|^2-2b\|v\|^2$. The identity $(CBv)_j=\sqrt{Lh_j}\,q'_j$ gives the second. The exact cancellation for the Frobenius norm of $C$ uses each row's original support, matching $\mu_r$. The bound for $B$ is $4$ per live column.
+- For the subspace lemma, grow an orthonormal family of violating vectors by picking a violating unit vector in the current orthogonal complement. Its size is at most the domain dimension. Summing Bessel over the rows of $M$ bounds the sum of squared image norms of the chosen vectors. At termination their orthogonal complement has the required norm bound. Pull the constraints on $v$ and $Bv$ back to $u$. Codimension cannot increase under a linear preimage, including with some $D_l=0$.
+- The cap $F\le n^3$ holds whenever the direction is invoked, including at the phase maximizer. Then $L>0$ gives $q_j\le3$, and $\sum_i p_i s_i=k\sum_{j\in J}q_j\le3kN$. For the draft's count $N/8$ of big rows, use $\sum_i s_i\le kN$ from column sparsity. The weighted bound gives $3N/16$ since $p_i=2$ and $s_i>8k$ for big rows. With this weaker count and the locked-row count $3N/128$, the two matrix constraints, the first derivative, and the fixed row values together have codimension at most $69N/128$ when $N\ge4$.
+- If $v=0$, $u$ vanishes on every stage support and $F$ is constant for the frozen phase records. Otherwise the second derivative is strictly negative and the first derivative is zero, so both short moves preserve the potential cap. The argument needs these moves when all live coordinates are strict and all previously unlocked rows have strict caps. Linearity preserves big and locked row values exactly.
+
+### Resets, locking, retirement, and termination
+
+- A normalized stage row has $s_*<s_i\le S\le8k$ and $S/2<s_i$. The phase uses the records at its start. At the maximizer the support count can drop. The transition checks the new count, retiring when eligible after release or resetting when $s_i\le S/2$. A row continuing its old stage locks if its old unlocked cap is met. A previously locked row leaves that lock when its stage ends.
+- For an old stage at the maximizer, $p_i\ge w$ follows from $E_i\ge0$ and $(e^t+e^{-t})/2\ge1$. A reset gives $p_i'\le2s_i'/(8k)\le w$. Release from big gives $p_i'\le2$ if the row enters a stage and $p_i'=0$ if it retires. Retirement decreases potential, and setting a lock preserves it. A fresh stage has $p_i'\le2$ and $T'\ge64$, so its unlocked cap is strict. At a reset point the old-stage offset estimate still applies to the old record even when support just passed the lower scale boundary.
+- At lock, $p_i=T$, and $z_i$ remains constant throughout the stage. The ratio of the current potential to the potential at lock is $\exp(b\lambda^2(E_i-E_{\mathrm{lock}}))$. Both energies lie in $[0,S]$, giving a ratio at least $1/2$. Thus $p_i s_i\ge Hk/4$ for each locked row still in its stage. The cap at the locking checkpoint bounds the stage discrepancy offset afterward through exact preservation of $z_i$.
+- Interpret “first reaches” at phase checkpoints. The compact maximizer can lie in a different component of the feasible set, and the proof requires only the feasible checkpoint. The set is nonempty because it contains the starting point. The box makes it compact, since all phase constraints are closed. For $u\ne0$ and $t\ne0$, the squared norms at $x+tu$ and $x-tu$ sum to more than $2\|x\|^2$.
+- The natural-valued measure $N(m+1)+(m-\ell)$ strictly decreases, where $\ell$ is the number of locked rows. A new endpoint decreases $N$ and outweighs losing all locks. With no endpoint, support stays the same, so a newly hit barrier becomes a lock and all prior locks persist. No big row remains when $N<4$ because $k\ge1$.
+- For small $k$, $s_*$ can exceed $8k$. Apply big-row precedence until release and then retire immediately if the new support meets the retirement cutoff. A direct big-to-retired transition has row value zero. An initially retired row also starts at zero. When a stage row retires, use its old-stage bound at the transition point. Its absolute fixed sum plus live support size is at most $|z_i|+2s_i$, since the active contribution has magnitude at most $s_i$. Every subsequently fixed supported coordinate adds at most one to the absolute fixed sum and subtracts one from the live count. This covers simultaneous endpoints and final rounding.
+
+### Constants and edge cases
+
+- Since $n\ge2$, $L>0$. Then $k\ge L^2$ implies the natural $k$ is at least one. With $S\ge1$, $2b\lambda=1/(2\sqrt S)\le1/2$ and $|g_{rl}|\le2$. Also $b\lambda^2E_i\le1/(16b)$, so $1\le\exp(b\lambda^2E_i)\le2$. The upper bound follows from $\log2\ge1/2$, obtained from $\log t\le t-1$ at $t=1/2$.
+- With $r=(8k/S)^{1/4}\ge1$, the identity $2T/w=128r^8$ is exact. The logarithm is at most $127+8(r-1)\le136r$. Also $136(4b)=69{,}632\le70{,}000$ and $\sqrt S\,r=R(S)$. The reset comparison uses $2401/4096\ge1/2$. At release $R(S)\le\sqrt{8k}\le3\sqrt k$. At a stage-to-retirement transition the old anchor bound gives the row bound.
+- At most three coordinates are live at termination, so rounding contributes at most six per row. The retired-row certificates also hold through rounding. Since $L\le\sqrt k$ and $\sqrt k\ge1$, discrepancy is bounded by $(24\cdot70{,}000+518)\sqrt k$. Empty rows, empty row sets, unsupported columns, and $2\le n<4$ are all covered. For $2\le n<4$, classify the initial records before skipping the phase loop.
+
+### Assumptions to expose in formalization
+
+The proof uses finite-dimensional orthogonal decomposition and Bessel, compactness and an extreme-value theorem on a finite box, the local maximum criterion by the second derivative, and finite-record recursion. Formal obligations include zero denominators on columns outside all stage supports, exact preservation of locked values within a stage, continuity and differentiability with records frozen, and exact equality at a cap.

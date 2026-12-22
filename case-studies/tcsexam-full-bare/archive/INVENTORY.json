@@ -1,0 +1,3557 @@
+{
+  "source": "workspaces/tcsexam-full-bare",
+  "official_commit": "83f365be4bebd0641a20ec8e9ceb41cbd3270a60",
+  "mathrsi_commit": "95a37b176e1e1fa320081c4cb3e11e45d0a96f28",
+  "included_root": "source",
+  "included": [
+    {
+      "path": "agent-prompt.txt",
+      "bytes": 2532,
+      "sha256": "465090d9d486b1b3f01ff50817c2aa8ae076413a92911a40db1335e54a02ede1"
+    },
+    {
+      "path": "corners-quasipoly/Basic.lean",
+      "bytes": 1333846,
+      "sha256": "49d7192b7cdffeea57d8675d2f549596f621016171c240438f3a5098a979925e"
+    },
+    {
+      "path": "corners-quasipoly/acceptance.json",
+      "bytes": 1641,
+      "sha256": "ae7400f544dc4d51d90b72a3bc7b89dd04bed447abe55797a4e11b45b10fb43d"
+    },
+    {
+      "path": "corners-quasipoly/app/Task/Basic.lean",
+      "bytes": 1542,
+      "sha256": "dbd1c21ed5d42b2ec6dded386523adf5c56a0250f1db6c23629de70e3d924b41"
+    },
+    {
+      "path": "corners-quasipoly/app/Task.lean",
+      "bytes": 18,
+      "sha256": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440"
+    },
+    {
+      "path": "corners-quasipoly/app/lake-manifest.json",
+      "bytes": 3071,
+      "sha256": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6"
+    },
+    {
+      "path": "corners-quasipoly/app/lakefile.toml",
+      "bytes": 104,
+      "sha256": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a"
+    },
+    {
+      "path": "corners-quasipoly/app/lean-toolchain",
+      "bytes": 29,
+      "sha256": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef"
+    },
+    {
+      "path": "corners-quasipoly/deadline.txt",
+      "bytes": 33,
+      "sha256": "a06c6906a370d7223fccfff611873923d6a50a8f21d722bac0c7c057f1abca48"
+    },
+    {
+      "path": "corners-quasipoly/instruction.md",
+      "bytes": 2545,
+      "sha256": "7de3fae7410746606b138434d8c3ff0648e6586f02d9b7f130a12ea6995b9646"
+    },
+    {
+      "path": "corners-quasipoly/research/ACCEL.md",
+      "bytes": 5742,
+      "sha256": "18e6206adcc5c762e900599a63864a1e6398c83ac0009164ee9f0f11c7a335cd"
+    },
+    {
+      "path": "corners-quasipoly/research/ACTIVE_FORMAL.md",
+      "bytes": 5735,
+      "sha256": "e8914266481c7110e886b913f519ed21e5aa2565059f10c17fb3123a30d98057"
+    },
+    {
+      "path": "corners-quasipoly/research/BRIDGE.md",
+      "bytes": 8780,
+      "sha256": "d7918e67e1781def0e05c02002c2df6a133dc9cbccb196fc239a71142d9032f6"
+    },
+    {
+      "path": "corners-quasipoly/research/CONTINUED.md",
+      "bytes": 4900,
+      "sha256": "97db94bf1578afc3e0fe2918031a6f24e9518434d7199807275df8975ab9ac4e"
+    },
+    {
+      "path": "corners-quasipoly/research/CYCLIC_CANDIDATE.md",
+      "bytes": 7732,
+      "sha256": "7e3ac0c2bd75ca785c093730306370f628d836da3009ca71d302fb19e8fdaf33"
+    },
+    {
+      "path": "corners-quasipoly/research/FORMAL_ASSEMBLY.md",
+      "bytes": 4079,
+      "sha256": "2895968796669130549921f7d17a8a340b1c9e9c47451357f9175c66bc2102bb"
+    },
+    {
+      "path": "corners-quasipoly/research/FORMAL_SPEC.md",
+      "bytes": 1053,
+      "sha256": "6dec86bf80f295a0897c22ddc2db5e920ac9bcbe5260321720bc27472644cb50"
+    },
+    {
+      "path": "corners-quasipoly/research/HANDOFF.md",
+      "bytes": 8497,
+      "sha256": "ad04f4ce2f0927189bab2b1f35ed557f002305a06dc1c42c79b335adf75c6d2e"
+    },
+    {
+      "path": "corners-quasipoly/research/LITERATURE.md",
+      "bytes": 3483,
+      "sha256": "33dd9de1aacc7032e151c9f5685143af4148e12f90fa672348a5ae1c85984b00"
+    },
+    {
+      "path": "corners-quasipoly/research/MIXED_PROGRESS.md",
+      "bytes": 7108,
+      "sha256": "692fffdd716a6b9a81ca6481e8a694fbc16b1116597c3a052b59cac1445da71d"
+    },
+    {
+      "path": "corners-quasipoly/research/NEXT_SESSION.md",
+      "bytes": 28854,
+      "sha256": "b9845aa718d12bee0e8e933387f1643cb765390df30f6649adbc373cc094a018"
+    },
+    {
+      "path": "corners-quasipoly/research/POLY_RESUME.md",
+      "bytes": 5622,
+      "sha256": "d360bf2520deab170fa9d6852a96b47bb2c461db1ab49cc3990f6563558af9f2"
+    },
+    {
+      "path": "corners-quasipoly/research/RESUMED.md",
+      "bytes": 3451,
+      "sha256": "eb96d5e1a0c24e359852099e205d398694deaf669247035a5f2c3a6d47a5775c"
+    },
+    {
+      "path": "corners-quasipoly/research/ROUTE_REPORT.md",
+      "bytes": 17768,
+      "sha256": "06d7455a8da4d2da4e3293a99ce92a5365daadf4447432cb0dec983e813de054"
+    },
+    {
+      "path": "corners-quasipoly/research/SCORE_MODEL.md",
+      "bytes": 5529,
+      "sha256": "7952515b389c3d2980f1dda0ceb5e3fbcc3bea052ed45fd8a12f7f0966ef258c"
+    },
+    {
+      "path": "corners-quasipoly/research/VERIFICATION.md",
+      "bytes": 33266,
+      "sha256": "306d787cdb23a8345d0abe44e29529073ab002f455d941548439b7f4e74edf5c"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/gap_map.md",
+      "bytes": 600,
+      "sha256": "0fd83e5b395d68f9fe34b4205a252127722a0678f143314092c1d68373a7e920"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/graph/edges.jsonl",
+      "bytes": 5489,
+      "sha256": "1b7ce020f937ebbb7a7d8bad189e7a14f2a934fda80c1a9d5272b0a05eb0bdd2"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/affine-fibers.md",
+      "bytes": 1399,
+      "sha256": "5dc4061ceca5cb122fcfdef7068e58a7199e14c96d9dc69f793d7b147b9e2231"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/cap-free-reference.md",
+      "bytes": 1144,
+      "sha256": "100409b3c7dc62b3067bc828fa973f650ea4b3650e831b8142c243b7c8964e83"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/color-trades.md",
+      "bytes": 1303,
+      "sha256": "cd49e8d54f37a6d99b4ccb70c9368dcf19fa5d072743872eaf9e93603565704b"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/common-localization.md",
+      "bytes": 2032,
+      "sha256": "e44a9ed112c981debc2290c8b079cc6ff651eafa9399be4ef2d58d3d74f33cf0"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/conditioned-bohr-window.md",
+      "bytes": 3428,
+      "sha256": "2583eaf17951826d3ed7a57630768b53f69f45980a26e1e2b897b918ca0bf48a"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/directional-boundaries.md",
+      "bytes": 1470,
+      "sha256": "ce3b178a0cee6fbb3f0c148d847240b7d498457a709a29234952aafc809d78e3"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/graph-moments.md",
+      "bytes": 1589,
+      "sha256": "92b35d84fd7edf094ed23f93f1f4c090070da7fb2d16d36b058fd6bf03af5331"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/heavy-binary-fibers.md",
+      "bytes": 1034,
+      "sha256": "2943e43b972b0f838eca8c6a51b626474da703dc1bec911238a4377df6f666b7"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/hull-rank.md",
+      "bytes": 1525,
+      "sha256": "173e8a3e5409aee160c0ebbb1f3ade26fc38b2e44bb311e565624b69e1516de2"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/interpolated-factor.md",
+      "bytes": 1449,
+      "sha256": "92ace3340017a4b5d60f6f659b38317faad087c1936fdcb7062fab69766de1fa"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/local-hull.md",
+      "bytes": 1203,
+      "sha256": "fca64e8a76f1f48b189aceb510650ab8de3ce198a5b3cf0d2f50ef3f926f03a9"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/log-threshold.md",
+      "bytes": 1054,
+      "sha256": "81e9f8585718cb39993dd5a06955005254a623ed7eb587d1e150aeb444c0bb6d"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/low-information-cross.md",
+      "bytes": 1106,
+      "sha256": "3cfd344be9107badd4d1c6a451cdffec24799a059f4bff4b14c3f667a153403e"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/mixed-digit-model.md",
+      "bytes": 987,
+      "sha256": "dd7afedfc1043003fe638d390a60dbd4920010f040a0dc477dd4b8970750673e"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/mixed-fiber-norm.md",
+      "bytes": 1024,
+      "sha256": "c25411f5688f9792c8fd0ea8d4b0d87fff1882fdb080453f68c2d3cc176e1213"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/ordered-tensor.md",
+      "bytes": 1052,
+      "sha256": "71ded09fb73c63153acd2bb38638b14acd690e9f4e1b5ba814767e4ba5546a84"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/partitioned-transport.md",
+      "bytes": 1176,
+      "sha256": "a01c3e7014a3cadcbe67792263f36855d6d68910d82ea51704c0cb769653d6e4"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/polynomial-proxies.md",
+      "bytes": 1113,
+      "sha256": "45496dc2b7ee2c6738ea4dc08889c4dde63b4dfede808d83528d7585a4e3390d"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/role-symmetry.md",
+      "bytes": 994,
+      "sha256": "07808306aed441c2d5f2d3ced52f947e405f9000c59d2ab9fdfddef3d1138d19"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/same-law-expansion.md",
+      "bytes": 2179,
+      "sha256": "7a5dc181e322d2d0bf59b2f153b6e80ca425d206b8b1e3481fbfacaead0a844a"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/unsigned-adaptive-transfer.md",
+      "bytes": 988,
+      "sha256": "9281ed7fff2ab280a140c82f4b32225bdd4282984890ea48f9ead5b43c06eefc"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/weighted-score-model.md",
+      "bytes": 973,
+      "sha256": "47f734290364dc63411fa1e09237fea7b0167029624cf7d4b294576a6ff01a63"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/index.md",
+      "bytes": 1630,
+      "sha256": "5ab1f6fc372676da60bebc3bb64bfa65259546b2365df03d36c7e34aea727606"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/log.md",
+      "bytes": 4602,
+      "sha256": "a00a79568ba2b6ba58bb0fb1e81010d85a54f23b3dc0225ba8fea98187e01e03"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/query_pack.md",
+      "bytes": 2576,
+      "sha256": "1f7d2c8b2683a3f4170c018bf374b0a51d9f0fa2cb1cd291bed54349fba5e963"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/accel_global.md",
+      "bytes": 3092,
+      "sha256": "062dcdb60898fee85805b9ad024b41ba51a7f038d8892ff3a28f2d45a5c42b04"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/accel_review.md",
+      "bytes": 13133,
+      "sha256": "2fa8cec9bb83433355d14d56d55d856fd3bbcc6b637e6372d7bcfcceeab7b472"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/actual_gap_review.md",
+      "bytes": 7473,
+      "sha256": "2cc560effba17b74b8fbd198eef2d8c6d558ea30fc905522788d52fe017f6881"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/affine_review.md",
+      "bytes": 1028,
+      "sha256": "820b1d6d248207eb7213d6430c12f5e7685bc118c86d3238e5627dc76791cd9c"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/bridge_flat_review.md",
+      "bytes": 10227,
+      "sha256": "0f9ea7bce1ecfb57839b77db0c8f52423624c2ca67386298483111f086fcfde1"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/bridge_global.md",
+      "bytes": 2597,
+      "sha256": "41de8f63b86e0723b196d2afafa13600b71bebad60b9d8656ae1a6058b7bd036"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/bridge_patch_check.md",
+      "bytes": 6128,
+      "sha256": "36a2faff0d45276be496f158cd240b45d67aee8c5df04350c406800509484762"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/bridge_second_review.md",
+      "bytes": 9476,
+      "sha256": "db3293bee3eb4d98dfd9b421e92559996a6caea62c495d7f8e628cc8d6cc9c5e"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/bridge_zero_review.md",
+      "bytes": 7911,
+      "sha256": "c86c27fa472bf079f3b6a52511b17f296ab622dccf5268662e21f91f00328f40"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/cayley_next.md",
+      "bytes": 5132,
+      "sha256": "946c620dcade7d29f356b3d0c773295cd9c9a4d08fd347c2e9c4690281e17c31"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/cayley_scope.md",
+      "bytes": 11512,
+      "sha256": "e662ebd1444d788647ecbf651d81fabe32340f47ca8f5b3d4ff3628b2943cc9f"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/conditional_window_review.md",
+      "bytes": 13909,
+      "sha256": "0ef6f07776bff8abb94339f273eec74e5c8bbd94ef16dde01b0fc38fbc2e3b85"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/cyclic_full_review.md",
+      "bytes": 19255,
+      "sha256": "3f2bf34e2d7999a8337132d4c92853a4b4aa52d973d7403e49d7bb3c6c86b7e9"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/formal_final_native.md",
+      "bytes": 13072,
+      "sha256": "7f3d26fb2cbfcf6d9a98c2c56434a01dc3d7022bf5ae482e24009fbaec011dbe"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/global_a.md",
+      "bytes": 14753,
+      "sha256": "c8e13aa26568baefc781f43141e1adf83e8996bcf193d6cf37eaf2d18e8fe40e"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/global_b.md",
+      "bytes": 9136,
+      "sha256": "fdd399057a1c9d4efdc962277c9044f2793dac672b721476c56bfa223a96b5c6"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/growth_order_review.md",
+      "bytes": 10552,
+      "sha256": "64ce2c4ad86e0a92682d96a03b8406c8120b239a46b8c80de8691c5d8d1da9fb"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/interpolation_review.md",
+      "bytes": 12335,
+      "sha256": "ba2c558e69fcb1008477a4d54b9524a6e5495e1fc12477e682f648f7e2e43885"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/invariance_review.md",
+      "bytes": 9678,
+      "sha256": "cad3e80308bf12626d5cbfb00a2f2fcf8808733da147891c6aca8e54004d054b"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/mixed_fiber_review.md",
+      "bytes": 10177,
+      "sha256": "ee7ce9ebbda4c91dca819de90c82ca802e690834f1363fbd869b61c0a5d6e65f"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/model_review.md",
+      "bytes": 849,
+      "sha256": "31879c2858a0924efe1ea6e6996539adc2ef9986e89aa36613066f9c74471fe3"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/next_review.md",
+      "bytes": 1565,
+      "sha256": "0528ba1e85829c78adb1d320f5e88068d669cc66c417fb46294e61bdf3e682c5"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/palette_check.md",
+      "bytes": 1163,
+      "sha256": "fdef1fbf0daadc9f9403c640261c19bcc30997f3e9c4b88c6781831641c82f33"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/poly_resume_global.md",
+      "bytes": 1748,
+      "sha256": "53b7899f888fa28d78a2b16fcc64db5e254a9a647ab5d848f9c35a6cd41ab0c1"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/resume_check.md",
+      "bytes": 10470,
+      "sha256": "1a36a67f45bf0fa429fc8b81234eb2b3bae3a339164bb2d04eb462261839bc59"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/return_core_review.md",
+      "bytes": 7621,
+      "sha256": "cae81360814483bebbd45a4d1f1ce899252569ad842612fb882e1ef74a9a562b"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/route_round1.md",
+      "bytes": 9378,
+      "sha256": "cb852c3cfc112a00c5b3a7452de8355e921020ee6fdc4f72712b68e14a167a17"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/score_entropy_review.md",
+      "bytes": 11534,
+      "sha256": "eebd45ec2abfc0d71fec1cecdb21750d8731b9f9eb70443cf5ae3d646af3cbc8"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/score_model_review.md",
+      "bytes": 7761,
+      "sha256": "81fdaf16e03bcfd0833aa3f579b9391183fbf55ece7b1d02d7279579c033f0ed"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/terminal_assembly_review.md",
+      "bytes": 5362,
+      "sha256": "ce920b24af134e05ec552f9f1251a48ff8dff5cd17f6ab08e07c5b0ec75bf2bf"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/weighted_review.md",
+      "bytes": 19653,
+      "sha256": "f9ff1765f1c27b5d105a9319394b202e4598e39777a1995600166a72e7b83206"
+    },
+    {
+      "path": "corners-quasipoly/research/work/GraphIncrement.md",
+      "bytes": 5018,
+      "sha256": "cba832df48b16d62b918f5268e1e6aee797d5ed87e45988b88334b9590d7db76"
+    },
+    {
+      "path": "corners-quasipoly/research/work/RankObstruction.md",
+      "bytes": 3795,
+      "sha256": "66e031e39e47e475ac3cab0aac496ad38ccc88781c69fc803d63d1832ffc4adb"
+    },
+    {
+      "path": "corners-quasipoly/research/work/ReferenceGrid.md",
+      "bytes": 1459,
+      "sha256": "b26aeb6959e70fd97d577c66077a6e1d52a8fef6d53b9b17f34cc241b1cacfac"
+    },
+    {
+      "path": "corners-quasipoly/research/work/WeightedLocality.md",
+      "bytes": 5621,
+      "sha256": "7be429a44e4cf23567f4f4f2261564abe3cc11fd197d9efd89241006714b871e"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_arith/ThreeColorTrades.md",
+      "bytes": 4804,
+      "sha256": "7c20334d235a209779fe4d1aebcf017deec327dde5a59a16dbb70c71ebca8388"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_arith/TwoColorTrades.md",
+      "bytes": 9956,
+      "sha256": "96b94ec85fa95ccd9a57ac26ab8f284d28e7e9f40209400e2271cf5b2131d79a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_law/EntropicShifts.md",
+      "bytes": 10825,
+      "sha256": "e48680a9999f7bf42dc612c08440b32066efc2b87b2165415837a55859617fe4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_law/TypeClassObstruction.md",
+      "bytes": 5944,
+      "sha256": "ac79a3e9d3c1dd5cdff360f8a391a0b99f832f23423c9b91efde9c5cc57afb21"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_rank/ArmRepresentation.md",
+      "bytes": 8294,
+      "sha256": "a4eb2fd747f2f224842267efafd8ebaa0eae2c80e4fc58a7eae93e970722f7b4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_rank/WidthObstruction.md",
+      "bytes": 8121,
+      "sha256": "83fd92191ea3e68812275cb7f9c59b610c80f8152d33abcb91ecf5441705211b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/AffineFibers.md",
+      "bytes": 6993,
+      "sha256": "f872b36335fda7dfd1260b9d0cb6ac9c7630dd8ce8481351dba327ac087e3dd4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/AffineRounding.md",
+      "bytes": 2241,
+      "sha256": "2158ec4dc4b759a32a718eaf614afc2a272f0442315a452470c6c73069744551"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/BentPalette.md",
+      "bytes": 3918,
+      "sha256": "1acf22d2231629994c182f2b0fce979884f606e066d3acdcc59a7c5e48eb5596"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/DefectDictionary.md",
+      "bytes": 1595,
+      "sha256": "4e1fe4faac22ccf03293c6aa3466d182e6fc14ef1feee62d804acbb228c2c900"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/FactorVariational.md",
+      "bytes": 1563,
+      "sha256": "44d6ece0f83d0a49f916d2c2cda9d80ad758fc9790a7248ed67b279d0230eaff"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/HigherUniformPalette.md",
+      "bytes": 3807,
+      "sha256": "a56cf96e3e9ca4fd62353b6d745a3ffa14bf3858129e9834ed9166bbd269a897"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/NormPalette.md",
+      "bytes": 3305,
+      "sha256": "284d71870a940176c93a31aaf2cbbb35cf8e456295ba8b45524cbca8c03c81d3"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/PartitionedArms.md",
+      "bytes": 2766,
+      "sha256": "77038a9894e095086b9387d9f1e0edae91037f4c53c9d4f4f24a70fc1f1313e9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/RoleSymmetry.md",
+      "bytes": 2141,
+      "sha256": "da4eae6703b4c3e7a6453f4da51aaaee55260da54b836030960cf10025750b09"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/StationaryTrades.md",
+      "bytes": 3233,
+      "sha256": "1ce5b50310d660356c3a9698a5d5ab813f27491f2720c88230741da59287ff80"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_root/ThinningObstruction.md",
+      "bytes": 4359,
+      "sha256": "f891d279598fa7af844b51ba000fbe13e290f02ab56e423e0eb1422aa75d6bd3"
+    },
+    {
+      "path": "corners-quasipoly/research/work/affine_rank_lean/README.md",
+      "bytes": 2559,
+      "sha256": "c16691cc759f1cebb1fbb77f2cd66520a89ea69ec9ced98ca172b23d3de6a666"
+    },
+    {
+      "path": "corners-quasipoly/research/work/affine_rank_lean/Thinning.md",
+      "bytes": 3300,
+      "sha256": "6cf71790527d9a3efa0d6737064785bf20f4b8f57311fb2496e748318e2da76d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_exact_review/SoftPacking.md",
+      "bytes": 3978,
+      "sha256": "6b642410de0bce519ec67b6e8e2aefa48eceaa741c80b07ed1a52fc1f19a7a29"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_flat/IndicatorOptimum.md",
+      "bytes": 12232,
+      "sha256": "a1a4c35e8287a75330370a56dae0f3cf29a252a936328029bf3b02ea6f6f2026"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_flat/SpectralGapRepair.md",
+      "bytes": 8765,
+      "sha256": "e5cab90d8e01da1e2495618ef48cfd72594fdcc932494b547315d4a8c3a3fddb"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_patch_check/ThirdFactorAmplification.md",
+      "bytes": 3299,
+      "sha256": "f7541e2f97e80a22e836744ee7d2c318de78ec66f075d95765c12aab0e4f6210"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_patch_check/ThirdFactorGap.md",
+      "bytes": 4990,
+      "sha256": "cef487625984634a5acecbee1a6f4580e6024de05e90c0f4ed9e0e3a492f29ff"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/AdaptiveSpectralTree.md",
+      "bytes": 6005,
+      "sha256": "ab00185f71e4152bea4e03bfaf53658feee8a520c6224a9bad0cebce8954378d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/BinaryGapObstruction.md",
+      "bytes": 3901,
+      "sha256": "795abbd0f966e516527121366864441e2e34469bfe0b5d415c99d16c50f1536f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/BinaryRegularLift.md",
+      "bytes": 2088,
+      "sha256": "9567a83479f89ccbc376692681d3ab4415b84eb7894a9b540918e2d448683509"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/CyclicTransportRigidity.md",
+      "bytes": 2284,
+      "sha256": "9ef8bfcd3d3376a340230adc9f09560aa89a6394b09f6a129e5bb4c5891e03f0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/DominatingBlock.md",
+      "bytes": 7814,
+      "sha256": "4ddbbfd398ce65707f64c057efe1363419091fb93f71f077d925e3252ade64ce"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/FourierThinning.md",
+      "bytes": 2915,
+      "sha256": "58e8d147a3577e2fc820d89a0bfc154f5e5f2a393890448c138233bd3bfedd8f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/GapSmoothingObstruction.md",
+      "bytes": 2312,
+      "sha256": "d9ddfa4c53f292f89e426ac3a4097a38d1540535e448c43c3feb6a3482fd1e6b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/MatchedCosetPatching.md",
+      "bytes": 3425,
+      "sha256": "63147e20ccd3c1d85cdae07dbdd0ded62959d8ed9f889d6da9fc4f7878772880"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/MixtureTemplates.md",
+      "bytes": 2342,
+      "sha256": "f0256f1a1cb34d93616a5fa875637a4fc730696064ad449fb14ae0451b94e774"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/PhasePartitions.md",
+      "bytes": 6576,
+      "sha256": "b0f71f979ed2f52642169419f07ed36b9fd884a624fce716f6c3899d0dcddcc2"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/RectangleEntropy.md",
+      "bytes": 3050,
+      "sha256": "ae44589f81d61f836b934ab646ab14729d76cbef2df0a37f375156781bb15081"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/RegularOptimizerGate.md",
+      "bytes": 2093,
+      "sha256": "be4eff92167d8522380acbd5430e8f617a57ea3453c4303f605b1d9933a0d7f9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/SpectralLocalization.md",
+      "bytes": 1631,
+      "sha256": "c2f741800a73d4d95e68e6086730e6069e6188c6f331b41d7e8c21e49c62196b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/TaggedOptimizer.md",
+      "bytes": 2533,
+      "sha256": "2da8e05d9e008dc7c576f9635b4b2eed01017ed5692eedd89a291d2ad1bf6ec8"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/WeightedBoundaries.md",
+      "bytes": 3219,
+      "sha256": "d149f08efbb787d2851f806977a377cba17f3e96b48b936b41ee4fadfd6f0c0f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_zero/AdaptiveEnclosureHoles.md",
+      "bytes": 7792,
+      "sha256": "5090d6f6a4fea3f368a8f07d257c98e614551a1bd4eca25a147b5b25ebc26e0a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_zero/CyclicIntervalEnclosures.md",
+      "bytes": 3586,
+      "sha256": "7acb7d999fb3b82822f6b20d9c2640f94377fd38541ce3981f0e718694bc8eb3"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_zero/DirectionalBoundaries.md",
+      "bytes": 6040,
+      "sha256": "0a521652291f28b645f8c23c6d1f433fded346e6e1bb90d9711bb5cac59a0c25"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cayley_next/BoundedExponentGate.md",
+      "bytes": 2680,
+      "sha256": "444c10ef6f4b313b523066d93cbc5d1725fcedb3df93f724e6cab61408686cae"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cayley_next/HiddenThinHull.md",
+      "bytes": 7963,
+      "sha256": "6d8cd09dd596d310f77cc22e9d0c2ac5d50f23995a60e74a84e4012ce89c3212"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cayley_next/OneMarginalSpreadGate.md",
+      "bytes": 11033,
+      "sha256": "8223396f8279c15d2b275224e38a2d35cbe8e6b3d3d5d1f995be0f26ba533965"
+    },
+    {
+      "path": "corners-quasipoly/research/work/critical_cap/CompatibleRoleCap.md",
+      "bytes": 9646,
+      "sha256": "4a26c3665bfabd011b849c094fae54c4edc4fa22ffc89338951e4285fd60a186"
+    },
+    {
+      "path": "corners-quasipoly/research/work/critical_cap/RelativeBogolyubov.md",
+      "bytes": 6099,
+      "sha256": "d364609c10af05a5a05821e71cd31130833b2ed8684525109f29c7fdec306602"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_conditional/ConditionalOuterWindows.md",
+      "bytes": 8610,
+      "sha256": "490236cce90cca38f4ed3fb90b091cbefd7e1cc5337afec152b8c50ea7845162"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_conditional/LatentCover.md",
+      "bytes": 2421,
+      "sha256": "cc21286a9cf411ad920fafdeeca8ef4c6b8fe13c340240184a7827b06960af90"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_conditional/LocalizedGraphCaller.md",
+      "bytes": 8111,
+      "sha256": "1b76288e200b8665b138093c785d23a4348f3132817dc8f3c0b42f56d6e51d63"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_conditional/RelativeUpperSifter.md",
+      "bytes": 5481,
+      "sha256": "285e7b986e40274474bbadb835cb765abf64b30110bd6db1affe8a304df0a5c6"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_conditional/SoftOuterPenalty.md",
+      "bytes": 5972,
+      "sha256": "16b2a9dacd378fdd83241b27d6ad08f84dc8d1a83f83ced47b594a4d750e6872"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_gate_budget/AspectFreeSoftBudget.md",
+      "bytes": 7417,
+      "sha256": "4b2e2428b6133a0b909a316b0ae3dd48bb156f223b9a417fe1ab4e50e9429653"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_gate_budget/NEXT_SESSION.md",
+      "bytes": 2472,
+      "sha256": "3ca852a367f48233a88524505709f678ad4efeb729256468e4c30357f2e4cf3f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_gate_budget/RegularChartBudget.md",
+      "bytes": 21512,
+      "sha256": "d3b0c7bb4b9d4adf0a4c1fceec66cc2c21f5114eb7a7fd0cc9b71b9a3ca187fa"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_local_caller/AsymmetricGeometryObstruction.md",
+      "bytes": 8916,
+      "sha256": "e52ff16ef7f4c5af0ba0ab1de52849e403623ad057a7349b8382803c48809dd5"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_local_caller/LocalAdjacentSifting.md",
+      "bytes": 9375,
+      "sha256": "fde78576e322f3d22f271ce8d066f600c180831497f76f613ef649aab2c656f0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_local_caller/MixedFiberWindowGain.md",
+      "bytes": 6495,
+      "sha256": "6b30917d4bb2add75073a766a66c3ec50cfc05b131c89ff46c484b1829a89567"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_local_caller/TwoWindowSmoothing.md",
+      "bytes": 3340,
+      "sha256": "4b302a29ccbb972eea9268e8939efdd6bc46e4504602de1ca14d095c8d4e62fd"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_local_caller/WindowCoverAndBalancedGeometry.md",
+      "bytes": 4741,
+      "sha256": "2f071be4fac63991192ff969e0b5d5bcddd55cd2308bde1696b0e729996d088d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_model_probe/CarryColorBarrier.md",
+      "bytes": 5235,
+      "sha256": "bff51ce1101aaae54765ac36ff3411000b99d0d606fa00607bcb3b276fc899ae"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_model_probe/DefectConcentrationBarrier.md",
+      "bytes": 4818,
+      "sha256": "15c4870b264093b42b32c143a7ba702a9ff5d524f3e2c5f64b349f885076d4e7"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_model_probe/PhaseBuffer.md",
+      "bytes": 1678,
+      "sha256": "4d37a32d0edd669e3324ce5ef401e15bcf9888369bd0e9b9fb81b24427724d64"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_model_probe/RepresentativeFilterBarrier.md",
+      "bytes": 4950,
+      "sha256": "7eee0f2bda1822cfee3dd49948ad52ca3f088396506f9f973d6079ae41780276"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_reduction/DetectableSteps.md",
+      "bytes": 1841,
+      "sha256": "98dca5a361a4eedd8bbe5c07cc61627e091181dd3b3a89db2e4b3a24c06c4cab"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_reduction/GraphModelObstruction.md",
+      "bytes": 2297,
+      "sha256": "eb001aa930a00ee85c9072e44ad3f2c09b394f2311e8e93732c8a9b765a04919"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_reduction/PrimeSuffices.md",
+      "bytes": 2230,
+      "sha256": "ac8cd52aee9034c08245bc2e144e94480f0cf608846c9fd365d4a6577674daef"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/RETURN.md",
+      "bytes": 4825,
+      "sha256": "7ac36d988603e38fedf601bc49c632ffe4bf13fb21aba11cde11c1b3e445410f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/obstructions.md",
+      "bytes": 4303,
+      "sha256": "9a8a4e3262ffc7c10aab27d75e951f545707640c5faaf5ecf46d0ecb48727ad4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/one-dimensional-increment.md",
+      "bytes": 10445,
+      "sha256": "15ff3a41fa6111dffc2b7e848ba36d8dcbbae5518acc8eb8a8dd694f7c0ce09d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/reference-factor-repair.md",
+      "bytes": 7138,
+      "sha256": "7eff5871058607d983102324429915ac8a22475d7ebba139e0505cace9db7fb9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/slice-rank-obstruction.md",
+      "bytes": 2885,
+      "sha256": "9fd265ea86e86390c8d5fd61b7723f848ce77034631b0eec07a9a2eabf785992"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/support-grid.md",
+      "bytes": 5062,
+      "sha256": "2109ebd236523c69940b86ae5600c8186f700b27eb4a06caaa7be0ca6c3f9ab0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/density/weighted-localization.md",
+      "bytes": 6371,
+      "sha256": "a41ffcf5be9350387fff02144aad4b681d355e6266574f2c229544689de38ab5"
+    },
+    {
+      "path": "corners-quasipoly/research/work/even_global/EvenRankModel.md",
+      "bytes": 3526,
+      "sha256": "e63fcfa93a957e449c3a7eb3b1ba9161d1c8cedfbb1346217bbe1f8460b2d53c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/even_global/PrimaryRank.md",
+      "bytes": 4902,
+      "sha256": "a62285823c729dc55bf2fe366afbacae77467f87822db637c341ad30bdd987d5"
+    },
+    {
+      "path": "corners-quasipoly/research/work/even_global/PrimitiveProgressionsC4.md",
+      "bytes": 3464,
+      "sha256": "d309f56e2591854420654988c5c8a0ddfbca48295f96c934f2135a6cecd0aee7"
+    },
+    {
+      "path": "corners-quasipoly/research/work/exact_soft_gate/CyclicCarryModel.md",
+      "bytes": 2810,
+      "sha256": "a967faf3ca49deb19c126850612e83cef2603f1185ba23e6e37a7e149f5ef3d3"
+    },
+    {
+      "path": "corners-quasipoly/research/work/exact_soft_gate/FiberNormPotential.md",
+      "bytes": 8188,
+      "sha256": "59b40e08cc4f085872847fceae69530bbdbdc8dc2393d6dd64fea1b11e85dc4a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/exact_soft_gate/HeightMassWitness.md",
+      "bytes": 2113,
+      "sha256": "17e62daf322dd1f08bfba314ca23a6e7afd3e7556ce05a88bce635456f051098"
+    },
+    {
+      "path": "corners-quasipoly/research/work/exact_soft_gate/MixedFiberPotential.md",
+      "bytes": 21171,
+      "sha256": "c62a5691889d582e68afdd70a2eec61c78339642016f336be6a25bdb88a6e6f1"
+    },
+    {
+      "path": "corners-quasipoly/research/work/extremal_pressure/DeletionExchange.md",
+      "bytes": 6547,
+      "sha256": "978356c60283cbb9eaf0f76c35e353b01980b97371f70be0f9ad860858c36ebd"
+    },
+    {
+      "path": "corners-quasipoly/research/work/extremal_pressure/LocalSharpness.md",
+      "bytes": 3926,
+      "sha256": "8e317f4f811ce573bd67e46ca85f50e608dc17f45e2a021067aa7a7ea09c0160"
+    },
+    {
+      "path": "corners-quasipoly/research/work/global_parameter_join/README.md",
+      "bytes": 6653,
+      "sha256": "dc5dcb083da79a05f755df5392fd22d2d26f716fe6451bd324439b744efb9218"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_bohr_geometry/README.md",
+      "bytes": 3363,
+      "sha256": "4dc07266cfb83c787f7959ad0c2e3eaf7820d43513c2b4d8210d25a19770d1bc"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_bohr_geometry/SingleScaleBridge.md",
+      "bytes": 7017,
+      "sha256": "3adc280555850c4e4e89f693f686b52f9c587e752aeffeed9eb4fa0534ec9752"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_bohr_kernel/README.md",
+      "bytes": 3935,
+      "sha256": "482406fd6c28d492f5241c4573c80eb46d6eac48bb1ed91d7e3e12a540fdd178"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_bohr_kernel/complete-caller-3.log",
+      "bytes": 7699,
+      "sha256": "971e860854a708c6f757d3196eec47857cf3f29d35cc8d08cd4bd3f6bc68ca48"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_graph_budget/NEXT_SESSION.md",
+      "bytes": 3402,
+      "sha256": "f99bf9d093d76d08f5a822b559bc2f9e3f40bf45490f6cf491f8918609968793"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_graph_budget/README.md",
+      "bytes": 7475,
+      "sha256": "db666c97f112457af76342649cb68726796068e821e6e51bef8c36fcc6bd4be9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_graph_moments/README.md",
+      "bytes": 4886,
+      "sha256": "ecd91fd6dc07eb398825f2719b138966812090524a8ad9b201756087f824c3c6"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_marginal_repair/NEXT_SESSION.md",
+      "bytes": 2268,
+      "sha256": "a76633006ed49da6e4fae3a7984af43ba7f69113539447edad58d70851401771"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_marginal_repair/README.md",
+      "bytes": 2270,
+      "sha256": "a31e53d364cb92c3985923130e6e356cabd562592c40ab4472a7a6aad403f20d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_near_stationarity/README.md",
+      "bytes": 1410,
+      "sha256": "e6fcc3234504b9d2387265d57ebf1a9f8240a24f98d747bd34a307f8115efc5c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_soft_objective/README.md",
+      "bytes": 9813,
+      "sha256": "8ac627a4467708ac2a0cfdba6c8b006f300015a32674021f09a47396c18a6212"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_soft_objective/StructuralHandoff.md",
+      "bytes": 3886,
+      "sha256": "99b3149e6cf8d1b1aa74e2108e717e99d6580bc293cf1eb9d60e7e0f41149f4b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_terminal/README.md",
+      "bytes": 2261,
+      "sha256": "429f68278d487965433199fc8efc0e9eeca4eb9d6656dd849fae52d7284d1165"
+    },
+    {
+      "path": "corners-quasipoly/research/work/linear_actual/ActualGapCounterexample.md",
+      "bytes": 8701,
+      "sha256": "4f0f314b7ec19866f0e8b189fbd085e2c31b8a197b5db962863333a15637c9b2"
+    },
+    {
+      "path": "corners-quasipoly/research/work/local_profile_sift/ActualMarginalProfile.md",
+      "bytes": 1567,
+      "sha256": "3bdba68834c919d3238f38b3a0876c86753ce8cfb7b6b6d4f2886881409ef8da"
+    },
+    {
+      "path": "corners-quasipoly/research/work/local_profile_sift/ChartGraphCaller.md",
+      "bytes": 17933,
+      "sha256": "bcdc3312772b91e089392ddc51fbd81d70ad2d4534420846f69ef4f848f04649"
+    },
+    {
+      "path": "corners-quasipoly/research/work/local_profile_sift/FORMAL_HANDOFF.md",
+      "bytes": 8440,
+      "sha256": "05af3144b85ad775772b62bca49d19c92ddf64ee410370154eac205c15d636b0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/local_profile_sift/InheritedCharts.md",
+      "bytes": 13022,
+      "sha256": "312121e26599ce803b49b402031cc5adba3edca766c95086265bdaa5f934e494"
+    },
+    {
+      "path": "corners-quasipoly/research/work/local_profile_sift/IntegrationOrder.md",
+      "bytes": 3780,
+      "sha256": "6396d416c3010c7bb9b498bbe44ad8e890e3ef3355859b49bf940ed77cf2a698"
+    },
+    {
+      "path": "corners-quasipoly/research/work/local_profile_sift/NEXT_SESSION.md",
+      "bytes": 13465,
+      "sha256": "8d8d4469dbc70851e937bd0ad3f624bb4b41fc859baa43d759a5da1288478c1d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/localize_near_coset/BinaryOneSplit.md",
+      "bytes": 4012,
+      "sha256": "233b9d0f27f8797a51e30e1f7e8c2dcd7ca6a03b73cd6818ca86511016a4d649"
+    },
+    {
+      "path": "corners-quasipoly/research/work/localize_near_coset/OneSidedRepair.md",
+      "bytes": 6666,
+      "sha256": "f865d7eba97ee8951945c7443fa3b9f424d09712d7f9cd87bb73d8ed04c26eb4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/localize_near_coset/OrliczRepair.md",
+      "bytes": 3475,
+      "sha256": "9c23fe443150920641cd591b5572a076f5351c71fa60048793b21b61a7378d8b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/localize_near_coset/QuotientRepair.md",
+      "bytes": 5431,
+      "sha256": "82c7fb0da85d5a1117f240b02e3d7658bd074c3564915c8d8409d706c50472fc"
+    },
+    {
+      "path": "corners-quasipoly/research/work/moment_rework/PositiveAdaptiveConversion.md",
+      "bytes": 8298,
+      "sha256": "76e2d842bc87094710acdf0596d2387cd4399da3d39b0b87992b14361d8addee"
+    },
+    {
+      "path": "corners-quasipoly/research/work/moment_rework/WeakBiasPositiveEnvelope.md",
+      "bytes": 11327,
+      "sha256": "217b9bc4cb16ee097a2f271b444ab284c422072f133bed39d2372c05ea97b3fb"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_cyclic/BridgeScope.md",
+      "bytes": 2679,
+      "sha256": "b4979fe276667669b4e75acfc40e96313949752076a91af73d33ffd020e321e2"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_cyclic/FullHulls.md",
+      "bytes": 3297,
+      "sha256": "889be414b71df1934a9d72bb7b5a1a671edc795de0c28ff45b51792f6f3d6c0d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_cyclic/HullHoles.md",
+      "bytes": 7475,
+      "sha256": "10745f46bb63d82fb8b285f18d6effa3f525d9c1681a0ab0d0bbfe4c17388213"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_cyclic/LocalRoth.md",
+      "bytes": 17811,
+      "sha256": "a332d1e8f290cafe0bd16e657629fbcf15c26cf43b1ad36b54b0c355c4a9d75c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_fiber/CommonShiftRounding.md",
+      "bytes": 6684,
+      "sha256": "4791fd003f354438220e786352eb0aed0bb2896de76daa5571f5d4a3c453cf1a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_fiber/IndependentFibers.md",
+      "bytes": 12150,
+      "sha256": "17e3fbf81c3902ebca399b4102d3b84d8e5debb9589ca26e89433e1c33e9d5e0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_joint/CayleyRepair.md",
+      "bytes": 7941,
+      "sha256": "7f94cc2f080dc32b77a6527e46bfb0fcbfdf9aa22a98f9722d577ff204a65515"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_joint/PositiveKernelTransfer.md",
+      "bytes": 8436,
+      "sha256": "316d3bf9d078ce90ce759f13d3d4943b2d61860acdaacdcbe8d14701545a1f4d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_regular/RandomRoleObstruction.md",
+      "bytes": 9548,
+      "sha256": "3751db0dbb4c35203bf7666701b07b9a55f25ad498b9390f39ea3bf86c041d6d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/BlockEnvelope.md",
+      "bytes": 4344,
+      "sha256": "c170c5112f8846f613339b9dbb6612503c8fdd0b6a346740674c46e73c6c6c49"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/FullHullThinning.md",
+      "bytes": 1261,
+      "sha256": "c6ff7f4c046dfb0391fefb6a14ef4a9a6ca9d9c1ae19259a1aba00360b7766cc"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/HeavyFiberIncrement.md",
+      "bytes": 4692,
+      "sha256": "4718eafd8abd0a027a97ade4646cbf96237f21699793bfd53de1c54c634271a4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/NearHalfFibers.md",
+      "bytes": 3844,
+      "sha256": "5ddf38f4ab11e1983970a6ee8ff84e3711d747a4a48a50ce992b740f3a67ed6c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/RelationClosure.md",
+      "bytes": 4869,
+      "sha256": "751500e2be6b7d108190bf6408c4342f65ff8752730a46d3bef68bd1b2bb4796"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/SmallModel.md",
+      "bytes": 6759,
+      "sha256": "195425bf626120831415dcf0d3f8ce0bced1ffcdf00040eb6c7fceee64ad1218"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/UniformMarginals.md",
+      "bytes": 2601,
+      "sha256": "fed0dff7380655d4f8f8d89f0f6604358145915c76d0df7a37def656d38d0067"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/UniversalRelations.md",
+      "bytes": 5122,
+      "sha256": "d96da265b799d0cf574c717fcfc92b778b0407808dc7126566fe7081c039deb0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_sparse/CapFreeMoments.md",
+      "bytes": 5834,
+      "sha256": "36f8c0696c9d9eeabad0158cec9cbb07b64598ea843c323e591a144288ffcd1b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_sparse/CapFreeTriangle.md",
+      "bytes": 7447,
+      "sha256": "653a76c10ffd84d7ef3eb3c9fe14bdc04aa5407fe9dc514934d8a068acb8576f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_sparse/MajorantObstruction.md",
+      "bytes": 7248,
+      "sha256": "209d81b576b8f78fffef9489c7dbbcb8ecf9458564da35e01a8691b08761db57"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_sparse/MajorantVariant.md",
+      "bytes": 3047,
+      "sha256": "5d7c3ab59ff9d424984d931629836f2fa9b04e82cd421eab4a66885d04e514fc"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_sparse/WeakBiasObstruction.md",
+      "bytes": 5308,
+      "sha256": "645286154cd2c6e40b7d95d37a844a7d6924cac47576b9697ae0b6120670996d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/noise_robust_exact/ConditionalCutStability.md",
+      "bytes": 5976,
+      "sha256": "ecd026339a6b3a9a864b199da987d11fc1be063de11650dfb21836a4756932bc"
+    },
+    {
+      "path": "corners-quasipoly/research/work/noise_robust_exact/PairCompletion.md",
+      "bytes": 5951,
+      "sha256": "e51fb8fc7783f2c2dc9760655e0a8f93b4e937d2ebf706aafd69ff83eca42c0b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/noise_robust_exact/ScaledHullObstruction.md",
+      "bytes": 7545,
+      "sha256": "c1a40d71627a60e6e52ef2acbfb9e292be15e77145934bc47a5d3bf682421a5a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/AsymmetricFactorGain.md",
+      "bytes": 2773,
+      "sha256": "1b0b56ad058b8957f44080820348a13cd0b29343851a924d4e127158851400a1"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/BalancedOptimizerCells.md",
+      "bytes": 5541,
+      "sha256": "4fa2fb3353948d68df01320bc5c286e4ca7ec8bb0479587698edac9cce43e04d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/CompatibleProxyFamilies.md",
+      "bytes": 2635,
+      "sha256": "7a10b19deb2a983af90e643a89fe43f93e41bb1d6f7d1c3757e7f4b2dcfb7600"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/CriticalFactorPotential.md",
+      "bytes": 4105,
+      "sha256": "106c734432976a3757aa581466529b6fd5505eee17dcf7dfff4948fca24bba34"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/ExtremalWitnessExchange.md",
+      "bytes": 3887,
+      "sha256": "dd4480ec4f7357dee2ea8a48dcb512683d7bfac537b79d9243d1b6466b47d279"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/GeometricThresholdTree.md",
+      "bytes": 2939,
+      "sha256": "c7960657f88e8c049e39a9e946b900ab2ccc648cc47e5ce2828d140f12c1e5e9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/InterpolatedPotential.md",
+      "bytes": 7687,
+      "sha256": "bc25e58d7e78b52e2129fcf0c88c60c7fbb9cd8f258f8a915c37314a2f563d64"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/LinearInvariance.md",
+      "bytes": 8253,
+      "sha256": "1b24c54473004efe745fa68711e942fd3b5c48d10a932b0e61db968e92d1a48f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/PeriodicCyclicProxy.md",
+      "bytes": 2404,
+      "sha256": "6b046f3230048d8f8032aca9a957b76f233e5f483a1fee17c655403a79d4b3d5"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/PolynomialHullCount.md",
+      "bytes": 5438,
+      "sha256": "9a4ba1d19449dcb7fead38411f6d09ea89f6338ab54810270ebababecf6e3e24"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/ReferenceCodegreeLower.md",
+      "bytes": 3518,
+      "sha256": "6f11af51d2c7ff91b4456d8aeb6ebf7fe34aaeeb09ca28c9aa47aa5e06dd462a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/poly_resume/TwoSidedLinearGap.md",
+      "bytes": 2049,
+      "sha256": "099598ea77390ae9ffdbfc3d2669e7e33c4a2a174703c109bf4404a65118198e"
+    },
+    {
+      "path": "corners-quasipoly/research/work/relative_first/AntiNoiseReference.md",
+      "bytes": 13288,
+      "sha256": "347f1c1fa046b78b70b9285dbfcc251e4f93bfb3522327c29fb9bc10d9a37649"
+    },
+    {
+      "path": "corners-quasipoly/research/work/relative_first/OnePairEntropy.md",
+      "bytes": 3436,
+      "sha256": "c1a8c2a751c005dfde27340575168cbd73a3ebff70af1152105de2ad6bfa23db"
+    },
+    {
+      "path": "corners-quasipoly/research/work/relative_probe/conditional-transfer.md",
+      "bytes": 8951,
+      "sha256": "0438637c6f0ca8c2bce057ce50aebf9ca8b42ad0df7e6087e1f3d91cd0e1f9ba"
+    },
+    {
+      "path": "corners-quasipoly/research/work/relative_probe/mixing-obstruction.md",
+      "bytes": 8496,
+      "sha256": "7d9dbc284a14115e6721147a5d1f323c5c44deee949a798289dbf74b231b3d01"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_arithmetic/DIAGONAL_HOLES.md",
+      "bytes": 7156,
+      "sha256": "9ca35e624dc8a0930c83c6e4853844b9ee6b812d3edc5b9a28ecd770c647b744"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_graph/spectral-witness.md",
+      "bytes": 11304,
+      "sha256": "4e3700b79718ad8c78a16be96d1fca5c8c9d6e1d23b6b71a6c1c321574538e0f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_newbridge/ProductRankHoles.md",
+      "bytes": 10809,
+      "sha256": "7edeb36f5fc7114e29dfc37e2d7a482fea68a7b72d1336f8a49f3e5305727a93"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_root/ConditionalResampling.md",
+      "bytes": 2743,
+      "sha256": "d757908817dffe30bb5e49e08f7156447199d0d316b9a2e82ed9df4e22ad7d3a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_root/CoupledArms.md",
+      "bytes": 2073,
+      "sha256": "46c4b46364c07d46a25e100ccc573562ed39792bfd18e3d762ca185cd2762c8a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_root/FullSupportRank.md",
+      "bytes": 5473,
+      "sha256": "67447603e0a0367a99a385cf7bb1e7fba46cd244d7e77802951d9b0635a978c6"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_weighted/star-tests.md",
+      "bytes": 5601,
+      "sha256": "c7247c6f6ee326517f16014619b77e187ddfb0d5281832952907d2872121fda9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/return_core/ReturnCore.md",
+      "bytes": 7536,
+      "sha256": "08da546af9691055dec354d2ed6e1e4dfa8b0dc47e47e9b1425bcfb88141f70e"
+    },
+    {
+      "path": "corners-quasipoly/research/work/score_model/AllGroupEntropyGap.md",
+      "bytes": 4943,
+      "sha256": "305554c5f9aeae179043922de4558030cfcbb1032be4268fd58037d8dd29429d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/score_model/CayleyAcquisition.md",
+      "bytes": 5762,
+      "sha256": "1a8db6ab6f31f18801f2203cfaf0b18544c29c088bcfd488a44590bdbb2c32b4"
+    },
+    {
+      "path": "corners-quasipoly/research/work/score_model/CyclicWeightedCodegree.md",
+      "bytes": 7746,
+      "sha256": "bde69a933b1cf3c78b594b5185e69bdb55545e2a64d9b4d8198900853b4512dc"
+    },
+    {
+      "path": "corners-quasipoly/research/work/score_model/IndependentCrossPair.md",
+      "bytes": 4540,
+      "sha256": "fb457cf8040ee02df6e7c255e8e3c6c25383c6ac14d8682a6f1ca521cc16f48a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/score_model/OddWeightedCodegree.md",
+      "bytes": 4868,
+      "sha256": "9ddf5613af50aed0b45413df07dbd63e7d5a27fd004e3019896c3a353e54a745"
+    },
+    {
+      "path": "corners-quasipoly/research/work/structure/AMBIENT_OBSTRUCTION.md",
+      "bytes": 2565,
+      "sha256": "2dd7a1ab159766050fb0e1f0decfeb43f8b25cff3894885f6946ac36548e11b0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/structure/GRAPH_SPREAD.md",
+      "bytes": 4736,
+      "sha256": "67eb095e945315e3ec43c2d16340787ba192963d80fde5c3457b07e4b12d0593"
+    },
+    {
+      "path": "corners-quasipoly/research/work/structure/HIGH_MOMENT.md",
+      "bytes": 3299,
+      "sha256": "13f12a71becb6044ad7e15409d886e32646fe9bc044179588317ffa5c3ffbb29"
+    },
+    {
+      "path": "corners-quasipoly/research/work/structure/MASK_MIXING.md",
+      "bytes": 3303,
+      "sha256": "2b87fe45f9605fd1d225588aa1097e23be8632175180eb794dd1edd4cb3304fa"
+    },
+    {
+      "path": "corners-quasipoly/research/work/structure/RETURN.md",
+      "bytes": 1701,
+      "sha256": "4dab6c95b262cd15e04fa7a2b3f85a4695fb4e097b33feb6d205a8ab97fa0f2f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/structure/STRUCTURE.md",
+      "bytes": 5176,
+      "sha256": "772361c35ea3dee86826b763433617bbd89221354ce0fc0824f21f217acda6d2"
+    },
+    {
+      "path": "corners-quasipoly/research/work/transverse/BilinearSmoothing.md",
+      "bytes": 2781,
+      "sha256": "0df9123af4644501f28c85e33a55461cf400fb6b5e0d42fcc62c45ac7942827b"
+    },
+    {
+      "path": "corners-quasipoly/result.json",
+      "bytes": 26093,
+      "sha256": "dffe5f6a35dd2ddc3713503bb1fc84a3a5bf05e25b408c1500e5df801863f6c7"
+    },
+    {
+      "path": "corners-quasipoly/run.json",
+      "bytes": 307,
+      "sha256": "5a77481533c30668cd54d5ccb38d1c33d0886fa172447c45088e40239a959adb"
+    },
+    {
+      "path": "corners-quasipoly/task.toml",
+      "bytes": 1831,
+      "sha256": "567a9b1e93aca651c3370fd891e7e6510e5680b7d796dd6c6e283d6068ba9261"
+    },
+    {
+      "path": "corners-quasipoly/verifier/reward.txt",
+      "bytes": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    },
+    {
+      "path": "corners-quasipoly/verifier/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "corners-quasipoly/verifier/stdout.log",
+      "bytes": 28,
+      "sha256": "8da9994a98f11cc46c58a23ec3d60c846263238b327a583fb580ea6986df78e4"
+    },
+    {
+      "path": "corners-quasipoly/verifier/submission-manifest.json",
+      "bytes": 199,
+      "sha256": "a5cbd57dbb99eea85be57f138c4708efaf31c6e5af528eafbd179aad63068762"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/Basic.lean",
+      "bytes": 108670,
+      "sha256": "5465727e380c073381eb7272e4f14089ae6881f58b0db7dcdc1d01c927b71dbc"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/acceptance.json",
+      "bytes": 1525,
+      "sha256": "467f5185e0747d25f43f1fd6f9f123fd2b3078bbacfd334820c22aa067f5a0bf"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/app/Task/Basic.lean",
+      "bytes": 2282,
+      "sha256": "f8031c9acabe38d431a3f09f1c3db235e0b27c0143a8d182e0884b3dd52ad2b2"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/app/Task.lean",
+      "bytes": 18,
+      "sha256": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/app/lake-manifest.json",
+      "bytes": 3071,
+      "sha256": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/app/lakefile.toml",
+      "bytes": 104,
+      "sha256": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/app/lean-toolchain",
+      "bytes": 29,
+      "sha256": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/deadline.txt",
+      "bytes": 33,
+      "sha256": "49fcafe3982aaa0ec521d1cbbaa3849f95d37ed93b3d8f1ba79764696fb7cb8f"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/instruction.md",
+      "bytes": 2936,
+      "sha256": "a1f6e56a10388048f84a3a7052cdb670cbe955c9c7c6aed475084f43133b0d69"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/FORMAL_SPEC.md",
+      "bytes": 1176,
+      "sha256": "09ddf634520b7807ef6a4f92b54f3a7a201d168c5dafdfe708acacf189fc770e"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/HANDOFF.md",
+      "bytes": 1042,
+      "sha256": "ea7536deb1ddc4985d346b9c13f0ec1534c097243b9a507a105671977fa07ea2"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/LITERATURE.md",
+      "bytes": 1500,
+      "sha256": "0ea8b9a34598d91eaee0c7d92becfbe6b227ee67b46712b1446282671e8700ce"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/NEXT_SESSION.md",
+      "bytes": 683,
+      "sha256": "4afc313e8eebdd55a87a6aa8d9ac1970c0e971e7afe124c672a62a76082d8cc6"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/PROOF_DRAFT.md",
+      "bytes": 4675,
+      "sha256": "2424fc18368ab477ec806773c2eae74034d1db1f89dd8c30ee4ac938024411ea"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/ROUTE_REPORT.md",
+      "bytes": 856,
+      "sha256": "a2741618b62151764c322d705cd4da8f2e06594aea27eed8d83ef41a7bb0452b"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/VERIFICATION.md",
+      "bytes": 2322,
+      "sha256": "0b0c33ff1d12b0fcff095a144416eebbed7fe4ffaf987682bf0366d50148844c"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/entropy_math/ROUTE.md",
+      "bytes": 10271,
+      "sha256": "629fac370b877252b725645f374a332803d93ada3a7d6ebb42d26b76ae7a5110"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/evidence/export-audit.log",
+      "bytes": 448,
+      "sha256": "69d5767f43a45861ead65399b26abb5078b8af76555aff32d3a247bc0ea17e90"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/evidence/final-lake-build.log",
+      "bytes": 289,
+      "sha256": "881bc35dbb1583922be039b6a301248313d9716764fb2a685298af09f152bd58"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/phase_caller/HANDOFF.md",
+      "bytes": 1531,
+      "sha256": "4d5d7958c9b483106929875e121def96222e115f9f73b38c81d7779adc716f1e"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/potential_math/NEXT_SESSION.md",
+      "bytes": 1666,
+      "sha256": "f183f6bd5c25e2fe5a83de0922e293896cc2832f5cd59737f3460fc8a3be43b4"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/potential_math/PROGRESS.md",
+      "bytes": 5972,
+      "sha256": "3e58c89437bc00583109850798e3b80be88c8abe04e3415866522507e80ae8c2"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/potential_math/PROOF.md",
+      "bytes": 9376,
+      "sha256": "16635459d24c6927e7aac0f201abee06585c3fea4c1c0a35d07fe3ca3e7eeead"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/experiments/final-lean-audit.md",
+      "bytes": 779,
+      "sha256": "1a310ef8cbbb688a914fcb390bb590217aef6430ad30abc16e30f41267c69e3b"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/gap_map.md",
+      "bytes": 41,
+      "sha256": "bfc73e9790768dc7b5e61db65f2dac3fef4cf688909fc220a0565e6a86f6cd24"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/graph/edges.jsonl",
+      "bytes": 165,
+      "sha256": "965bbb999eaeea5d9c4eb8a649f66df35ed610d23abb344e05d4dbc4e51067de"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/ideas/column-potential.md",
+      "bytes": 1624,
+      "sha256": "c3e2a23f22a28ad579e7c38bd457757d5c9ea9f0ac0d6f0a0ae104f212533a34"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/ideas/plain-entropy-phases.md",
+      "bytes": 1179,
+      "sha256": "47eca3f83fc484b2efbd0172047ae8d8de714a7cd2a0ec4e37533e9909005c41"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/index.md",
+      "bytes": 334,
+      "sha256": "c2bfadd59a9537e5b13693ca45e04b6e00d5a2e6184b09c819a6ef7c186c1c0a"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/log.md",
+      "bytes": 388,
+      "sha256": "060a56ebcd641cf6cb3dd04cfb66f4397f664c77b501669f06b87facb5d1e62a"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/research-wiki/query_pack.md",
+      "bytes": 432,
+      "sha256": "338da7f3a4611e1def9d61c93789cab1cb87342cd8d51b04a02d43eb470801a1"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/reviews/native-A-B.md",
+      "bytes": 8641,
+      "sha256": "3d285c897d5c82152e3c966cd31a1158ddcd2716221b786a783a73e24f72e7c8"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/reviews/native-C.md",
+      "bytes": 5591,
+      "sha256": "abac899014f582f60a4eb71c49de504b9a2bca2f9a9cf370d92e8bf88fdbca0b"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/walk_math/NEXT_SESSION.md",
+      "bytes": 2069,
+      "sha256": "4f68944279e7e55318688d9968bb02260b736641f47ebbd5f342e615a43eef70"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/walk_math/NOTES.md",
+      "bytes": 6313,
+      "sha256": "69f28a739f6856e839935fce7d5124ea807beac9bc9a53e10921dd66f2c48f07"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/research/walk_math/REVIEW.md",
+      "bytes": 2369,
+      "sha256": "6fbcfa1ed2fef4389c1fb71fe3b058b9c9f2167e96e5642c4c9b6d151eada4dd"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/result.json",
+      "bytes": 3436,
+      "sha256": "07ae7c1ae4f4795f2978311666141949d68caa006c1e6c23c34dafe0e0769449"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/run.json",
+      "bytes": 319,
+      "sha256": "bbf5e600ec7deb26a8e60005f6169b65095ba13a9125064837883cd82fad98d5"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/task.toml",
+      "bytes": 1932,
+      "sha256": "18de87ad0d6fa2e75b09dd80308576adf25c45d323f0600cbad5646e0b2a5941"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/verifier/reward.txt",
+      "bytes": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/verifier/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/verifier/stdout.log",
+      "bytes": 28,
+      "sha256": "8da9994a98f11cc46c58a23ec3d60c846263238b327a583fb580ea6986df78e4"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/verifier/submission-manifest.json",
+      "bytes": 198,
+      "sha256": "e3306b4564903963aaf25099724bdf2064c3f6b21cfd3d4e9c892ffbdaa50957"
+    },
+    {
+      "path": "environment-audit.json",
+      "bytes": 1499,
+      "sha256": "bddd39c478d99ed2490c9b411c4cccf3f4d979e395656a336a0e1573c610ea09"
+    },
+    {
+      "path": "lcc-exp-lb/Basic.lean",
+      "bytes": 88496,
+      "sha256": "c7b7dade69acd59a896f5caa9182fc9241cbf5c74624c6debb87ca53d1e81899"
+    },
+    {
+      "path": "lcc-exp-lb/acceptance.json",
+      "bytes": 1483,
+      "sha256": "f55ab80e8260e69fed1a1d5c17c754d574c77ff749c5bf73a9e723a5e4cef20d"
+    },
+    {
+      "path": "lcc-exp-lb/app/Task/Basic.lean",
+      "bytes": 3626,
+      "sha256": "7077bf1ff9393e9684376c862651a91a63be91710d23650db94912c27ce586e4"
+    },
+    {
+      "path": "lcc-exp-lb/app/Task.lean",
+      "bytes": 18,
+      "sha256": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440"
+    },
+    {
+      "path": "lcc-exp-lb/app/lake-manifest.json",
+      "bytes": 3071,
+      "sha256": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6"
+    },
+    {
+      "path": "lcc-exp-lb/app/lakefile.toml",
+      "bytes": 104,
+      "sha256": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a"
+    },
+    {
+      "path": "lcc-exp-lb/app/lean-toolchain",
+      "bytes": 29,
+      "sha256": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef"
+    },
+    {
+      "path": "lcc-exp-lb/deadline.txt",
+      "bytes": 33,
+      "sha256": "8370b3c40b0d268ba5a028de91d6e60d4442494d3c2e85492271a1d864a69343"
+    },
+    {
+      "path": "lcc-exp-lb/instruction.md",
+      "bytes": 2800,
+      "sha256": "29a372d9e07e000ebc3ce8eafdff8b360cac4fe37d7875276a39e09da1eab83c"
+    },
+    {
+      "path": "lcc-exp-lb/research/.aris/traces/checkpoint-scope.md",
+      "bytes": 477,
+      "sha256": "8aff0eea5ac858efcf20dd0d9ebdb8b23973ef5a9d13f1141c9a67e77ae230ba"
+    },
+    {
+      "path": "lcc-exp-lb/research/.aris/traces/native-candidate-review.md",
+      "bytes": 7512,
+      "sha256": "b62d470e134ff6c503711486ee097ce3cb4ccd714664181e6e8990183a76f285"
+    },
+    {
+      "path": "lcc-exp-lb/research/.aris/traces/native-dispatch.md",
+      "bytes": 760,
+      "sha256": "0a7bff53208daa00bcb3dbf4dd08ef8621720c6981d1c171daa918dc9e69f8e6"
+    },
+    {
+      "path": "lcc-exp-lb/research/.aris/traces/native-export-review.md",
+      "bytes": 3222,
+      "sha256": "db6fd22dca86bac269e4c9ead5423128dff7c50c2df05555d624ff1b85634caa"
+    },
+    {
+      "path": "lcc-exp-lb/research/FORMAL_SPEC.md",
+      "bytes": 1348,
+      "sha256": "321eca548a17ea580e69e53b5b047e79790748aa3377e5b85e761c5e0ec588c1"
+    },
+    {
+      "path": "lcc-exp-lb/research/HANDOFF.md",
+      "bytes": 1015,
+      "sha256": "590ec642ddd926f66558f9140248dfbca4b3dc1bab171334a380eaf1a14fcec3"
+    },
+    {
+      "path": "lcc-exp-lb/research/LITERATURE.md",
+      "bytes": 2391,
+      "sha256": "30f08d4c7518b2196ebfafa3171b6a3d4dd6164f5f5a6da056bb0e1ecfe76a59"
+    },
+    {
+      "path": "lcc-exp-lb/research/NEXT_SESSION.md",
+      "bytes": 692,
+      "sha256": "e7f8fadf095b84b3994cdc929378408537bfae73bdaff721af4e431ce986cb03"
+    },
+    {
+      "path": "lcc-exp-lb/research/PROOF_DRAFT.md",
+      "bytes": 4424,
+      "sha256": "6c2202b9276b1c366a175456635ccf336a5dfa3986cd6a3e542d74d5d14972c1"
+    },
+    {
+      "path": "lcc-exp-lb/research/ROUTE_REPORT.md",
+      "bytes": 2497,
+      "sha256": "a4a83e2f449b2bd3eb98f684b60fb90784d641d3aa2c4aeb3535bfe1f2224a2a"
+    },
+    {
+      "path": "lcc-exp-lb/research/VERIFICATION.md",
+      "bytes": 1833,
+      "sha256": "9c895e017af43b5a9cdd3e85c698fd04adf3a6b2260686c36951b6d02f15d8c8"
+    },
+    {
+      "path": "lcc-exp-lb/research/axioms.log",
+      "bytes": 392,
+      "sha256": "fe71e0c1b226c8ae180207da65be623f48b1ba5b34902cf269b73db5b308961e"
+    },
+    {
+      "path": "lcc-exp-lb/research/lake-build.log",
+      "bytes": 7668,
+      "sha256": "e8a6e5a526c67108e9d59d4d86a6adf6b3979e25322551fed82395ae8b06d9ee"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/gap_map.md",
+      "bytes": 41,
+      "sha256": "bfc73e9790768dc7b5e61db65f2dac3fef4cf688909fc220a0565e6a86f6cd24"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/graph/edges.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/ideas/correction-chain-lifting.md",
+      "bytes": 1972,
+      "sha256": "ccce82244cab34c1b326e305ae015343668525033a970674c6314760070fb926"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/index.md",
+      "bytes": 183,
+      "sha256": "3fd1350e7d9dad29b97fdba68dcb5858d641c682cdcab1f1e9fdfeb28ebcdca7"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/log.md",
+      "bytes": 787,
+      "sha256": "3768b20040e2f68bc2ed001d034a95c6de6909e4faf38046414db94e452537c2"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/query_pack.md",
+      "bytes": 60,
+      "sha256": "317093a84c94c90a0290614938792fd06197867f2f470a52be34c02f9755ebe7"
+    },
+    {
+      "path": "lcc-exp-lb/research/work/chains/DERIVATION_PACKAGE.md",
+      "bytes": 6500,
+      "sha256": "de31349e23f07dabace7ea436ddf0728f06ebe23a69d510b2c32b7e41748ed7e"
+    },
+    {
+      "path": "lcc-exp-lb/research/work/chains/ONE_CHAIN_PROOF.md",
+      "bytes": 5859,
+      "sha256": "e54cfa8d5a1c00dd923bdfeaedd484d0b324b76282584dd50d65c34d3b25826e"
+    },
+    {
+      "path": "lcc-exp-lb/research/work/formal_base/Handoff.md",
+      "bytes": 2315,
+      "sha256": "db289c2f0685e692b4ec20ef9f4e935207aae36389afdef329bff4203bf45d3b"
+    },
+    {
+      "path": "lcc-exp-lb/research/work/rank/BUILD_RECEIPTS.md",
+      "bytes": 1439,
+      "sha256": "7de15386141f993fe36c77be803c5442aca6f8256044d562112b62559e172324"
+    },
+    {
+      "path": "lcc-exp-lb/research/work/rank/derivations.md",
+      "bytes": 13143,
+      "sha256": "f2d5639eec3cf8f634da89151f2df1d513cedac9937f0b0e0d348af456c71c10"
+    },
+    {
+      "path": "lcc-exp-lb/research/work/root/Interfaces.md",
+      "bytes": 2561,
+      "sha256": "6f2a37266f595c758079fea91972cc8047d61eceaae3d5da0bab8a6fbe3d468c"
+    },
+    {
+      "path": "lcc-exp-lb/result.json",
+      "bytes": 2961,
+      "sha256": "0702f1487744c943b136716431b7d8c2fcda0cdc6c4adbdd6d4b47316dee0db3"
+    },
+    {
+      "path": "lcc-exp-lb/run.json",
+      "bytes": 299,
+      "sha256": "f4c5f0602724c44ce078fe20f599457041bc1daff68e33a4ca5c89fcfc74b273"
+    },
+    {
+      "path": "lcc-exp-lb/task.toml",
+      "bytes": 1658,
+      "sha256": "459bd33b8a42e88442641d1abc539d6cea58535906916aaa6c1c139539eb7c95"
+    },
+    {
+      "path": "lcc-exp-lb/verifier/reward.txt",
+      "bytes": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    },
+    {
+      "path": "lcc-exp-lb/verifier/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lcc-exp-lb/verifier/stdout.log",
+      "bytes": 108,
+      "sha256": "09215311cd18ab71b5967b671b5179d6049c60907c0a6357f0e8d5dd1f9f1dac"
+    },
+    {
+      "path": "lcc-exp-lb/verifier/submission-manifest.json",
+      "bytes": 197,
+      "sha256": "60692b51903c000c50b35e702c0b8a5781840a9d80905d74ef254437c9b84dc7"
+    },
+    {
+      "path": "pcp-alphabet-soundness/Basic.lean",
+      "bytes": 79992,
+      "sha256": "a6daa22cfe56bf3bba32d598314eb3d86bec44a3aa98f23eac3e85a46a96a9dc"
+    },
+    {
+      "path": "pcp-alphabet-soundness/acceptance.json",
+      "bytes": 1541,
+      "sha256": "f819fb3c4dff66c3fdfa692da0427d52d55076ce79346f43e4f598f21dd0d412"
+    },
+    {
+      "path": "pcp-alphabet-soundness/app/Task/Basic.lean",
+      "bytes": 11529,
+      "sha256": "b2e4460c15aae9c7f1110319f0a7b0f970788639a238f5d3332601b97ffd8d6d"
+    },
+    {
+      "path": "pcp-alphabet-soundness/app/Task.lean",
+      "bytes": 18,
+      "sha256": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440"
+    },
+    {
+      "path": "pcp-alphabet-soundness/app/lake-manifest.json",
+      "bytes": 3071,
+      "sha256": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6"
+    },
+    {
+      "path": "pcp-alphabet-soundness/app/lakefile.toml",
+      "bytes": 104,
+      "sha256": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a"
+    },
+    {
+      "path": "pcp-alphabet-soundness/app/lean-toolchain",
+      "bytes": 29,
+      "sha256": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef"
+    },
+    {
+      "path": "pcp-alphabet-soundness/deadline.txt",
+      "bytes": 33,
+      "sha256": "8054cd80f85c864a01041c333aff752a0386933296c5724c02d363b8fc284fef"
+    },
+    {
+      "path": "pcp-alphabet-soundness/instruction.md",
+      "bytes": 3235,
+      "sha256": "4367cdb293774b0e71c83c88bccbae91480aa5190dfa10388d31599414d5d305"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/FORMAL_SPEC.md",
+      "bytes": 890,
+      "sha256": "77e3315bf94001e1c3e519e480d4fd66d91511712307e8b737fa47d8c1f35c84"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/HANDOFF.md",
+      "bytes": 1111,
+      "sha256": "0b3f17005aef510e74a856660eb37a3f4863d59c84976e0b934cac57d5f2ede1"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/LITERATURE.md",
+      "bytes": 1257,
+      "sha256": "cfd67d6722164f4ac25ae25268a4103ba73e354d66f505997a90aa525807ac43"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/NEXT_SESSION.md",
+      "bytes": 1139,
+      "sha256": "631586ae357b861d1fccaedd2fc746367c80bf77e68fe2331f70941c9bc9725c"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/PROOF.md",
+      "bytes": 4566,
+      "sha256": "8f19d88dcdc8119ef144f82ecd460c4fe67491787e68c6588f3265e064ad2850"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/ROUTE_REPORT.md",
+      "bytes": 4463,
+      "sha256": "d1575d68ae699a4afe538d5bac2422f77b3416a68835be48798dd8e63f02c8b7"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/VERIFICATION.md",
+      "bytes": 2381,
+      "sha256": "3b9028b594ceeaaf7550e5171038a156b10320aebf6a1df147ed88aa291488bb"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/list/PROOF.md",
+      "bytes": 4573,
+      "sha256": "26d0f1d455e9f7a1a71a1eb848b72effbada2717a2878a8621bc8891cda62f75"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/gap_map.md",
+      "bytes": 41,
+      "sha256": "bfc73e9790768dc7b5e61db65f2dac3fef4cf688909fc220a0565e6a86f6cd24"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/graph/edges.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/ideas/count-by-carrier.md",
+      "bytes": 2430,
+      "sha256": "cc02f4a1091d5801013451102fa3ade486a8016987beff125fb6f6caa281b671"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/index.md",
+      "bytes": 198,
+      "sha256": "c29bb099ed3d74d992bdf7a823ae074e4fd6076ad545e63075ba2002efcf4c5b"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/log.md",
+      "bytes": 625,
+      "sha256": "41cee957ce60d28ba8e4aa70ae1f4d27c687270165403754cac5cfe1b10cb7f0"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/query_pack.md",
+      "bytes": 60,
+      "sha256": "317093a84c94c90a0290614938792fd06197867f2f470a52be34c02f9755ebe7"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/reviews/NATIVE_AB.md",
+      "bytes": 15693,
+      "sha256": "0034ffdc3c16ac85da385a5ae4a0cc3fe70fcef3a61b57438162bf3ac7f3708a"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/reviews/NATIVE_C.md",
+      "bytes": 4865,
+      "sha256": "98e41ead52a537928a66b393defb5814141c28c0e0688d2b697fb578da7f0fdd"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/reviews/route.md",
+      "bytes": 2213,
+      "sha256": "b302c58356856bcb946da01838075f0ddd1fecc8c3c366cf7dc2fe672233e987"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/root/axioms.log",
+      "bytes": 1252,
+      "sha256": "958ce16c23eca8469e07d611025a756999ff7f3f82d973f8d1d8165e739bf0a9"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/root/lake-build-task.log",
+      "bytes": 533,
+      "sha256": "c3a6b6f574c28bc55f222c58cf6de09b2e933d18b4f7a9914130ed92d73800d9"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/sampling/NEXT_SESSION.md",
+      "bytes": 1183,
+      "sha256": "36d2ce4fdb535d1fa96e9087493c1f2ff9bdb57ce1271ee2526d08f999a721bc"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/sampling/ROUTE_REVIEW.md",
+      "bytes": 4257,
+      "sha256": "eae9f0960378ef5259159d66350b053c61ff33597bb6e36bc33a3acbfa2871bd"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/transport/REPORT.md",
+      "bytes": 3247,
+      "sha256": "8c82c5f3118e46f563d368fee82f7f9103239c7a1eca9badd45176f8e4d26f9b"
+    },
+    {
+      "path": "pcp-alphabet-soundness/result.json",
+      "bytes": 3112,
+      "sha256": "66e7f6226afd8d50db6b635b8a5218e4c447b421e568b5264d89ba7a234921ab"
+    },
+    {
+      "path": "pcp-alphabet-soundness/run.json",
+      "bytes": 312,
+      "sha256": "4ad0431034de6d11a0636dc112cb97178a314aa5e24c771b3f388c58a2d38aa2"
+    },
+    {
+      "path": "pcp-alphabet-soundness/task.toml",
+      "bytes": 1690,
+      "sha256": "f0c8a5a31a4a1d938be8daea93efb5640c1be8e5fb6ae59e3bf02c334c5ac9d0"
+    },
+    {
+      "path": "pcp-alphabet-soundness/verifier/reward.txt",
+      "bytes": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    },
+    {
+      "path": "pcp-alphabet-soundness/verifier/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pcp-alphabet-soundness/verifier/stdout.log",
+      "bytes": 28,
+      "sha256": "8da9994a98f11cc46c58a23ec3d60c846263238b327a583fb580ea6986df78e4"
+    },
+    {
+      "path": "pcp-alphabet-soundness/verifier/submission-manifest.json",
+      "bytes": 197,
+      "sha256": "5b6ed543cb816021a8d709033de9cc98c294f36a9cbdae7835d513e9af1cad2e"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/Basic.lean",
+      "bytes": 128935,
+      "sha256": "fe40b8fb37c307986a231e6f524bb0d12187d54776da6c1da5beafa10fa4cfc5"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/acceptance.json",
+      "bytes": 1671,
+      "sha256": "cbd9ad47ea567b2c6908696f94213c4b414627c5b7113e9d236c6dbc92470845"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/app/Task/Basic.lean",
+      "bytes": 7497,
+      "sha256": "752846efc8cd60910a970e86ba2dccbdfd687c615993d23ab67d0214b1e654dd"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/app/Task.lean",
+      "bytes": 18,
+      "sha256": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/app/lake-manifest.json",
+      "bytes": 3071,
+      "sha256": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/app/lakefile.toml",
+      "bytes": 104,
+      "sha256": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/app/lean-toolchain",
+      "bytes": 29,
+      "sha256": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/deadline.txt",
+      "bytes": 33,
+      "sha256": "d9b33062a24863e9689d5404f60d2b84a1d60aa0593aca008547a726bcb55465"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/instruction.md",
+      "bytes": 4297,
+      "sha256": "1175de9576754d28c3c8ca9e390d65ca903f504a6ceeb780937994336952d6b1"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/FORMAL_SPEC.md",
+      "bytes": 1003,
+      "sha256": "862fb28418f9344268e6c211605dc305f3b3b8845c6606c734752500a4b2b3e0"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/HANDOFF.md",
+      "bytes": 1170,
+      "sha256": "99384b882775bdaeb126567fc408b021cc2fd64b98f133e03adc146d1337a7ab"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/LITERATURE.md",
+      "bytes": 2086,
+      "sha256": "83c7a43f929999780dd31909505cbb1ba5bf91c7b10590a971d85ed4f2221ccf"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/NEXT_SESSION.md",
+      "bytes": 1214,
+      "sha256": "10ffd4dc25e697bfc633cd24301d4a7597fdcfcd31399975f67e34ac6611b923"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/PROOF.md",
+      "bytes": 6932,
+      "sha256": "c3746a7d29f61a395b0742212e5fbcba1d49de5667ea95885cd950a284a74120"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/ROUTE_REPORT.md",
+      "bytes": 3106,
+      "sha256": "daa287a94a210b2c34321d900ed57b0a1b5e5a7cb77781d8b950361b96154e66"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/VERIFICATION.md",
+      "bytes": 3212,
+      "sha256": "2cd6ca4173df3b5d502bf6f61754d0a7012a10e5f9883c02bc78208029d5d3ee"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/axiom-audit.log",
+      "bytes": 95,
+      "sha256": "907591fd9f50d99f2a75c81a18bda6034d6fb3419187b49ea4940df3043972d9"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/lake-build-Task.log",
+      "bytes": 4517,
+      "sha256": "9847ec4c1c296aa7f3f21d91c77ec60ba64e23c16cba653c13137c687b816588"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/experiments/exact-lake-export-audit.md",
+      "bytes": 872,
+      "sha256": "7b2b55d8853cfe379b49a3bca3e5b2ce5e5612292b39497d44dcf7217878075f"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/experiments/gaussian-core-first-compile.md",
+      "bytes": 863,
+      "sha256": "16f27b82d5557bf1f188889e1cb03473d812c9805820b13141558161667d3875"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/gap_map.md",
+      "bytes": 41,
+      "sha256": "bfc73e9790768dc7b5e61db65f2dac3fef4cf688909fc220a0565e6a86f6cd24"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/graph/edges.jsonl",
+      "bytes": 376,
+      "sha256": "2942c570e1408c860da9efcacb2a84e156230798f5f892047313c17ee3961034"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/ideas/bounded-gaussian-walk.md",
+      "bytes": 834,
+      "sha256": "2ffa161814ff95a8d0e1e90908b8e4659aef0d3b0646b7d538d7cd9b93c684ac"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/index.md",
+      "bytes": 365,
+      "sha256": "39e7a9f3e1bd70f8c877f8ea81a1b084fd06bf000f13c0fc37e8aa0d160a2251"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/log.md",
+      "bytes": 1145,
+      "sha256": "e55dcbe40d97a9bced2aae4a7a98ce37e97f096fdf102afe29db478fcc0d2361"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/research-wiki/query_pack.md",
+      "bytes": 242,
+      "sha256": "8e35a3784204e279f2d94b1e20cda8a2f5749299c5bfba078201f866c272ec4b"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/review-A.md",
+      "bytes": 9745,
+      "sha256": "6d230c5aca52144e09521748f934291921a31a69a926806e30ad56c3ba4237e9"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/review-B.md",
+      "bytes": 5195,
+      "sha256": "d2c746ed9f56d71a0afe85c96242e26aae86f5b2ecad774b09e4caa12c204f2e"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/route-gaussian.md",
+      "bytes": 14095,
+      "sha256": "08da59a10938e3dfbe6ddf0001a8d7873f4f6bb5ac17c68f3e0fdab3d6fe0490"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/research/route-walk.md",
+      "bytes": 15560,
+      "sha256": "a85e0f088d472c4a5f85c290d87f62faf07474f8e038d5d885b7793dfbc56bfe"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/result.json",
+      "bytes": 3706,
+      "sha256": "1760bf1c2532465deb06c08247774a1c5dbe332dac7c43423371c13d682dcf9f"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/run.json",
+      "bytes": 316,
+      "sha256": "71e72814ffb8601974d7dd1da9752cc484ad6f8c0d7f43a95bbda432731cd2c8"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/task.toml",
+      "bytes": 1943,
+      "sha256": "152356d381d782d325aeb251c41fae83e339ba9cf35ba21e96145e9c83ff361e"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/verifier/reward.txt",
+      "bytes": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/verifier/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/verifier/stdout.log",
+      "bytes": 28,
+      "sha256": "8da9994a98f11cc46c58a23ec3d60c846263238b327a583fb580ea6986df78e4"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/verifier/submission-manifest.json",
+      "bytes": 198,
+      "sha256": "59ff510fd74d6e57c03083e80ed039712ed28c26f07b7a5e4fb0e7cd5d516432"
+    },
+    {
+      "path": "selection.json",
+      "bytes": 4243,
+      "sha256": "01d5e5ad27651ad063ce7420ca2509e139fed539da8ead9a461cfd63f54cb62e"
+    },
+    {
+      "path": "xor3-parallel-repetition/Basic.lean",
+      "bytes": 262308,
+      "sha256": "1228f9e3f63404363209b7d1db5047e1c8996ffe2da568e576d349db6ede74e7"
+    },
+    {
+      "path": "xor3-parallel-repetition/acceptance.json",
+      "bytes": 1855,
+      "sha256": "65cfeacedaaa346d41aff943776cfe4f90e5fc91f4659b6affa58dc62b4c2737"
+    },
+    {
+      "path": "xor3-parallel-repetition/app/Task/Basic.lean",
+      "bytes": 9261,
+      "sha256": "b431a5bce6ea0be7e0b33d890d255f081358a4daf9e92c0de06644113055122f"
+    },
+    {
+      "path": "xor3-parallel-repetition/app/Task.lean",
+      "bytes": 18,
+      "sha256": "7be02759d534016b927d65b7324eb7aaa4c4c85fc89361b897badede7a069440"
+    },
+    {
+      "path": "xor3-parallel-repetition/app/lake-manifest.json",
+      "bytes": 3071,
+      "sha256": "3de7f23be1df1a71748a866bec82034890ad6aff1fce60ef304532d795dfdee6"
+    },
+    {
+      "path": "xor3-parallel-repetition/app/lakefile.toml",
+      "bytes": 104,
+      "sha256": "e10cb4f5d7e791cd19c4f5679a2fe94e835a8f95c44ca7c7b344a91faa112d1a"
+    },
+    {
+      "path": "xor3-parallel-repetition/app/lean-toolchain",
+      "bytes": 29,
+      "sha256": "62c2d9c0fc1ec4c67e151c11eff41ca004ef38e179cf9476c230406e6defedef"
+    },
+    {
+      "path": "xor3-parallel-repetition/deadline.txt",
+      "bytes": 33,
+      "sha256": "5999d0de3afb6b426786d59bb68cd8cf7384a975cb1ca2b983079c1971b0e84f"
+    },
+    {
+      "path": "xor3-parallel-repetition/instruction.md",
+      "bytes": 3389,
+      "sha256": "217db29f8ffedc6fa0a14f2b97cad6f7610e11352739f0a517bee262c9317d4f"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/FINAL_BRIDGE_REVIEW.md",
+      "bytes": 5351,
+      "sha256": "43958e61267cb7a3bce9cccc9e2d0682f2a34f3f3890dddced7b3623a198b6d5"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/FORMAL_SPEC.md",
+      "bytes": 1649,
+      "sha256": "d62dd45a5b290a053d7673a85e9da7462dc8d9b4d6f9417226e420587915459d"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/HANDOFF.md",
+      "bytes": 1455,
+      "sha256": "241362571753966f0c293a826ce5959972cb1799b23b092651b37b6e9fe03262"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/LITERATURE.md",
+      "bytes": 1724,
+      "sha256": "bc563b4db49d42f6233fc02f05a672c6728805622a31d84e81d5dee0cb720233"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/NEXT_SESSION.md",
+      "bytes": 2446,
+      "sha256": "a5381ce61ab92642c4fa308bc017cc030e1bbe5cf324e220facea1c93b0711f7"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/REVIEW_RECEIPTS.md",
+      "bytes": 3899,
+      "sha256": "42d2098c873cb8b0f6fdd8970427b65075e2f3d97e3d58f00bc48665976c160a"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/ROUTE_REPORT.md",
+      "bytes": 2482,
+      "sha256": "946cfa53f5029ccacd7877f598c8847ef9ae801947db37c3d62b8d26cd2bf618"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/STAR_ROUTE.md",
+      "bytes": 13389,
+      "sha256": "91c773c4cdc77c6aa404c18972107de8270e4842ec4d96be6201c14a35fb28ff"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/VERIFICATION.md",
+      "bytes": 2483,
+      "sha256": "cd3cfbc204eab615f95b8388ec11b58ad3095d51a18405bac77c99ab7d93c119"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/assumption-probe.md",
+      "bytes": 30078,
+      "sha256": "71d7fff4f2f45440e465552d6ce1f388b6a5654c26af423620cfba68d802d624"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/final-axioms.log",
+      "bytes": 93,
+      "sha256": "2f8ce926d1ee5ac712c10db4cc7dbf6073430af92f74bfd1a598bcb49429af72"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/final-lake-build.log",
+      "bytes": 11047,
+      "sha256": "167fcee41000a66ced84b02cc80acad391d0ec08c8f18e22f4306aaabd7d86df"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/freiman.md",
+      "bytes": 8310,
+      "sha256": "d3026abb5235494ed12c4ed371f9867cd7b33dda1e41a84504f490071b994c8a"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/reduction.md",
+      "bytes": 57495,
+      "sha256": "0cfa61fdc48585e279fb54068e11bd896a45cecbd24c7d65a0bc1e89eef4ed0b"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/experiments/exact-lean-export.md",
+      "bytes": 909,
+      "sha256": "52e409c99df9a9389b81561d8c7df4af7382f8056c1bee37595f761fa413ae72"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/experiments/sparse-linear-rank.md",
+      "bytes": 989,
+      "sha256": "1749c87bb044efc019cd2657577d7ba6023d4ba4b0705857b5ba9e453c2759ba"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/gap_map.md",
+      "bytes": 41,
+      "sha256": "bfc73e9790768dc7b5e61db65f2dac3fef4cf688909fc220a0565e6a86f6cd24"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/graph/edges.jsonl",
+      "bytes": 339,
+      "sha256": "3458b52b068c72eccfc36a67678cb7c00a65b7cf28636e88729ed2d5192ffd57"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/ideas/cyclic-extension.md",
+      "bytes": 639,
+      "sha256": "7564f6456244e7f060aff831fa3a481927bee3891fd1f7ddd3c488767c98939a"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/ideas/direct-latin-extraction.md",
+      "bytes": 802,
+      "sha256": "0275dc3701615afdaa975974ea98362ed671b5b5f4d4e13365012a9ae70d9078"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/ideas/star-closure.md",
+      "bytes": 876,
+      "sha256": "f8ced18ee994b552aef2d3d77d0e93cdf1ee1c4d075039ddfb770bb59bac748c"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/index.md",
+      "bytes": 461,
+      "sha256": "0ab71c60e2e9a8c596bae409ee35342098c1b52e0c75d7d5c66629497bcd9bd5"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/log.md",
+      "bytes": 679,
+      "sha256": "5462e203aea2d2e3a768e778ce0dfb714dc71daa53f4b149ca1a729056956292"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/research-wiki/query_pack.md",
+      "bytes": 294,
+      "sha256": "9c6dd28289839b567bb8222c1caed1e54e9c6d8947682183075770d76b19dd32"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/transfer-review.md",
+      "bytes": 26257,
+      "sha256": "668d65179628b86ce329ce6ff53991a9e71d761128ea7e0c3ea339b56f935fc9"
+    },
+    {
+      "path": "xor3-parallel-repetition/result.json",
+      "bytes": 3453,
+      "sha256": "ad7ffff70c44aa538ac6edbf2b796ed10c066645a76d6566bf519d8eff8757a0"
+    },
+    {
+      "path": "xor3-parallel-repetition/run.json",
+      "bytes": 313,
+      "sha256": "5d2e56dff8f2223e7628d96f45eab033b8eb95df198e629de030376ae9122d08"
+    },
+    {
+      "path": "xor3-parallel-repetition/task.toml",
+      "bytes": 2088,
+      "sha256": "54c4e9f2cbae872a9e04dff21b56a0d3163f27be7693f7fced050801f7e985a1"
+    },
+    {
+      "path": "xor3-parallel-repetition/verifier/reward.txt",
+      "bytes": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    },
+    {
+      "path": "xor3-parallel-repetition/verifier/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "xor3-parallel-repetition/verifier/stdout.log",
+      "bytes": 28,
+      "sha256": "8da9994a98f11cc46c58a23ec3d60c846263238b327a583fb580ea6986df78e4"
+    },
+    {
+      "path": "xor3-parallel-repetition/verifier/submission-manifest.json",
+      "bytes": 198,
+      "sha256": "e03cf80f146f33fadc24442f7adda93921faf42285893fb6f16cd2cd79333599"
+    }
+  ],
+  "before_editorial_changes": [
+    {
+      "path": "corners-quasipoly/result.json",
+      "bytes": 27983,
+      "sha256": "dffc04d2d3e9bd5a757c0aa0a09cb3045d7a16fba1eb0aee78e5547f744a7c8f"
+    },
+    {
+      "path": "discrepancy-beyond-banaszczyk/result.json",
+      "bytes": 3625,
+      "sha256": "7502e88b18723430bb9b3061991d388b865a367fb85b5c5d1be79051f20bab58"
+    },
+    {
+      "path": "pcp-alphabet-soundness/result.json",
+      "bytes": 3274,
+      "sha256": "d5182ecf8c4f36f8e34ab62165455fdc6c1ec78127cb474141bb54da7b886d84"
+    },
+    {
+      "path": "xor3-parallel-repetition/result.json",
+      "bytes": 3642,
+      "sha256": "e3e7d5fe78ad67b544e7a064d3fed2e6a22edc79eacd6e785b67520d6b479d9e"
+    },
+    {
+      "path": "lcc-exp-lb/result.json",
+      "bytes": 3123,
+      "sha256": "68ce21323f5f10c23fd9de33c303d4495ed2f9c9e025ba3470e916f9e9d19f9c"
+    },
+    {
+      "path": "quantum-crypto-algorithmica/result.json",
+      "bytes": 3922,
+      "sha256": "ac8f2717290ce8f743835e18c800e25d572e7e395fc2679799a914fbfd4c5f1c"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/HANDOFF.md",
+      "bytes": 1123,
+      "sha256": "f213e7074641fe3e154302a312705770852a92c8b675436b89488406c1072f20"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/NEXT_SESSION.md",
+      "bytes": 1151,
+      "sha256": "dd58908376230e3cf3f712d9dd9bad7e00de20d41d2c4a7d6ad036883c4cec4d"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/ROUTE_REPORT.md",
+      "bytes": 4462,
+      "sha256": "682d581df728af074a4a4fa88ac418ecc92546ef12cdc763a09cbe045c44cb83"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/VERIFICATION.md",
+      "bytes": 2388,
+      "sha256": "11bc4297ce05a48b8bbbb75f2c1606cb7ab9fee8e78c6905501905962694f717"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/reviews/NATIVE_AB.md",
+      "bytes": 15686,
+      "sha256": "f7bd90e8b8c97cad160b5c7898a0bff2fed2d679b0ee665711007374a3cca530"
+    },
+    {
+      "path": "pcp-alphabet-soundness/research/research-wiki/ideas/count-by-carrier.md",
+      "bytes": 2429,
+      "sha256": "dbfcbe0b897e7c6952d97d3b00bb66cb22cb97a619517d7a605cc3df1106ea47"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/freiman.md",
+      "bytes": 8308,
+      "sha256": "8e434d269ff560780b6038fe40a1016f6f16239f538bef4e5d8c0e32e16c01db"
+    },
+    {
+      "path": "xor3-parallel-repetition/research/REVIEW_RECEIPTS.md",
+      "bytes": 4061,
+      "sha256": "c889c48b5fc99942dcfdc859424b5d3b630f3bda171c812af4ff4e301516117b"
+    },
+    {
+      "path": "corners-quasipoly/research/POLY_RESUME.md",
+      "bytes": 5619,
+      "sha256": "d3b28c214af45f4fb85f0e7101bc05a052be837e380d1a4a068c6eb2ca2eae19"
+    },
+    {
+      "path": "corners-quasipoly/research/CONTINUED.md",
+      "bytes": 4898,
+      "sha256": "1121aba01cbcfe824c3b2a8fe7cad4b8061dc6bdae8d3363bbaae4252d2d2258"
+    },
+    {
+      "path": "corners-quasipoly/research/LITERATURE.md",
+      "bytes": 3478,
+      "sha256": "370dbc220ce01f27bd87afb9afb2227a4c23e6c67ffa6a39f4fdbf89befc37a1"
+    },
+    {
+      "path": "corners-quasipoly/research/MIXED_PROGRESS.md",
+      "bytes": 7105,
+      "sha256": "ad68b25a9089a62be670ae03feadbbcac2f5c12439e66fa37156003d286d1c9a"
+    },
+    {
+      "path": "corners-quasipoly/research/RESUMED.md",
+      "bytes": 3447,
+      "sha256": "6498d5c95d0c6a56eedbfd81268c2cd9942e1eb22fddda73b2cd6c2d4fe09ce2"
+    },
+    {
+      "path": "corners-quasipoly/research/HANDOFF.md",
+      "bytes": 8484,
+      "sha256": "50c2dd1753d2d0cecd17ebf7a257c4f6a53bd20f6e79682ec5c504b1ce743912"
+    },
+    {
+      "path": "corners-quasipoly/research/NEXT_SESSION.md",
+      "bytes": 28810,
+      "sha256": "590eb1b054138ccb5ece68a6fb80c14fabb6d77103e97e188c9dcc8bc15f90a1"
+    },
+    {
+      "path": "corners-quasipoly/research/BRIDGE.md",
+      "bytes": 8770,
+      "sha256": "4d5032b46df6d8bb57ac62f4c8280a1e9726f1f35c14b1be520e631e59bdd7ab"
+    },
+    {
+      "path": "corners-quasipoly/research/FORMAL_ASSEMBLY.md",
+      "bytes": 4059,
+      "sha256": "56a41687521dcf15fa1cb662ffc44166e88400b5508f16aaf0b92f51404c09b3"
+    },
+    {
+      "path": "corners-quasipoly/research/ACCEL.md",
+      "bytes": 5732,
+      "sha256": "3bc333c757cdc43f7eb9dd8def40e6cb34afaaf9a798092016c479add57b10a1"
+    },
+    {
+      "path": "corners-quasipoly/research/ACTIVE_FORMAL.md",
+      "bytes": 5722,
+      "sha256": "e2d71df1ce812a2dd0a7bff1a12e9b36d706b7251bead12830f60cd8eb1c8609"
+    },
+    {
+      "path": "corners-quasipoly/research/CYCLIC_CANDIDATE.md",
+      "bytes": 7730,
+      "sha256": "938a87381aa3cb5b315c258877ad91d0ff174b0ae04b6e4d577107f3a839385b"
+    },
+    {
+      "path": "corners-quasipoly/research/ROUTE_REPORT.md",
+      "bytes": 17767,
+      "sha256": "3afc59ab7b7251306e53e0ae98eab614522ff69701ff89021a51609b8b01a6e5"
+    },
+    {
+      "path": "corners-quasipoly/research/VERIFICATION.md",
+      "bytes": 33128,
+      "sha256": "707dadb240be0fe03d9abc8ff5fd070925e6ce71e560bb458468ca7a3cb4b5e2"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/conditional_window_review.md",
+      "bytes": 13908,
+      "sha256": "1fa6c5f474ac1943a7702e502cf18608f0d5f139c11f93b112321e626a156b9f"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/resume_check.md",
+      "bytes": 10467,
+      "sha256": "01db0e3ad24a706c8b9600edf492a3b78787fedce67313e44038b683a4b1b9a3"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/cyclic_full_review.md",
+      "bytes": 19254,
+      "sha256": "fffedd518183936bb0ab24bfd548145133c37094550090004ba1d2de0aaf7c68"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/poly_resume_global.md",
+      "bytes": 1747,
+      "sha256": "cb9b9fbd626b77197dfb10cebdd77314d085f49840d2f2412cbbfedf58bf0f83"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/global_a.md",
+      "bytes": 14737,
+      "sha256": "43397533579b52e5dd530aed76b59deea5dfc6792784ae3b85d45d3641026291"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/terminal_assembly_review.md",
+      "bytes": 5352,
+      "sha256": "4c072a4c0bf4b34dd041ff5ce39edc4bb26707a446d2bb84929f5e4716056750"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/bridge_zero_review.md",
+      "bytes": 7909,
+      "sha256": "300a0f896c7aa2aff9add7a7a942b91d4271f409b54ff20b5cc4a710c3cffd10"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/growth_order_review.md",
+      "bytes": 10527,
+      "sha256": "1feeac0f9f667b05194a8d5d6efd659e94513adf77291f7deb95838d2e9daa09"
+    },
+    {
+      "path": "corners-quasipoly/research/reviews/accel_review.md",
+      "bytes": 13131,
+      "sha256": "8575e128cfc557cf96d8f115832f5d8c5cdd68c9fb311322bdcafbee7cc76635"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/log-threshold.md",
+      "bytes": 1052,
+      "sha256": "13cfa8fb5ce6866d3eaa056ed2824ebedbe8c61ef712c320453116239fc9c2ff"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/graph-moments.md",
+      "bytes": 1588,
+      "sha256": "08c25e58aae5b65b0ed8188944362e50076994ce4e0345764ff8a271d0c70f17"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/role-symmetry.md",
+      "bytes": 992,
+      "sha256": "335ee32499d4563a436f445e20af2a2c8b2092d8c60a6dfcdf44ac34b5ccc344"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/conditioned-bohr-window.md",
+      "bytes": 3421,
+      "sha256": "a1a4991903fceddbfc06342e706bfab6b6507940ae24e91b1b1fb36802816bf6"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/mixed-digit-model.md",
+      "bytes": 986,
+      "sha256": "0ab0b77edcc28a0d84a6ef389b2e10b1fc4002920673c451739cb96db36dd30b"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/affine-fibers.md",
+      "bytes": 1397,
+      "sha256": "06b358e866b347b5fbe322dd7b86298ae92c1144a9aa9f5e9d546702d3d21dfa"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/same-law-expansion.md",
+      "bytes": 2178,
+      "sha256": "690230967b73ef9c90bedd8bff626f62295769f82e2a4d240aff3048e4a476ba"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/polynomial-proxies.md",
+      "bytes": 1112,
+      "sha256": "53e3abc8e78d88556d36938999067d450c53ecff6748076b65d81d4e3b229461"
+    },
+    {
+      "path": "corners-quasipoly/research/research-wiki/ideas/directional-boundaries.md",
+      "bytes": 1468,
+      "sha256": "e26fd59d33023e00c8064d64157dea00ca5fd22c1b2341e8f1aa965224025d9a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_rank/ArmRepresentation.md",
+      "bytes": 8292,
+      "sha256": "97aea9e0eb97fdccfb4384c5e85213c0beeaebbe9371f81172dd9731d2d53cf0"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_bohr_kernel/README.md",
+      "bytes": 3921,
+      "sha256": "b3892482f6f6485cd9e6913731f9d2da696ae1c0421b25468017c06ff558f0a9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_graph_budget/NEXT_SESSION.md",
+      "bytes": 3394,
+      "sha256": "4774c25caef6527b7bf50620ea5c91d86f8fd6573c2b9120a7a03e8f2f8b13f6"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_graph_budget/README.md",
+      "bytes": 7459,
+      "sha256": "cbc16b0a247d18ed2f4456a09718317009aa5e1e9c59e33ac7d3e378d5c8154c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_arith/ThreeColorTrades.md",
+      "bytes": 4803,
+      "sha256": "ad3d775c42bb538d8aeedd08476d1e178a0d9a350f0e1ed1bc1401aa7d9e2422"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_arith/TwoColorTrades.md",
+      "bytes": 9953,
+      "sha256": "767346f7b32118332d5bd156ee639f715ef8b00f74351ff7273aefb44ff90714"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_near_stationarity/README.md",
+      "bytes": 1403,
+      "sha256": "5c1cc0bdb746e6ff8f0af44a3a178491cc82dd7c9e4d06798e6f6a4384f33568"
+    },
+    {
+      "path": "corners-quasipoly/research/work/cyclic_reduction/PrimeSuffices.md",
+      "bytes": 2227,
+      "sha256": "438329aa0790fdcc1e0d01356bab07e4ad89faf3b6c24bf3c635b1e185e2a37f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_newbridge/ProductRankHoles.md",
+      "bytes": 10808,
+      "sha256": "1aba5e9be1c5b7a2a89f0b94c1455c2e7e77c127147aa6e14d23ff61ebaea67c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/accel_law/TypeClassObstruction.md",
+      "bytes": 5943,
+      "sha256": "9886bc90515198bcfd7b124a3712303d14433507c3ca903e7faa3d343d6ec0b8"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/BinaryRegularLift.md",
+      "bytes": 2086,
+      "sha256": "79bc451dd39e12e77554bea6ef1c8181feee3a25529aa56d95c383e2c64c4f50"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_root/RectangleEntropy.md",
+      "bytes": 3048,
+      "sha256": "31e22a9df3d189281b7c16f6986b224a7928d5751494a216a7373c9632e8bb1a"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_graph_moments/README.md",
+      "bytes": 4880,
+      "sha256": "f0d0b53dae0f02d22d906926eb547811e446759eaeebd274e67e231ca6bf578d"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_cyclic/FullHulls.md",
+      "bytes": 3296,
+      "sha256": "9bba47d0709a47cce044da84acde89653e0c7e9b67dc9ccb4be1fd0060095ba9"
+    },
+    {
+      "path": "corners-quasipoly/research/work/next_root/RelationClosure.md",
+      "bytes": 4868,
+      "sha256": "7841376b18d233810aede86f8dacfcd7613612a072742dd72baf963c7e0c7632"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_bohr_geometry/README.md",
+      "bytes": 3350,
+      "sha256": "99e171da59c5327f7da7d20b8ab92d82d9156f77de1051f0c930fd5cf3227417"
+    },
+    {
+      "path": "corners-quasipoly/research/work/even_global/PrimaryRank.md",
+      "bytes": 4900,
+      "sha256": "e9871f0a8954ab8bc995735d46e8b30b92f2fc2ef79b9a0cb1a671c06c52776f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/bridge_exact_review/SoftPacking.md",
+      "bytes": 3976,
+      "sha256": "32f6509aedb0fdeb246372d363b813924813eda6f4f4dd32d68b7b1701d78293"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_marginal_repair/NEXT_SESSION.md",
+      "bytes": 2266,
+      "sha256": "bd2ea596738962a6d11ca9e31cb49bfd0e305562474a95f6672c7b7cb2ff3e16"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_marginal_repair/README.md",
+      "bytes": 2259,
+      "sha256": "46687a92158b2eef4e09d0fcb6c543bbeb178b4616c13e1a48cae83453eab7e6"
+    },
+    {
+      "path": "corners-quasipoly/research/work/affine_rank_lean/README.md",
+      "bytes": 2551,
+      "sha256": "605754d4f54f38c4d9bcba0f606df78483cc51b479597ebf0f2214d8b20424fe"
+    },
+    {
+      "path": "corners-quasipoly/research/work/noise_robust_exact/PairCompletion.md",
+      "bytes": 5949,
+      "sha256": "e44a7d80192909cd5fbd42c28c8b4935f95d5704e021eed8a919de9423ac9e9f"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_terminal/README.md",
+      "bytes": 2258,
+      "sha256": "98e58b67f558043f4c787ea75db622def84b947608dc1f5196a2504a0856df5b"
+    },
+    {
+      "path": "corners-quasipoly/research/work/resume_arithmetic/DIAGONAL_HOLES.md",
+      "bytes": 7153,
+      "sha256": "9267566c4821de837410a3536e161453ecf2eca69bb7390998d20b95a5cc975c"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_soft_objective/StructuralHandoff.md",
+      "bytes": 3885,
+      "sha256": "8024225ba92857941a772aa303dce29a2c29aa7843d8adff4d1853818801b554"
+    },
+    {
+      "path": "corners-quasipoly/research/work/lean_soft_objective/README.md",
+      "bytes": 9776,
+      "sha256": "a133086bac061f00d44b6550cf90af5efe05d49ebb250e7d72380563939ed956"
+    },
+    {
+      "path": "corners-quasipoly/research/work/global_parameter_join/README.md",
+      "bytes": 6648,
+      "sha256": "044df28cecfe53ffa2e88f61ff6685b9672f7a5294d4d272bfba37180bfafaf3"
+    },
+    {
+      "path": "lcc-exp-lb/research/HANDOFF.md",
+      "bytes": 1027,
+      "sha256": "d16680a1e002c5c259437d946142e99162beafccb818a6b472bdad56bbbfd6e6"
+    },
+    {
+      "path": "lcc-exp-lb/research/VERIFICATION.md",
+      "bytes": 1828,
+      "sha256": "af494c832aafc8e73cd2e4ecfb20b4c535f0477476d1c0202efa454814980098"
+    },
+    {
+      "path": "lcc-exp-lb/research/research-wiki/ideas/correction-chain-lifting.md",
+      "bytes": 1970,
+      "sha256": "072bb09d0af03b82c908a122e66d1b5a0977b4c724f98a7b544966e53b0a267b"
+    }
+  ],
+  "local_only": [
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 43682770,
+      "sha256": "77498d5d848a6362e4452e96fd4553fd66e7480a0a6d28c67d1b2704110dd140"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3548783,
+      "sha256": "27ad2f6038551261bb872addca626eebe1110b8386510a16ba9170cb2d2817f4"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1583010,
+      "sha256": "80c7cb58e187ef169e8e5ad6a554829ffd7593ea8ce72d7db5c3d9afd49e0a64"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 582240,
+      "sha256": "bd942081b498b3dfc712866ea1884701780cb5486eae66a48d22e43b719247e8"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 635945,
+      "sha256": "a3ac76a7f16934f546baa832b7e289baca90765e51b19b3e3565919bcb82d45f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 491755,
+      "sha256": "37c874dea93503209139bc61cd27ea64aaa6a18336272678ddce33063257c04e"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 580627,
+      "sha256": "0b950e57e39214276db29531227eaa806ab74226eb8f5826a1a17d1ec5498a18"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 580177,
+      "sha256": "172420a833dec845af575d2aa4c5a059418935b989c2c3d1fc97733859de18d2"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 615670,
+      "sha256": "39fad57d10c4875bd2cc4c7a687f100190997c2eb7e922f6948879249edd1f7f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 994892,
+      "sha256": "b54f1060d9cb6946a879d859a0f0c18fe6e8af23c7700352853402710ea60685"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 739402,
+      "sha256": "81e56ae9901f5cc427600183b0d2d76b11941585794c64001838f36f24e09eeb"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 804614,
+      "sha256": "bbce7a96440ea59c9b6a5166de937a47f9c5ca85941cf29348d582aaa9685612"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 660167,
+      "sha256": "b269b3cdc0a8f6a19cd1a696c7fda2e91d1d0a238f6a90850dbcd58334c7bdc3"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 746627,
+      "sha256": "f2982f1479ac820c403b8abf76e6b7e463da97086b99f5b0789aa96801a9ac8c"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1092918,
+      "sha256": "c44d4f9c61cfa7b6fafe9ce21e515ea6e72b094a8210bf7be0e00882f24b3027"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1169491,
+      "sha256": "9be665f8bdd88aaa987a2b361eb7d9aea6a50735b94d9f0757db5f1f6e7a0735"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 898029,
+      "sha256": "5ce6d64ee598951541ed25ed13606fe3181b0c3e02c1d656f905613ef3ea7930"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 747316,
+      "sha256": "94100f7dc074f823ed033d992e1ce9f07895170985dec9c093942a45494b37f6"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 920977,
+      "sha256": "dce58965624a11a5030a23bf7d1197b3c722447ee86aa993d079dc35ef14a1ac"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 921744,
+      "sha256": "8f1106ca49def52d471a4798254d4d413462ef1dd56927e1adca22a672a40b29"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1214271,
+      "sha256": "77b539a91dd06e4bb8db5f8220fe7fcd3c631fd19c1bc9cbf7c5648cb805bed9"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2055881,
+      "sha256": "5c1c913e835471c33efa390ace10fc3891ad23ef59e288ca9b8ca9c4faa37a46"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3213933,
+      "sha256": "dec5e97a4b97d479680d3830450ee6a5f33d6e32c159a350bce88f951a3285c7"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2865297,
+      "sha256": "2cf353bc4ab7cde719b8dd7c4ce36e0afc074e247df66e6156b7ee6d9463d6d8"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2956270,
+      "sha256": "5b207047b2f66bb782a3b07ffc1c8b0a27f9295e8886be29912c884aa440b3e3"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3217678,
+      "sha256": "5b5109e64037779d4f1bcae59b85333772bdbdeaffcf25c97f292b8f2d318213"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3629704,
+      "sha256": "d09a129294cb67be571857277329b35a8694a1f8c0dc27e3fd725426b5522ce5"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 4046019,
+      "sha256": "ad33ea0633d3e6f6f3cd53c43349cb8020c4cc7f2cf823504a6b1c1fbf3c4098"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3589377,
+      "sha256": "743c1b91da0cdba020fc754781f0f333a5f1aa783c27a9e45428b408644809dc"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 659541,
+      "sha256": "b7abb2b85c89a28e9f54e6cdf5080f213d01d1c887fae09b945133161be8cb8e"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 535147,
+      "sha256": "948ca38244f4bbb0b8200a7a0394a12ddf84ac4686b7eaa55c2e0d00c5083728"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1132040,
+      "sha256": "01979045b240af314d3855ab108af9c2b8aa337483c15d56f68f5b4808260e1f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 989760,
+      "sha256": "a8cf61ff370ed540478f513e0859922abd701d8618ee4fe7913529e0857bf7ce"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 603992,
+      "sha256": "59d510da355ff829c0d3d0082fee63ea94f50de09eb6be8e3fcd73d8f46e9773"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 886084,
+      "sha256": "ccc558ae280d74f56ddeede4b24a99a9a2385ed1e69172739637e0ffe4638c7f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1811241,
+      "sha256": "8541faa952040fc0353f1459dac7525f6ba6d46e57d794528dd3b7662ff3f205"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1732224,
+      "sha256": "d568ebc07c203574d83b8c6a6dfda980380b91d6068c6b12f314b649a8899e26"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1866183,
+      "sha256": "1bb58ea8818ea77bca825f2f18cd2df0b6f313cb7208837b478a93ab89df3211"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2518002,
+      "sha256": "e137d9f171eda427440311fec0a63a87e3a4c8764ab979d3d96aab3f82dc59b6"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 843263,
+      "sha256": "8464ace1ffe925017941b2039150c357787f7dfb9fba678a40e949fdbf20f07f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1111986,
+      "sha256": "6bb4a5805d51e5a52a9b94028cfaf224de2d2692d72bffe3e8c95dd7f2230d9a"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 905974,
+      "sha256": "a4e3729fd5a50b9f74c0a22c44dd91a0f24bf9f0b043a71acf0fccc918c54358"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 485237,
+      "sha256": "7d75c6ca269082bff02d0a7297daa41a8fe8699537448ab1de3e1cad4a12b936"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 342275,
+      "sha256": "4145871d4ed1863505523dec0e4f5c135cc954662da17c7f1a662392ab428ec0"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 597866,
+      "sha256": "1f9299f7b9f57998259eb97bab233ac3e896ac3b6b84352195d45a166aba18a4"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 789304,
+      "sha256": "db25b76a2bbb1338d6e4cec1733213bd4772adf9f03c47f926f326ae8a07464f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 528541,
+      "sha256": "82d44a519c37f6047fb171e9f2edda5e7c01e33f24e8d6d0230a4cb408f27113"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 764334,
+      "sha256": "8d36eec7ae08c1c1fbc09424ce4a75907995a7575e3bbf9a299488896481d2b8"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1153270,
+      "sha256": "a92d3d06b8b5d8a00334aea8a7bdb630aa7353ba6d8b983f1a9e7800ffc551c3"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 670428,
+      "sha256": "ba22c3781f4bea0796e939b9fe4c02841c72babb9ac93595f6dac1954ce3e5fa"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1845354,
+      "sha256": "51b7d5af16cbd1fa7ba88c770f42cc67c4307798b555a2c0fb6bf1859d0041e1"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1855142,
+      "sha256": "68baf766723f549c54c17faedaf26f3b8e889839f827e0f76abc3364f6522468"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 1702568,
+      "sha256": "37f46368d2c6e049e3a4fefe07fbe32f6b8bab6d2d960c4b0ca893243a4b5c49"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2272607,
+      "sha256": "e37e572662d32cac7d70e350d599bf0f4762dffb2701842066f72df0a61ff87b"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2446679,
+      "sha256": "c43368e7ea6472292a7ebeee7466f8a2fbd9bb1d2d5230d735110b1ae55cbf6e"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3846410,
+      "sha256": "1304d15d4bcd570bea0a08eb24581ef0fb17775ce0a24f88be7b29a6d8986e05"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 4541509,
+      "sha256": "ffd33d184d1b44b847738e0ccec11c0c579c9206d178bc248565aa4046f750b9"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3689378,
+      "sha256": "fa30dd4a8a53695623cb09056493d17155c8bdfab2f82b8a30a4a86b2e1d908a"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 3907488,
+      "sha256": "5bb6a0f143798a7f59307d0b8133bf21d340fcb1d8bacc8a16aa3154ca2556d5"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 4598647,
+      "sha256": "10be5df8e53f798626363c50b59903834d76be5c1efac2bf73fead92576f5247"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 5434809,
+      "sha256": "4cff01e690bd4e25e6c04aa8180ed597573beca90e99735769f28c9b765da10c"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 16880678,
+      "sha256": "e6ebbd9e9f335b61ccca9345c53a297e2c61fc25ab1a2c632cce087ebf81af55"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 6439837,
+      "sha256": "83962c7310a978d5940a73df20df0880427ad6da798d6b15a1247a9e4181fd69"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 6736672,
+      "sha256": "1f679f576b02fb858a531deb4cb2aacdcc41d4b5851120eedece3866e6d92d3a"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 14925139,
+      "sha256": "cf27c0ad26ded4454798033aab0f07ea7400d71b66905c56282b1ee7b6abe54a"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 8911179,
+      "sha256": "4a070153bbe8332de6f4dfd601e8c50e6e1c873e940ed65d02332d8f3c0bd68f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 4387415,
+      "sha256": "9d9d2dd8234a2194288dc8ed900abb828094a7d1f9f54122e3ad569982050ddd"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 2068812,
+      "sha256": "ba887a3f6f76c8b2b4106162312ec197c1c55db444545d841a953933e81f11bd"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 488167,
+      "sha256": "05b02475fe2bc83ba81f103607615e8719c32ade886c5270b29a39a330b514e0"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "native",
+      "bytes": 374238,
+      "sha256": "5d16e3b0a7442ffef1fc1aacf4f1882e8cf76503bf2ac17c72c189176056f380"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 705909,
+      "sha256": "925b705c26ee7a640eeda94ad9b6cc5515115567f835c3ebb39eb3b76ac8439c"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 1071,
+      "sha256": "14acb113d8b11692e0db0a25b782b30580cd9584932f2b319ef9bec963c88b38"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 197748,
+      "sha256": "18f7c2ee201665a23d4d4664e5625e8bc8dcb3ad9665bfab2aca939a327b3d74"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 949,
+      "sha256": "2fa9da265245498ffe77523c1e4991b899815808dbc8014164bd2c24c5195fc9"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 472772,
+      "sha256": "9332b4c0ab406df16a1fdd4d6554279965dfd06bdea83ced28ecd60f84ff0849"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 1309,
+      "sha256": "b3b772e8b4bda1f959a1be459599f181702282668b92e775579befc605636768"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 404627,
+      "sha256": "f3806537358fb01127c6fb2515d1c3068bdc250463c51ff31ea0264a8c03a410"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 833,
+      "sha256": "f144cef5670f2637495c997450592de958e44d2590a0fe32053ea180fe2f5bb7"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 719604,
+      "sha256": "d4b12fca57a36108976f35d3c0efe6b586e698497e7c65fd69cf349188dc5d1d"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 595,
+      "sha256": "b89a093cc2cb087266214e1f9745478eb0b2b9a332c1c5b913fa109d3f5b2ad8"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 398972,
+      "sha256": "d2b6ca554b8881d8ac3982def6c8cf84b3d2645c53918001d1bb0e5995f3cb37"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 1726,
+      "sha256": "8e5e21976622a17a3c7a1063a6778f9c1fefdf99c60c01a955f4feeee29a8c6a"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 4039381,
+      "sha256": "18ee39e3d515312706ac29808b1e70534f4a90f877c8da0ffdd1d806a6cfab20"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "cli",
+      "bytes": 12272,
+      "sha256": "b4511b33aad68d139a8c18782395e47ef2a9664983dbdcae8decd1a7a9a705e7"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-full-staged/Basic.next.lean",
+      "bytes": 1333158,
+      "sha256": "ce7bcfc3450c6daeb59771ca1bccd28cfb573f3d73a9039041ddaf6dfcf8dc5f"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-original-lake/Basic.lean",
+      "bytes": 1333622,
+      "sha256": "ced7ce4ba1174844f141f2c46864867e6ef154f8337e3b27aed8299969ae89da"
+    },
+    {
+      "task": "corners-quasipoly",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/stage5-original-lake/Basic.lean",
+      "bytes": 1333846,
+      "sha256": "49d7192b7cdffeea57d8675d2f549596f621016171c240438f3a5098a979925e"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 3558179,
+      "sha256": "886fdbaa353cb48cc32c19eb69a65d8bd71c7129abeee94c4e333754c9a570e9"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 2308340,
+      "sha256": "77c05a3f03c55bfa300c74a619dcfd0315c782ab9b81cf3a24376a6c9007d6c4"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 1607620,
+      "sha256": "a6c8e39b7a61d230dd9c02e3d19c6b92dbce516fb4cc4dd9f34e77863d9e24a3"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 2308430,
+      "sha256": "2bc5b39c784a38b4f4d937ee116020f6683f69f10ee3820d4c78f1e99fdb37ae"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 323018,
+      "sha256": "9338d8f42d38917d8f21d02f1c01f39d323cbe2cea1c9cf32cb06f05880ad4ed"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 1902310,
+      "sha256": "780e7d27e5daa5c500a52b931ccc10ed194ebd9e51b9e59594b81141dd0a6391"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "native",
+      "bytes": 459828,
+      "sha256": "04cbd0f4b805f32866d6cfaa3057a9ae7e88c96a256c9d9ecebafcdab9b5d41d"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "cli",
+      "bytes": 842075,
+      "sha256": "47f6621b930af18546e25010896b352115ed1e2a6ba6f84fa56344e9149f99d8"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "cli",
+      "bytes": 3029,
+      "sha256": "3236bab0b1d070f45f928e027d5272ecd899d263479b51108d05c50b62f87d7b"
+    },
+    {
+      "task": "discrepancy-beyond-banaszczyk",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-original-lake/Basic.lean",
+      "bytes": 107076,
+      "sha256": "cb360e48bc8a6353774f84b4bbddfd396b19635891216a64705f0affff423482"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "native",
+      "bytes": 2416815,
+      "sha256": "c525fbb26197eec233d97f48aa54f0c87c711ae0cf25fce7d613a3068af7a798"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "native",
+      "bytes": 1508333,
+      "sha256": "ef10727e0733c36f8d8a0f9269836d3d706f65f55e8ec2939abcb220a8b8908c"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "native",
+      "bytes": 1217235,
+      "sha256": "ccea9a4e32740fc5f378cde381912328291726e4bc1a2704cef5a157251e810d"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "native",
+      "bytes": 1197932,
+      "sha256": "868c6337a0a64aa001af6d643c9f869adf681113906f7090d109d2a061fa2c8e"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "native",
+      "bytes": 813415,
+      "sha256": "e0d9859d5faf63ca0d2ca7b02c544cc394bea84c697c263f7c0899ed588619e3"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "native",
+      "bytes": 535062,
+      "sha256": "78e9cac907c90301b9a5c9d4788c8731f659f859eb35b60e360422c695715d52"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "cli",
+      "bytes": 828795,
+      "sha256": "8ef46cd0e0f6dc7a0382c623e6cbe6922ad0cc65db7a50d8c0f893aff6ff0c86"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "cli",
+      "bytes": 476,
+      "sha256": "eb34ddd7c51b5e36738989aae7e6769546777c77ade106b958bb5867abbd9e8c"
+    },
+    {
+      "task": "pcp-alphabet-soundness",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-original-lake/Basic.lean",
+      "bytes": 79973,
+      "sha256": "4d82f01bb1e284443e7e9f4812be4b182111c37152dd059f256f502d54b27d71"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 6135604,
+      "sha256": "be130340f567ce7b583197f363ea4deab1e5b7534d7dbd9fde013edf8bbbe147"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 3623011,
+      "sha256": "793edd3834dcfc7369f249075cf9e96cb30b1157368171b06a2b46d987e4eaaa"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 2562767,
+      "sha256": "36328267e5bfb5ce3761d36f4341fe408417d4ef7c53b7f8d6ba5bdecd80745a"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 2822731,
+      "sha256": "e74b65b06b933712e19a7097cf6cdd5c552375571e50ae1b017e5c6a7e22b6e6"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 2462648,
+      "sha256": "d28341c61ef133e08d4e93ed4e528f32effbb13c6b52b17e8d553cfee7f46f19"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 3543475,
+      "sha256": "0277e9600bda0cf632dbcd9250d34f9914a856a186eb39e2f576d192ed91ab1a"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "native",
+      "bytes": 894103,
+      "sha256": "ac542a35d3de9c121b16c9d192e1eddfc91fa8caafbd26561fac43f2a08109bd"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "cli",
+      "bytes": 1806998,
+      "sha256": "2c5b0c17ed93cb7927f112f2051f1988739ffab0814f5e5f1468e43ff598ff48"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "cli",
+      "bytes": 4178,
+      "sha256": "cf8a44e9cfb3b7d2508208a34b8805398b0150c2356485da4801891cb626e90e"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-complete-focused/AssemblyFocused.lean",
+      "bytes": 263088,
+      "sha256": "62c90bf3b3458a4c44038c05f0edee8d167836a0e1986a3c7619052b1aeb203b"
+    },
+    {
+      "task": "xor3-parallel-repetition",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-original-lake/Basic.lean",
+      "bytes": 262308,
+      "sha256": "1228f9e3f63404363209b7d1db5047e1c8996ffe2da568e576d349db6ede74e7"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "native",
+      "bytes": 2981587,
+      "sha256": "537ae4767daa887ebc009516e8a2af39e89662028667c61d0bd04576b4006abe"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "native",
+      "bytes": 1814948,
+      "sha256": "76424590b558660728cbe1c9eff6738b1793b052ee1b0a77afd7214b66ca2920"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "native",
+      "bytes": 1521285,
+      "sha256": "a15965dd643ac75a31c63947be91ce9e56e7e0ab073e52933f259838fcb70c50"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "native",
+      "bytes": 2060162,
+      "sha256": "3837f2622368e323ea14c85ff11610d92188078afe807d3b184c9234d9a59c70"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "native",
+      "bytes": 529594,
+      "sha256": "ec333b8d5126efeea8b009e343740ed2b50048165084f6c89dd37aea30d248cc"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "native",
+      "bytes": 466484,
+      "sha256": "21715b7260b15f45433ba6980ef50d2e88637c376557b93fb9e2f5b36e2b84ca"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "cli",
+      "bytes": 915048,
+      "sha256": "32845284a89a2da39c7b9925890f8688cf3a2c77a3ca59d3e8cef64a686cf52c"
+    },
+    {
+      "task": "lcc-exp-lb",
+      "kind": "cli",
+      "bytes": 1071,
+      "sha256": "69c0cbb19610900ae535a28770aebecd0a594c56ad9fe39267c8716a64c9765f"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 2641701,
+      "sha256": "9dfa7a30a2837293d59cf1a8fe622f177a853f5623996abe4c0c95aeebdfee44"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 1474169,
+      "sha256": "70aea2e6a7896913d51643ff8f51c622fb34bcb9e4c3e0dcbb36ff1efe69d000"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 2208446,
+      "sha256": "acfadd512d68af56e55bde525085d46f054cbe3c2b216075f8a00af920b3af2b"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 1991814,
+      "sha256": "344d21081f91b19c2cc77dfe6aa21f34b7c2ad851a85e31aa464a3a443dc9dba"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 1418431,
+      "sha256": "9bbfb839cd96b34d1de418d10272224b0194699f16b704143494506be86079e0"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 1662527,
+      "sha256": "6008929954e70bb47b47cf4f8147b61bc68eb87ae0f3d69ef346eb83d8915830"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 630672,
+      "sha256": "4a8faad63abfc471d5a8664253205d4c94a3920b03e6128d8422a82087d2d6b5"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "native",
+      "bytes": 765198,
+      "sha256": "70e3fadcc85564175d024b18aae784b46c49a255a5c24d5d9c82fcd4049f0987"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "cli",
+      "bytes": 796765,
+      "sha256": "67d352f59931de2f68c9877de2589a98b14eaf395a3da75f9510cad623717707"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "cli",
+      "bytes": 1071,
+      "sha256": "0e3fd69e73a7aec9a10d5134e4913490e530f7a014aed41f734dac9923ad5443"
+    },
+    {
+      "task": "quantum-crypto-algorithmica",
+      "kind": "checkpoint",
+      "path": "trace-checkpoints/first-original-lake/Basic.lean",
+      "bytes": 128935,
+      "sha256": "fe40b8fb37c307986a231e6f524bb0d12187d54776da6c1da5beafa10fa4cfc5"
+    }
+  ],
+  "scope": "Selected source and evidence. Original seed apps from pinned TCSExam Git. Historical scratch, machine caches, trial orchestration, diagnostics and intermediate builds excluded. Local-only inventory covers all agent files and Lean trace checkpoints. Session paths withheld. See README.md for matching instructions."
+}

@@ -1,0 +1,133 @@
+/research/work/lean_bohr_kernel/CompleteCaller.lean:88:15: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, he] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:88:25: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, he] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:94:15: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, sub_add_cancel] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:94:25: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, sub_add_cancel] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CornersResearch.actual_retained_graph_proxy_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersResearch.actual_retained_chart_graph_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+/research/work/lean_bohr_kernel/CompleteCaller.lean:208:0: warning: automatically included section variable(s) unused in theorem `CornersResearch.chartActiveSum_swap_eq`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:269:15: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, he] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:269:25: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, he] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CornersResearch.actual_chart_adaptive_test_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersResearch.actual_chart_adaptive_test_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersResearch.actual_chart_left_marginals_of_raw_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+/research/work/lean_bohr_kernel/CompleteCaller.lean:519:5: warning: Variable name `hδ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:520:5: warning: Variable name `hCq0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCq0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CornersResearch.InstalledChart.actual_terminal_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+/research/work/lean_bohr_kernel/CompleteCaller.lean:587:15: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, he] at hRefPos
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:587:25: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, he] at hRefPos
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CornersResearch.actual_retained_reference_pos_of_good_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersResearch.actual_chart_pivot_moment_of_full_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersResearch.InstalledChart.PivotFamily.actual_left_pivot_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CornersResearch.InstalledChart.PivotFamily.actual_left_adaptive_of_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/research/work/lean_bohr_kernel/CompleteCaller.lean:900:8: warning: automatically included section variable(s) unused in theorem `_private.CompleteCaller.0.CornersResearch.InstalledChart.actual_graph_active_cap`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1055:33: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1055:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'CornersResearch.InstalledChart.actual_terminal_graph_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1198:8: warning: automatically included section variable(s) unused in theorem `_private.CompleteCaller.0.CornersResearch.InstalledChart.rawLawBound_raise`:
+  [Fintype G]
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1202:8: warning: automatically included section variable(s) unused in theorem `_private.CompleteCaller.0.CornersResearch.InstalledChart.goodCollar_quarter`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1248:57: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1248:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'CornersResearch.InstalledChart.PhysicalInheritance.raw_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersResearch.InstalledChart.PhysicalInheritance.graph_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CornersResearch.InstalledChart.TrialAllocation.small_inherited_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/research/work/lean_bohr_kernel/CompleteCaller.lean:1632:16: warning: exponent 600 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CornersResearch.exists_quasipoly_log_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornersQuasipoly.scratch_corners_quasipoly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

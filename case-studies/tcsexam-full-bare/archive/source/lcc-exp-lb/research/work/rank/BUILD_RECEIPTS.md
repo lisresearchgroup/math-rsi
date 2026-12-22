@@ -1,0 +1,7 @@
+# Build receipts
+
+- `runNarrow.sh` produces Narrow.lean from Header plus the two declaration files Rounding.lean and Trimming.lean, then invokes the pinned Lean with the shared Lean search path. Header reuses the exact `twoLDCLowerBoundProp` definition under narrow Mathlib imports to avoid stressing memory. The copied source files have no proof placeholders or assumptions beyond their named parameters and the fixed supplied 2-LDC proposition.
+- Narrow4 command `bash /research/work/rank/runNarrow.sh > /research/work/rank/narrow4.log 2>&1` returned exit code 0 via unified shell session 68332. It checked reference-copy rounding, Markov trimming, and the combined main interface endpointMoments_twoLDC.
+- Narrow5 command `bash /research/work/rank/runNarrow.sh > /research/work/rank/narrow5.log 2>&1` returned exit code 0 via unified shell session 72299. It included the newly added endpointFrequency_eq_expect and endpointMoment_eq_expect. The log is empty.
+- Early narrow diagnostics remain in narrow.log through narrow3.log, while the current files implement their corrected proof terms. Initial wide checks were intentionally stopped before completing, following root's memory coordination.
+- The separate guarded-slot mathematical proof is in derivations.md. Only the generic trimming, reference-copy matching, and normalization components were formalized here. Root is integrating them with the separate forced-slot construction.

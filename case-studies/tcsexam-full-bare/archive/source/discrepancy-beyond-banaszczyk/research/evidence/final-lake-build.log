@@ -1,0 +1,6 @@
+⚠ [8689/8691] Built Task.Basic (101s)
+warning: Task/Basic.lean:309:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8690/8691] Built Task (44s)
+Build completed successfully (8691 jobs).

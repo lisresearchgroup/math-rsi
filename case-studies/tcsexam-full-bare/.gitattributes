@@ -1,0 +1,4 @@
+# Preserve exact archival inputs, Lean files, and historical receipts across platforms.
+archive/source/** -text
+licenses/** -text
+evidence/** -text

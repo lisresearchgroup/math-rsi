@@ -1,0 +1,46 @@
+{
+  "checked_at_utc": "2026-12-10T05:41:49.621177+00:00",
+  "official_commit": "83f365be4bebd0641a20ec8e9ceb41cbd3270a60",
+  "mathlib_commit": "5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3",
+  "official_tree_entries_checked": 121,
+  "tasks": {
+    "corners-quasipoly": {
+      "official_tree_entries_checked": 19,
+      "trusted_app_seed_match": true,
+      "instruction_match": true,
+      "task_config_match": true
+    },
+    "discrepancy-beyond-banaszczyk": {
+      "official_tree_entries_checked": 20,
+      "trusted_app_seed_match": true,
+      "instruction_match": true,
+      "task_config_match": true
+    },
+    "pcp-alphabet-soundness": {
+      "official_tree_entries_checked": 21,
+      "trusted_app_seed_match": true,
+      "instruction_match": true,
+      "task_config_match": true
+    },
+    "xor3-parallel-repetition": {
+      "official_tree_entries_checked": 20,
+      "trusted_app_seed_match": true,
+      "instruction_match": true,
+      "task_config_match": true
+    },
+    "lcc-exp-lb": {
+      "official_tree_entries_checked": 20,
+      "trusted_app_seed_match": true,
+      "instruction_match": true,
+      "task_config_match": true
+    },
+    "quantum-crypto-algorithmica": {
+      "official_tree_entries_checked": 20,
+      "trusted_app_seed_match": true,
+      "instruction_match": true,
+      "task_config_match": true
+    }
+  },
+  "problems": [],
+  "scope": "Opaque Git blob identity and runner input integrity; no proof or solution read into research, no final acceptance."
+}

@@ -1,0 +1,35 @@
+# Upper cut mixing is insufficient for cheap pseudorandom envelopes
+
+The majorant variant moves the reference-moment requirements to kernels ν_ij≥c s_ij. This note shows why upper-cut mixing alone does not supply such kernels at log(1/c) independent of the large logarithmic reference-cap scale. The construction is an additive factor reference, with no claim of corner-freeness. A genuine thin mask and optimizer construction follows below.
+
+## A thin arithmetic law with an undetectable mean shift on large cuts
+
+Choose distinct scales. Let L tend to infinity, m=ceil(exp(sqrt(L))), and let B=L^C tend to infinity for a fixed C>0. In a binary vector group with at least m coordinates, let χ_1,...,χ_m be independent sign coordinates. Write S_0(z)=∑ χ_i(z), β=sqrt(B/m), and h(z)=∏_i(1+βχ_i(z)). The law h times uniform has independent signs of mean β. Put
+
+h_0=h·1_{S_0≤2mβ}/Z,
+
+where Z is the normalizing mean. Then Z≥1−exp(−B/2), and under h_0 the event W={S_0≥mβ/2} has probability ≥1/2 for large L, by Hoeffding. Also h_0≤2exp(2B), since log(1+βχ)≤βχ. Let S be the additive law with x,y jointly weighted by s(x,y)=h_0(x+y). Its x,y marginals are uniform and both pairs involving z are independent under S.
+
+For a product cut U×V of uniform mass ≥exp(−T), the binary-noise inequality of [WeakBiasObstruction.md](WeakBiasObstruction.md) gives E_{U,V} h≤exp(βT). Indeed expand coefficients β^|I| and apply Cauchy–Schwarz and noise multiplier sqrt(β). Thus E_{U,V} h_0≤exp(βT)/(1−exp(−B/2))=1+o(1) for every fixed T polynomial in L, although h_0 places constant probability on a normalized Hamming sum of size ≳sqrt(B).
+
+## Nonnegative dominating kernels cannot erase this signal cheaply
+
+Let ν on the uniform XY product be nonnegative and dominate c s, c∈(0,1]. Suppose every optional-edge moment on the simple K_(2,2) is within ε of 1. Then every nontrivial Fourier coefficient of the sum law R(z)=E_x ν(x,z+x) is bounded by (16ε)^(1/4). In fact, expand the four factors of the centered box moment of ν−1. The 16 coefficients sum to zero, so the box norm is at most (16ε)^(1/4). Ordinary two-dimensional Cauchy–Schwarz (twice) bounds any signed rectangle test by this box norm. The Fourier coefficient is precisely the test with factors χ(x)χ(y). The constant coefficient E R is at most 1+ε.
+
+For q≥1 let Y=S_0/sqrt(m). The ambient moment E Y^(2q)≤(2q)^q. One can count only tuples of indices in which each index occurs evenly, and bound their number by (2q−1)!! m^q by pairing positions. The Fourier coefficients of Y^(2q) have total absolute sum at most m^q, from its direct expansion. Combining the moment upper bound for R with R≥c h_0 and h_0(W)≥1/2 therefore gives
+
+(c/2)(B/4)^q ≤ E_R Y^(2q) ≤ (1+ε)(2q)^q+(16ε)^(1/4)m^q.
+
+Choose q=ceil(log(8/c)). If B≥128q and ε≤(1/16)exp(−4q(log m+2)), the upper bound after division by (B/4)^q is strictly less than c/2. The first term is at most 4·16^(−q), and the second at most 2exp(−2q). Thus if ε is required at precision exp(−K(1+L+log(1/c))³) for some fixed K>0, then for large L every such majorant has log(1/c)≥ B/128−O(1). The inequality on ε follows because (L+q)^3/(q(log m+2)) tends to infinity uniformly for q≥1.
+
+In particular, when the logarithmic reference scale B is of order L/θ, the upper-cut condition alone cannot produce a majorant with logarithmic loss independent of inverse tilt. This obstruction applies even when ν is entirely arbitrary rather than a Cayley function. It says nothing against additional hypotheses involving the corner-free input.
+
+## Realization by an indicator mask
+
+The same example works with s the normalized indicator of a palette of density exp(−3B), up to errors tending to zero. Use independent Bernoulli sampling into T with probabilities exp(−3B)h_0(z). In addition to the m signal coordinates add arbitrarily many free coordinates. For every character require |E[(exp(3B)1_T−h_0)χ]|≤e^(−2T_0), where T_0 is any specified polynomial in L. Also impose the analogous mean bound after multiplication by 1_W. The bounded-summand concentration and union bound used in [WeakBiasObstruction.md](WeakBiasObstruction.md) apply, taking the ambient dimension large at fixed L. The Fourier perturbations cost O(e^(−3T_0/2)) on cuts of product mass ≥exp(−T_0) by Parseval. The mass on W remains at least 1/2 for large L since h_0(W) tends to 1. The exact full-support set {(x,y):x+y∈T} gives unique reference S=M by Hölder, although in that example its own deficit is about 3B. To obtain a small initial deficit while the global maximizing shape is dominated by this thin component, it can be placed alongside the dense small-optimum random component in [the two-cell construction](../relative_probe/mixing-obstruction.md). The thin component then retains the majorant obstruction at the whole-group maximum. Restricting to the alternative dense component is outside that last assertion.
+
+### A parameterized whole-group optimum with small initial deficit
+
+On the second H² cell choose a random set of density α=exp(−L). The arrangement and layer-cake calculation in the cited two-cell construction gives optimal F_1≤2α+(C log|H|/(α|H|))^θ. The level-set family still has log cardinality O(|H| log|H|), and the threshold C|H|log|H|/α gives the same union bound with variable density α. Its actual density is between α/2 and 2α for sufficiently large |H|. We may enlarge the auxiliary coordinate dimension to make the Hölder error o(α). The first cell has F_0=(exp(−3B)(1+o(1)))^θ. Set θ=L/(12B), making F_0 approximately exp(−L/4). The full optimum splits by cell with weights λ_j proportional to F_j^(1/θ), so λ_1≤exp(−cB) and λ_0→1. The global initial deficit is L+O(1). In the binary tag group F_2² the selected XY tag pairs are (0,0) and (u,v), with u,v independent and sum tags 0,u+v, which excludes the other two combinations.
+
+In the global product of marginals, test ν−1 with f(x)=1_{tag(x)=0}χ(x_H) and g(y)=1_{tag(y)=0}χ(y_H). Nonconstant χ still has zero product baseline. The resulting Fourier coefficients of the restricted sum law R on the first cell are bounded by the same box norm. Its total mass is at most 1+ε, and R dominates cλ_0 times the first cell sum law. The preceding obstruction therefore applies with c replaced by a constant multiple of c. It yields log(1/c)=Ω(B) when the requested optional-moment accuracy is exp(−Ω((1+L+log(1/c))³)). Meanwhile upper mixing holds on every cut of product mass at least exp(−T_0) for T_0=o(B) polynomial in L. Indeed the complementary mass λ_1 is negligible there. In the principal component use its own relative upper cut bound down to mass exp(−(3B+2T_0+10)). A smaller cut contributes at most O(exp(−2T_0)) by the crude exp(3B) likelihood cap. Both the auxiliary cut scale and the underlying smooth-shift estimate remain polynomial in L. Thus neither true maximization nor upper-cut mixing at these scales remedies this particular envelope obstruction by themselves. This is a whole-group example with corners, and an argument using corner-freeness or localizing at a different reference is not ruled out.

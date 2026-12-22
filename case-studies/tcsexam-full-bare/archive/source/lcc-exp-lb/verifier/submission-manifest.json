@@ -1,0 +1,10 @@
+{
+  "policy": "basic-only",
+  "files": [
+    {
+      "path": "Task/Basic.lean",
+      "sha256": "c7b7dade69acd59a896f5caa9182fc9241cbf5c74624c6debb87ca53d1e81899",
+      "bytes": 88496
+    }
+  ]
+}

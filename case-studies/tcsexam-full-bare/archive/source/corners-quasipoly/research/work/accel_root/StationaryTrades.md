@@ -1,0 +1,15 @@
+# Two-color switches via relative spectral radius
+
+Let G=F₂^d, A corner-free, X_s={x:(x,s+x)∈A}, and m_s=|X_s|. For a nonempty set C of occupied colors put T(s,t)=|X_s∩(X_s+s+t)|/m_s², for s,t∈C. This is substochastic: each row is the proposal law of the output color t=s+x+u for independent uniform x,u∈X_s.
+
+Choose an irreducible block at the maximal spectral radius λ>0, with positive Perron right vector h. The Doob transform T'(s,t)=T(s,t)h(t)/(λ h(s)) has a stationary law π. Sample s from π, then sample (x,u)∈X_s² with weight h(t)/(λ h(s)m_s²) if t=s+x+u is in the block. This rule is symmetric in x,u. Let P be the input law (x,s+x) and Q the switched law (x,s+u). They share x,y,z marginals, by symmetry and stationarity. Both switched points are holes whenever x≠u, because each would complete a corner based at one of the two original opposite points. Hence Q(A^c)≥1−1/(λm_min).
+
+With K(x,y)=#{s:x,s+y∈X_s}, Shannon entropy satisfies
+H(Q)−H(P) ≥ E_π log m_s + log λ−E_Q log K(x,y).
+The entropy of (x,u) conditional on s is 2E_π log m_s+log λ, by cancellation of the h-terms under stationarity. The input determines s, and the output with s determines the pair. Thus the entropy difference is this conditional pair entropy minus H(x|s) and H(s|Q), bounded above respectively by E log m_s and E_Q log K. Conditional pair entropy is at most 2H(x|s). Also T(s,t)≤1/m_s, so averaged transition entropy of t given s is at least E log m_s+log λ, again by cancellation. Since H(s)=H(t)≥H(t|s), H(P)≥2E log m_s+(3/2)log λ.
+
+If m_s≥αn on the block and max row/column degree ≤Dn, loss is at most log(D/(αλ)). With β=|C|/n, a bound λ≥β/poly(log(1/δ)) would suffice for logarithmic entropy loss at balanced D≈αβ. The reviewer gives a product gadget in accel_review.md which can degrade λ/β exponentially in the input deficit with only a constant factor rank/deficit change, even preserving corner-freeness and balance. Thus a same-input relative radius bound at the intended scale may already be as hard as excluding dense balanced examples. A quotient localization that removes this obstruction while preserving good entropy has not been found.
+
+In a Fourier-strong case, r_s=Σ_t T(s,t)=E_{x,u∈X_s}1_C(s+x+u). If the normalized nontrivial Fourier coefficients of 1_C are at most αβ/2 in magnitude, Parseval on the normalized X_s gives |r_s−β|≤(αβ/2)(n/m_s−1)≤β/2. Hence λ≥β/2. Conversely a small radius forces a nontrivial Fourier coefficient over αβ/2, giving only an exponentially small relative increment in C when α is sparse. A truly usable comparison requires more than that fixed-frequency inference.
+
+The reviewer’s gadget exploits colors q in the middle Hamming layer of F₂^k. Give each color q a translated subspace fiber with differences only in support(q). Distinct q,q' in the layer then cannot exchange colors. Products with another corner-free set preserve corner-freeness and factor the transition matrix, making the relative radius arbitrarily smaller at only additive logarithmic-density cost. Restricting to a common quotient block repairs the gadget, but the dynamics do not provide that repair for an arbitrary input.

@@ -1,0 +1,2 @@
+{"from": "idea:bounded-gaussian-walk", "to": "exp:gaussian-core-first-compile", "type": "tested_by", "evidence": "exp gaussian-core-first-compile tests idea", "added": "2026-12-10T07:33:32Z"}
+{"from": "idea:bounded-gaussian-walk", "to": "exp:exact-lake-export-audit", "type": "tested_by", "evidence": "exp exact-lake-export-audit tests idea", "added": "2026-12-10T07:48:32Z"}

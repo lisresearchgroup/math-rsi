@@ -1,0 +1,1 @@
+'XOR3PR.xor3_parallel_repetition' depends on axioms: [propext, Classical.choice, Quot.sound]

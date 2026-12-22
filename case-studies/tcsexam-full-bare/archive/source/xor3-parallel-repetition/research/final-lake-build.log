@@ -1,0 +1,193 @@
+⚠ [8689/8691] Built Task.Basic (549s)
+warning: Task/Basic.lean:1486:0: automatically included section variable(s) unused in theorem `XOR3PR.Gadgets.winProb_eq_eventMass_rows`:
+  [DecidableEq Y]
+  [DecidableEq Z]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Y] [DecidableEq Z] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:1761:0: automatically included section variable(s) unused in theorem `XOR3PR.Gadgets.targetFrom_eq`:
+  [Fintype X]
+  [Fintype Y]
+  [Fintype Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] [Fintype Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:1879:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Task/Basic.lean:1879:10: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Task/Basic.lean:1944:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.winProb_nonneg`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:1950:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.winProb_le_one`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:1957:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.winProb_eq_one_iff`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2063:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.supportedZ_nonempty`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2175:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.rotate_realizes`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2200:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.pairPairs_mem`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2203:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.every_x_incident`:
+  [DecidableEq Y]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Y] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2471:0: automatically included section variable(s) unused in theorem `XOR3PR.BaseDifference.split_round`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2606:0: `DifferenceSeed`: universes `uB`, `uC` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Task/Basic.lean:2795:8: automatically included section variable(s) unused in theorem `_private.Task.Basic.0.XOR3PR.Saturation.grouped3Z_lift_sum`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2902:8: automatically included section variable(s) unused in theorem `_private.Task.Basic.0.XOR3PR.Saturation.grouped3X_realizes`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:2919:8: automatically included section variable(s) unused in theorem `_private.Task.Basic.0.XOR3PR.Saturation.grouped3Y_lift_sum`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:4316:0: `DifferenceTower`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Task/Basic.lean:4412:2: 'change D.limitTable (D.points.atLevel level value) (D.points.atLevel level value) = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Task/Basic.lean:4505:36: Try `simp at hzero` instead of `simpa using hzero`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Task/Basic.lean:4613:5: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Task/Basic.lean:4613:34: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Task/Basic.lean:4723:0: automatically included section variable(s) unused in theorem `XOR3PR.RealizedTower.project_color_table`:
+  [Fintype A]
+  [Finite E]
+  [(level : ℕ) → DecidableEq (D.Color level)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Finite E] [(level : ℕ) → DecidableEq (D.Color level)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:4742:25: This simp argument is unused:
+  DifferenceTower.colors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T.color_unit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Task/Basic.lean:4862:6: Try `simp at hgood` instead of `simpa using hgood`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Task/Basic.lean:5273:0: automatically included section variable(s) unused in theorem `XOR3PR.DifferencePresentation.answerOf_eq`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:5286:0: automatically included section variable(s) unused in theorem `XOR3PR.DifferencePresentation.realized_row`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:5327:0: automatically included section variable(s) unused in theorem `XOR3PR.DifferencePresentation.edge_pos`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:5439:0: automatically included section variable(s) unused in theorem `XOR3PR.relabel_support`:
+  [DecidableEq X]
+  [DecidableEq Y]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq Y] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Task/Basic.lean:5468:0: automatically included section variable(s) unused in theorem `XOR3PR.StrategyDecay.of_relabel`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8690/8691] Built Task (190s)
+Build completed successfully (8691 jobs).

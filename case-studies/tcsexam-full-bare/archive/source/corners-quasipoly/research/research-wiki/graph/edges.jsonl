@@ -1,0 +1,32 @@
+{"from": "idea:color-trades", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea color-trades addresses gap", "added": "2026-12-10T07:36:24Z"}
+{"from": "idea:color-trades", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea color-trades addresses gap", "added": "2026-12-10T07:36:24Z"}
+{"from": "idea:role-symmetry", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea role-symmetry addresses gap", "added": "2026-12-10T07:36:24Z"}
+{"from": "idea:partitioned-transport", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea partitioned-transport addresses gap", "added": "2026-12-10T07:36:24Z"}
+{"from": "idea:affine-fibers", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea affine-fibers addresses gap", "added": "2026-12-10T07:48:45Z"}
+{"from": "idea:local-hull", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea local-hull addresses gap", "added": "2026-12-10T08:30:55Z"}
+{"from": "idea:cap-free-reference", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea cap-free-reference addresses gap", "added": "2026-12-10T08:30:55Z"}
+{"from": "idea:cap-free-reference", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea cap-free-reference addresses gap", "added": "2026-12-10T08:30:55Z"}
+{"from": "idea:mixed-digit-model", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea mixed-digit-model addresses gap", "added": "2026-12-10T08:30:55Z"}
+{"from": "idea:mixed-digit-model", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea mixed-digit-model addresses gap", "added": "2026-12-10T08:30:55Z"}
+{"from": "idea:heavy-binary-fibers", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea heavy-binary-fibers addresses gap", "added": "2026-12-10T08:30:56Z"}
+{"from": "idea:directional-boundaries", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea directional-boundaries addresses gap", "added": "2026-12-10T09:02:33Z"}
+{"from": "idea:directional-boundaries", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea directional-boundaries addresses gap", "added": "2026-12-10T09:02:33Z"}
+{"from": "idea:same-law-expansion", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea same-law-expansion addresses gap", "added": "2026-12-10T09:02:33Z"}
+{"from": "idea:same-law-expansion", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea same-law-expansion addresses gap", "added": "2026-12-10T09:02:33Z"}
+{"from": "idea:directional-boundaries", "to": "idea:affine-fibers", "type": "supports", "evidence": "Adaptive affine enclosures reduce to the checked exact affine-fiber subclass at the small aggregate hole scale.", "added": "2026-12-10T09:05:09Z"}
+{"from": "idea:same-law-expansion", "to": "idea:cap-free-reference", "type": "supports", "evidence": "Cayley repair under expansion bypasses some signed moment tests.", "added": "2026-12-10T09:05:10Z"}
+{"from": "idea:polynomial-proxies", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea polynomial-proxies addresses gap", "added": "2026-12-10T10:23:44Z"}
+{"from": "idea:polynomial-proxies", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea polynomial-proxies addresses gap", "added": "2026-12-10T10:23:44Z"}
+{"from": "idea:interpolated-factor", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea interpolated-factor addresses gap", "added": "2026-12-10T10:23:44Z"}
+{"from": "idea:interpolated-factor", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea interpolated-factor addresses gap", "added": "2026-12-10T10:23:44Z"}
+{"from": "idea:polynomial-proxies", "to": "idea:local-hull", "type": "extends", "evidence": "Joint bounded-degree masks and periodic slices extend the exact arithmetic hull count.", "added": "2026-12-10T10:23:44Z"}
+{"from": "idea:interpolated-factor", "to": "idea:cap-free-reference", "type": "supports", "evidence": "Trimming with approximate marginal matching retains the conditional cap-free graph contradiction.", "added": "2026-12-10T10:23:45Z"}
+{"from": "idea:weighted-score-model", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea weighted-score-model addresses gap", "added": "2026-12-10T10:42:32Z"}
+{"from": "idea:unsigned-adaptive-transfer", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea unsigned-adaptive-transfer addresses gap", "added": "2026-12-10T10:42:33Z"}
+{"from": "idea:unsigned-adaptive-transfer", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea unsigned-adaptive-transfer addresses gap", "added": "2026-12-10T10:42:33Z"}
+{"from": "idea:low-information-cross", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea low-information-cross addresses gap", "added": "2026-12-10T11:12:59Z"}
+{"from": "idea:low-information-cross", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea low-information-cross addresses gap", "added": "2026-12-10T11:12:59Z"}
+{"from": "idea:mixed-fiber-norm", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea mixed-fiber-norm addresses gap", "added": "2026-12-10T11:35:32Z"}
+{"from": "idea:mixed-fiber-norm", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea mixed-fiber-norm addresses gap", "added": "2026-12-10T11:35:32Z"}
+{"from": "idea:conditioned-bohr-window", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea conditioned-bohr-window addresses gap", "added": "2026-12-10T11:53:49Z"}
+{"from": "idea:conditioned-bohr-window", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea conditioned-bohr-window addresses gap", "added": "2026-12-10T11:53:49Z"}

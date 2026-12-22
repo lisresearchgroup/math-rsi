@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-12-10T07:50:53.491855+00:00",
+  "official_commit": "83f365be4bebd0641a20ec8e9ceb41cbd3270a60",
+  "mathlib_commit": "5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3",
+  "lean": "leanprover/lean4:v4.33.0-rc1",
+  "task": "quantum-crypto-algorithmica",
+  "theorem": "ForrWalk.forrelation_pseudorandom",
+  "official_verifier": {
+    "exit_code": 0,
+    "reward": 1.0
+  },
+  "submitted_and_archived_sha256": "fe40b8fb37c307986a231e6f524bb0d12187d54776da6c1da5beafa10fa4cfc5",
+  "bytes": 128935,
+  "fixed_zone_theorem_header_and_checkpoint_markers": "byte-identical",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "cli_version": "codex-cli 0.167.0",
+  "development_seconds": 2385.891686,
+  "development_budget_seconds": 43200.0,
+  "recorded_sessions": 8,
+  "summed_session_token_usage": {
+    "input_tokens": 58681856,
+    "cached_input_tokens": 57778560,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 322071,
+    "reasoning_output_tokens": 153400,
+    "total_tokens": 59003927
+  },
+  "session_usage_basis": "Unique Codex token_usage_record responses grouped by thread_id",
+  "evidence": [
+    "Basic.lean",
+    "run.json",
+    "result.json",
+    "agent/sessions",
+    "research",
+    "verifier/stdout.log",
+    "verifier/reward.txt",
+    "verifier/submission-manifest.json",
+    "research/lake-build-Task.log",
+    "research/axiom-audit.log"
+  ],
+  "assembly_full": true,
+  "exported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "session_usage_crosscheck": "All eight native SDK cumulative totals matched the deduplicated per-thread response records, with separately recorded compaction included where present."
+}

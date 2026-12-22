@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-12-10T07:09:13.437317+00:00",
+  "official_commit": "83f365be4bebd0641a20ec8e9ceb41cbd3270a60",
+  "mathlib_commit": "5b3f719bf129e3cf48daf6ff76a2ec5cb6e9b1e3",
+  "lean": "leanprover/lean4:v4.33.0-rc1",
+  "task": "lcc-exp-lb",
+  "theorem": "LCCExpLB.linear_3lcc_exp_lower_bound",
+  "official_verifier": {
+    "exit_code": 0,
+    "reward": 1.0
+  },
+  "submitted_and_archived_sha256": "c7b7dade69acd59a896f5caa9182fc9241cbf5c74624c6debb87ca53d1e81899",
+  "bytes": 88496,
+  "fixed_zone_theorem_header_and_checkpoint_markers": "byte-identical",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "cli_version": "codex-cli 0.167.0",
+  "development_seconds": 2278.829992,
+  "development_budget_seconds": 43200.0,
+  "recorded_sessions": 6,
+  "summed_session_token_usage": {
+    "input_tokens": 41175053,
+    "cached_input_tokens": 40382848,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 268327,
+    "reasoning_output_tokens": 126590,
+    "total_tokens": 41443380
+  },
+  "session_usage_basis": "Unique Codex token_usage_record responses grouped by thread_id",
+  "evidence": [
+    "Basic.lean",
+    "run.json",
+    "result.json",
+    "agent/sessions",
+    "research",
+    "verifier/stdout.log",
+    "verifier/reward.txt",
+    "verifier/submission-manifest.json",
+    "research/lake-build.log",
+    "research/axioms.log"
+  ],
+  "assembly_full": true,
+  "main_direct": true,
+  "exported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

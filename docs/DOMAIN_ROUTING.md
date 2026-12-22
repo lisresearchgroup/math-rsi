@@ -2,6 +2,8 @@
 
 这份资源由主入口和五个子工作流实际消费。先按原题对象选择一行，再读该技能的完整内容，执行当前阶段对应的动作；不是把全部插件依次运行一遍。没有合适插件时继续通用研究，有新的来源后再做独立维护。领域归档只读，输出写当前任务工作区。
 
+[TCSExam-Full Bare 六题](../case-studies/tcsexam-full-bare/REPORT.md) 是独立评测归档。复验既有提交时可按[交接说明](../case-studies/tcsexam-full-bare/HANDOFF.md)操作。执行新的盲测时，依照该次评测规则隔离已归档的证明和研究记录。
+
 | 原对象与问题 | 领域入口 | 专门核验或方法入口 |
 |---|---|---|
 | 均匀超图二染色、Property B、m(k) | [mathrsi-propertyb](../plugins/propertyb/skills/mathrsi-propertyb/SKILL.md) | literature、bound-lab、certificate三项按原契约调用 |

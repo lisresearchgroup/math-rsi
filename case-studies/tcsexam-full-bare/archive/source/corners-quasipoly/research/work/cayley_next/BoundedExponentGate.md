@@ -1,0 +1,13 @@
+# Positive graph gate over groups of controlled exponent
+
+The [one-marginal spread gate](OneMarginalSpreadGate.md) generalizes from binary vector groups to arbitrary finite abelian groups with an extra factor \(\log(2m)\) in the total compatible logarithmic index cost, where \(m=\exp(G)\). All graph, entropy, stationarity, and product-repair steps are unchanged mathematically because they use independent additive role pairs and the unique additive completion of a pair. The changed part is the almost-period extraction.
+
+Let \(a=1+L\), use \(\theta=c_0a^{-3}\), and follow the smaller \(O(a^{51})\) cost schedule. Both the soft cross-sifter and the soft self-sifter obtain a set of translations with inverse density logarithm bounded by the stated sample costs, and then take its \(1/2\)-spectrum. Let \(\Lambda\) be a maximal dissociated subset of this spectrum. The unit-circle Riesz product argument in the [one-dimensional increment](../density/one-dimensional-increment.md) applies to any finite abelian group, giving \(|\Lambda|\le C\log(1/\rho)\) for translation set density \(\rho\). Maximality expresses each spectrum character as a product of characters in \(\Lambda\) with exponents in \(\{-1,0,1\}\). Take \(H\) to be the intersection of their kernels. Every one of these characters has order at most \(m\), so
+\[
+ \log[G:H]\le |\Lambda|\log m.
+\]
+Every spectrum character is exactly one on \(H\), and the same convolution power bound controls the complement spectrum. Thus the Bohr smoothing step of the sifter can use this actual subgroup instead, with only the \(\log(2m)\) factor in log index. Mixed convolution control holds by the same Fourier tuple comparison with conjugation and coordinate reflections where needed. The feasible child on compatible cosets inherits corner-freeness and the exact optimizer gain. Subgroups in later iterations have exponent dividing \(m\).
+
+It follows that after a total compatible log index loss \(O(a^{51}\log(2m))\), either the ambient size has fallen below the clipping threshold or one reaches a terminal exact optimizer where the graph contradiction holds conditional on the same single moderate actual marginal. In bounded-exponent families this retains degree 51. If \(\log m\le a^B\) for fixed \(B\), the conditional degree is \(51+B\). The exact weakest input in the graph test is independent mass \(\exp[-O(a)]\) for one centered cross-codegree witness.
+
+No such input is supplied for all corner-free optimizers. Also high exponent would still need a cyclic caller or an alternative to the kernel-index cost. The score-model codegree and entropy bounds are insufficient to replace the independent mass condition.

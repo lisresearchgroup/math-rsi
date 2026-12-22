@@ -1,0 +1,2 @@
+checkpoint linear_3lcc_exp_lower_bound: PASS
+assembly_full=True main_direct=True partial=1.000 reward=1.000

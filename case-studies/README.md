@@ -4,6 +4,10 @@
 
 This page indexes all seven mathematical cases, summarizing what has been established and linking to each case's proofs, verification checks and runnable tools. AJT draws on the ECC plugin, one of the six domain plugins. Local HTML readers can be opened directly in a browser after cloning.
 
+## Benchmark archive
+
+[TCSExam-Full Bare](tcsexam-full-bare/README.md) records a separate six-task experiment. Each selected Lean submission received 1.0 from the official verifier run locally. [Experiment report](tcsexam-full-bare/REPORT.md) · [Reproduction](tcsexam-full-bare/HANDOFF.md)
+
 ## Property B
 
 **Hypergraph two-coloring:** concrete lower bounds for $m(5),\ldots,m(12)$ reach $35,67,131,267,543,1112,2275,4664$, and a uniform theorem gives a stronger explicit lower bound with an exponentially growing additive gain over the Radhakrishnan–Srinivasan baseline for every $k\ge12$.

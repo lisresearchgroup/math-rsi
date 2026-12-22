@@ -1,0 +1,9 @@
+⚠ [8689/8691] Built Task.Basic (76s)
+warning: Task/Basic.lean:820:8: automatically included section variable(s) unused in theorem `_private.Task.Basic.0.PCPAlphabetSoundness.listRestrict_fiber_card`:
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8690/8691] Built Task (45s)
+Build completed successfully (8691 jobs).

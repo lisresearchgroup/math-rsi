@@ -1,0 +1,41 @@
+# Research Wiki Log
+
+_Append-only timeline._
+- `2026-12-10T05:32:11Z` Wiki initialized
+- `2026-12-10T05:37:52Z` upsert_idea: added idea:graph-moments [stage=active outcome=mixed]
+- `2026-12-10T05:37:52Z` Recorded standalone graph moment increment and the arithmetic support obstructions to iteration.
+- `2026-12-10T06:16:30Z` upsert_idea: added idea:ordered-tensor [stage=archived outcome=negative]
+- `2026-12-10T06:16:30Z` upsert_idea: added idea:common-localization [stage=active outcome=mixed]
+- `2026-12-10T06:16:30Z` upsert_idea: added idea:log-threshold [stage=active outcome=mixed]
+- `2026-12-10T06:16:45Z` Recorded weighted localization and its conditional transfer, exact ordinary slice rank obstruction, and Lean threshold/subgroup results.
+- `2026-12-10T06:23:38Z` Consolidated native weighted review, formal checks against the actual task predicate, and partial handoff.
+- `2026-12-10T06:51:06Z` upsert_idea: added idea:hull-rank [stage=active outcome=mixed]
+- `2026-12-10T06:51:06Z` Recorded all-prime full-support weighted rank, quantitative hull holes, and weighted-reference entropy separation.
+- `2026-12-10T07:36:24Z` upsert_idea: added idea:color-trades [stage=piloted outcome=mixed]
+- `2026-12-10T07:36:24Z` upsert_idea: added idea:role-symmetry [stage=piloted outcome=mixed]
+- `2026-12-10T07:36:24Z` upsert_idea: added idea:partitioned-transport [stage=piloted outcome=mixed]
+- `2026-12-10T07:48:45Z` upsert_idea: added idea:affine-fibers [stage=piloted outcome=mixed]
+- `2026-12-10T07:48:59Z` Recorded native reassessments, same-law gap, structured affine-fiber theorem and its exact-selection limits.
+- `2026-12-10T07:51:41Z` Verified the conditional finite-field affine-fiber bound against Task.Basic with only standard axioms, and recorded the same-law variational identity.
+- `2026-12-10T08:30:55Z` upsert_idea: added idea:local-hull [stage=active outcome=mixed]
+- `2026-12-10T08:30:55Z` upsert_idea: added idea:cap-free-reference [stage=piloted outcome=mixed]
+- `2026-12-10T08:30:55Z` upsert_idea: added idea:mixed-digit-model [stage=piloted outcome=mixed]
+- `2026-12-10T08:30:56Z` upsert_idea: added idea:heavy-binary-fibers [stage=piloted outcome=mixed]
+- `2026-12-10T08:31:07Z` Recorded local Roth and full hulls, cap-free and positive-block transfer, heavy-fiber increment, checked role modeling, and the audited scope of their obstacles.
+- `2026-12-10T09:02:33Z` upsert_idea: added idea:directional-boundaries [stage=piloted outcome=mixed]
+- `2026-12-10T09:02:33Z` upsert_idea: added idea:same-law-expansion [stage=piloted outcome=mixed]
+- `2026-12-10T09:02:33Z` Proved directional packing and same-law expansion estimates. Recorded native reviews and actual optimizer obstacles in BRIDGE.md.
+- `2026-12-10T09:08:12Z` A low-complexity phase partition tolerates relative errors and adaptive partition entropy. Actual corner-free thinning rules out forcing the raw Fourier premise.
+- `2026-12-10T09:24:33Z` Added same-slice cut comparison with scaled hulls and positive mixtures, one-sided spectral repair, and an entropy-bounded adaptive split tree. Recorded exact acquisition obstacles.
+- `2026-12-10T09:35:04Z` Matched coset patching and the optimizer gate isolate the marginal precision obligation after resolving tilt leakage.
+- `2026-12-10T09:37:08Z` Checked matched-coset patching and recorded a linear-tolerance prior-gap repair and a binary obstruction to transferring prior concentration.
+- `2026-12-10T10:23:44Z` upsert_idea: added idea:polynomial-proxies [stage=piloted outcome=mixed]
+- `2026-12-10T10:23:44Z` upsert_idea: added idea:interpolated-factor [stage=piloted outcome=mixed]
+- `2026-12-10T10:23:45Z` Checked polynomial cell theorem, established invariant and mixed proxy counts, rejected fixed linear actual-gap tolerance, verified interpolated factor formulas.
+- `2026-12-10T10:29:56Z` Single-coset marginal gains and a sharper one-prior asymmetric gain sharpen the interpolation caller; direct orbit completion checked in pinned Lean.
+- `2026-12-10T10:42:32Z` upsert_idea: added idea:weighted-score-model [stage=piloted outcome=mixed]
+- `2026-12-10T10:42:33Z` upsert_idea: added idea:unsigned-adaptive-transfer [stage=piloted outcome=mixed]
+- `2026-12-10T11:12:59Z` upsert_idea: added idea:low-information-cross [stage=piloted outcome=mixed]
+- `2026-12-10T11:35:33Z` upsert_idea: added idea:mixed-fiber-norm [stage=piloted outcome=positive]
+- `2026-12-10T11:53:50Z` upsert_idea: added idea:conditioned-bohr-window [stage=active outcome=mixed]
+- `2026-12-10T12:27:33Z` upsert_idea: updated idea:conditioned-bohr-window [stage=active outcome=pending]

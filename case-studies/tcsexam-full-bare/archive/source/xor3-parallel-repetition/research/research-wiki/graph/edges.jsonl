@@ -1,0 +1,2 @@
+{"from": "idea:direct-latin-extraction", "to": "exp:sparse-linear-rank", "type": "tested_by", "evidence": "exp sparse-linear-rank tests idea", "added": "2026-12-10T07:04:16Z"}
+{"from": "idea:star-closure", "to": "exp:exact-lean-export", "type": "tested_by", "evidence": "exp exact-lean-export tests idea", "added": "2026-12-10T07:40:42Z"}
