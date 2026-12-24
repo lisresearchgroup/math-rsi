@@ -1,0 +1,73 @@
+\section{Introduction}\label{sec:introduction}
+
+A set of generators of a finite abelian group allows arbitrary integer
+coefficients. What is lost if each generator may be used only once?
+For a fixed modulus, one can compensate by pooling several generating
+sets. The first result of this paper bounds their number independently of the
+dimension. A central step is to count the different ways that characters can
+obstruct a subset sum without counting the orders in which the obstructions
+are removed.
+
+The table lists the ten open problems we address, using the note and problem
+numbers of the original texts \cite{note213,note146,note196,note178,note202,note203,note201}.
+The last three entries are unnumbered questions from the closing discussion
+of Note~\#201. Each section states its hypotheses and uses local notation.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Note} & \textbf{Open problem} & \textbf{Result} & \textbf{Page}\\
+\midrule
+\#213 & 3.2 & \hyperref[sec:basis]{A bound for subset sums independent of dimension} & \pageref{sec:basis}\\
+\#146 & 6.3 & \hyperref[sec:walsh]{A coefficient formula for a Walsh--Hadamard separator} & \pageref{sec:walsh}\\
+\#196 & 3.1 & \hyperref[sec:mixing]{A logarithmic starting threshold for mixing} & \pageref{sec:mixing}\\
+\#178 & 4.2 & \hyperref[sec:canon]{Canonical forms for graphs and strings} & \pageref{sec:canon}\\
+\#178 & 4.3 & \hyperref[sec:string]{String isomorphism without simple group classification} & \pageref{sec:string}\\
+\#202 & 6.1 & \hyperref[sec:alphabet]{The leading alphabet coefficient for random linear codes} & \pageref{sec:alphabet}\\
+\#203 & 6.2 & \hyperref[sec:tanner]{Positive rate and distance on fixed-field expanders} & \pageref{sec:tanner}\\
+\#201 & \S5, p.~10 & \hyperref[sec:gap]{An explicit gap between binary code rates and the LP limit} & \pageref{sec:gap}\\
+\#201 & \S5, p.~11 & \hyperref[sec:nonbinary]{The limiting LP exponent for larger alphabets} & \pageref{sec:nonbinary}\\
+\#201 & \S5, p.~11 & \hyperref[sec:johnson]{The limiting LP exponent at fixed weight fraction} & \pageref{sec:johnson}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+We answer all the open problems listed in Notes~\#196 and~\#201.
+In Note~\#178, our results cover Problems~4.2 and~4.3.
+For Problem~4.1, Chen and Li \cite[Theorem~1.1]{chenli} report a deterministic
+$n^{o(\log n)}$ algorithm for graph isomorphism. This external result is
+excluded from the ten above. For Notes~\#146, \#202, \#203 and~\#213, we
+answer one problem each.
+
+\subsection*{How to read the results}
+
+\paragraph{Explicitness and quantitative bounds.}
+Section~\ref{sec:walsh} gives a coefficient algorithm polynomial in the
+size of the dense output. Its proof uses the crossing theorem of Note~146.
+Section~\ref{sec:mixing} retains the factor count and pointwise error of the
+mixing theorem in Note~196. The starting constant in the logarithmic
+threshold is large, so the resulting diameter estimate is asymptotic.
+
+\paragraph{Two algorithmic questions.}
+Sections~\ref{sec:canon} and~\ref{sec:string} have different outputs.
+Canonization requires a representative that depends only on the orbit.
+String isomorphism returns a coset of all maps between given inputs.
+The independence from the classification of finite simple groups is
+proved for the second algorithm.
+
+\paragraph{Coding questions.}
+Section~\ref{sec:alphabet} keeps the prescribed list size and quantifies
+the block length needed for the asymptotic alphabet bound.
+Section~\ref{sec:tanner} uses random matchings to combine small codes.
+The final three sections distinguish the rate achievable by codes from
+the value of a linear programming relaxation. In the two limit formulas
+the slope condition differs by a factor of two, since Johnson distance
+is half the Hamming distance. Two numerical examples illustrate these limits. For a ternary
+alphabet at relative distance $1/3$, the limiting exponent in base three is
+$0.3810737504\ldots$ by \eqref{nonbinary:interval}. For binary words of
+weight $\lfloor n/3\rfloor$ at relative distance $1/4$, the limiting exponent
+in base two is $0.2688501080\ldots$ by \eqref{johnson:interval}. Each
+interval is accompanied by a reproducible arithmetic check.

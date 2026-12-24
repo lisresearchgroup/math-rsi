@@ -1,0 +1,186 @@
+\section{Tanner codes over a fixed prime field}\label{sec:tanner}
+
+Problem~6.2 of Note~203 \cite{note203} asks for constant global rate on arbitrarily large expanders with a Reed--Solomon local code of rate below one half over a fixed prime field. Each edge carries a field element. At every vertex, the incident symbols, read in order of their labels, must be the evaluations of a polynomial of degree less than $k$. Our construction also gives positive relative distance and, over $\F_5$, the induced average-degree bound in Theorem~4.1 of the source.
+
+\begin{theorem}\label{tanner:main}
+Let $p=5$ and $k=2$. For every sufficiently large even $n$ there is a simple $5$-regular bipartite graph on $10n$ vertices with $25n$ edges, using the same label at both ends of each edge, with the following properties.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item The Tanner code has rate at least $1/50$ and relative minimum distance at least $(16/25)10^{-5}$.
+\item The normalized adjacency eigenvalues other than the trivial pair $\pm1$ are bounded away from one in absolute value, uniformly in $n$.
+\item Every nonempty vertex set $X$ satisfies
+\[
+ \frac{2e(X)}{|X|}\le 5\frac{|X|}{10n}+2\sqrt5 .
+\]
+\end{itemize}
+\end{theorem}
+
+The construction gives ordinary spectral expansion, positive rate and positive relative distance for all fixed primes $p$ and $2\le k<p/2$. With $k=1$, connectedness forces constant codewords, precluding positive asymptotic rate. The distance assertion concerns the entire code.
+
+\subsection{Joining labeled grids}
+
+Fix $p,k$ in the general range. Choose a set $H$ of $q$ cells in $\F_p^2$. In each cluster $i\in[n]$ start with $K_{p,p}$ on vertices $L_i(x),R_i(y)$. Remove the edges indexed by $H$, leaving a graph $B$. For each $h=(x,y)\in H$ choose a perfect matching $M_h$ on the clusters. For every $\{i,j\}\in M_h$ insert the two edges
+\[
+ L_i(x)R_j(y),\qquad L_j(x)R_i(y).
+\]
+Let $G$ denote the $q$-regular multigraph formed by the union of the matchings, counted with multiplicity. The resulting bipartite graph $T$ is simple, since its endpoints determine the cell and each cell uses only one matching. Label each edge $x+y$ at both ends. At a fixed $x$ every $y$ occurs once, and conversely. Thus $T$ is $p$-regular with a valid labeling.
+
+Write $\mathcal P_k$ for polynomials of degree less than $k$ in each of two variables. We require two properties of $H$.
+\begin{enumerate}[nosep,leftmargin=1.7em]
+\item If row polynomials $f_x(Y)$ and column polynomials $g_y(X)$ of degree less than $k$ satisfy $f_x(y)=g_y(x)$ off $H$, all the complete rows and columns come from one $F\in\mathcal P_k$.
+\item Every nonzero $F\in\mathcal P_k$ takes at least three nonzero values on $H$, counting cells.
+\end{enumerate}
+
+Translation of the argument preserves degree, so the first property applies to the labels $x+y$. A codeword corresponds to polynomials $F_i\in\mathcal P_k$ with precisely the remaining constraints
+\[
+ F_i(h)=F_j(h)\qquad(h\in H,\ \{i,j\}\in M_h).
+\]
+The two inserted edges impose the same equation. Conversely, such polynomials give consistent symbols on every edge. The complete array of symbols read at the left vertices of a cluster recovers $F_i$. The dimension is therefore at least $n(k^2-q/2)$, giving
+\[
+ R(T)\ge \frac{k^2-q/2}{p^2}.                                      \tag{\thesection.1}\label{tanner:eq1}
+\]
+Suppose every nonempty set of at most $\delta n$ vertices of $G$ induces average degree strictly less than three. For a nonzero codeword, every active cluster, meaning $F_i\ne0$, has at least three incident edges to active clusters, by the second property and the matching equations. More than $\delta n$ clusters are thus active. Each has at least $(p-k+1)^2$ nonzero symbols at its left vertices. Indeed a nonzero coefficient of $F_i$ as a polynomial in $Y$ survives for at least $p-k+1$ values of $x$, and each such row has at least $p-k+1$ nonzero entries. Hence the relative distance satisfies
+\[
+ \Delta(T)\ge \delta\frac{(p-k+1)^2}{p^2}.                         \tag{\thesection.2}\label{tanner:eq2}
+\]
+
+\subsection{Choosing the cells}
+
+For $k\ge3$, take $H=S\times S$ with $|S|=k+1$. Since $2k<p$ there are at least $k$ intact rows and $k$ intact columns. Interpolate in $X$ on $k$ intact rows to obtain a polynomial in $\mathcal P_k$. It agrees with every column polynomial on these rows and thus determines all columns. The intact columns in turn determine all rows. They also ensure $B$ is connected. The preceding nonzero count on $S$ in place of the full field gives at least four nonzero entries in $H$. Here $k\ge3$ is needed for $(k+1)^2<2k^2$.
+
+For $k=2$, take
+\[
+ H=\{0,1\}^2\ \cup\ \{(2,2),(2,3),(3,2)\}.                       \tag{\thesection.3}\label{tanner:eq3}
+\]
+As $p\ge5$, row and column $4$ are intact. After subtracting $F_0(X,Y)=f_4(Y)+g_4(X)-f_4(4)$, the residual rows and columns have the form $a_x(Y-4)$ and $b_y(X-4)$. Thus off $H$ with $x,y\ne4$,
+\[
+ \frac{a_x}{x-4}=\frac{b_y}{y-4}.
+\]
+The remaining cells form a connected bipartite graph. On $\{0,1,2,3\}^2$ it consists of two off-diagonal copies of $K_{2,2}$ joined by $(3,3)$. Any further rows and columns are intact. All ratios equal a common constant $c$, giving $F=F_0+c(X-4)(Y-4)$. The intact row and column also imply that $B$ is connected.
+
+If a nonzero $F\in\mathcal P_2$ has no identically zero row, it has at most one zero in each of the four rows meeting $H$. Otherwise $F=(X-a)(bY+c)$, so its zeros lie in the union of one row and at most one column. Each contains at most two deleted cells. Again there are at most four zeros, leaving at least three nonzero values on $H$, while $q=7<2k^2$.
+
+\subsection{Choosing the matchings}
+
+\begin{lemma}\label{tanner:macro}
+For fixed $q\ge7$, put
+\[
+ r=13/21,\qquad \delta_q=\frac1{36(2q)^3}.
+\]
+For every sufficiently large even $n$ there are $q$ perfect matchings on $[n]$ whose union $G$ satisfies, for every set $U$ of size $\alpha n>0$,
+\[
+ \bar d_G(U)\le q[r+(1-r)\alpha],                                \tag{\thesection.4}\label{tanner:eq4}
+\]
+where $\bar d_G(U)$ denotes the induced average degree. Moreover $\bar d_G(U)<3$ whenever $\alpha\le\delta_q$.
+\end{lemma}
+
+\begin{proof}
+Choose independent uniform perfect matchings. For $s=|U|\le\delta_q n$, if at least $m=\lceil3s/2\rceil$ edges are internal we can specify $m$ such edges with their matching indices. Any consistent specification has probability at most $(n-s)^{-m}$, since at most $s/2$ disjoint edges are specified in each matching. Inconsistent specifications have probability zero. A union bound over all sets of size $s$ gives at most
+\[
+ \binom ns\binom{q\binom s2}{m}(n-s)^{-m}
+ \le \left[\mathrm e(2q)^{3/2}\sqrt{s/n}\right]^s .
+\]
+This uses $n-s\ge n/2$, $\mathrm e<3$ and $2qs/n<1$. The bracket is less than $1/2$ and each fixed-$s$ term tends to zero, so the sum is $o(1)$. As $qr>3$, this proves \eqref{tanner:eq4} for small sets.
+
+Use natural logarithms and let $h(a)=-a\log a-(1-a)\log(1-a)$. Fix $a=|U|/n\in(0,1)$ and put $u=a(1-a)$. Given $b=nu(1-z)$ crossing edges in a matching, choose one of its edges uniformly and orient it uniformly. The membership indicators of its endpoints in $U$ have joint law
+\[
+ P_z=\begin{pmatrix}a^2+uz&u(1-z)\\u(1-z)&(1-a)^2+uz\end{pmatrix}.
+\]
+Let $I_a(z)=\sum_{i,j}P_z(i,j)\log(P_z(i,j)/P_0(i,j))$, with zero terms interpreted by continuity. The probability of a given feasible $b$ is
+\[
+ \frac{\binom{an}{b}\binom{(1-a)n}{b}b!\,(an-b-1)!!\,((1-a)n-b-1)!!}{(n-1)!!}
+ =\exp\{-nI_a(z)/2+O(\log n)\}.                                 \tag{\thesection.5}\label{tanner:eq5}
+\]
+First pair crossing endpoints and then match within each side. The estimate follows from $(2j-1)!!=(2j)!/(2^j j!)$ and $\log j!=j\log j-j+O(\log(n+1))$, uniformly over feasible counts.
+
+One matching contributes $a+(1-a)z$ to the induced average degree. Failure of \eqref{tanner:eq4} requires the mean of the $q$ values of $z$ to exceed $r$. Since $I_a$ is convex and minimized at zero, the total exponent cost in \eqref{tanner:eq5} is at least $qn I_a(r)/2$. We claim
+\[
+ \frac{I_a(r)}{h(a)}\ge 1-\frac{h((1-r)/2)}{\log 2}>\frac27.       \tag{\thesection.6}\label{tanner:eq6}
+\]
+Direct differentiation and $I_a(0)=0$ give
+\[
+ I_a(v)=u\int_0^v\log\left(1+\frac{t}{u(1-t)^2}\right)\,dt,
+ \qquad I_a(1)=h(a).
+\]
+Compare this integrand to the one for $u=1/4$. Apart from a constant factor, the ratio is $\log(1+cx)/\log(1+x)$ with $c=1/(4u)\ge1$ and $x=4t/(1-t)^2$. It is nonincreasing in $t$, since it is a weighted average on $[0,x]$ of the nonincreasing derivative ratio $c(1+x)/(1+cx)$. The initial interval $[0,r]$ therefore accounts for the smallest fraction of the total integral at $u=1/4$. This proves the first inequality in \eqref{tanner:eq6}. Substituting $(1-r)/2=4/21$ reduces the second to $21^{21}<2^{15}4^4 17^{17}$.
+
+By \eqref{tanner:eq5} and \eqref{tanner:eq6}, summing over at most $(n+1)^q$ count vectors and $\binom n{an}\le\exp(nh(a))$ sets for each $\delta_q\le a\le1/2$ gives $o(1)$. The exponent has a uniform linear margin since $q\ge7$ and $h(a)\ge h(\delta_q)>0$. Finally, \eqref{tanner:eq4} is equivalent to
+\[
+ |\partial_G U|\ge q(1-r)n\alpha(1-\alpha),                       \tag{\thesection.7}\label{tanner:eq7}
+\]
+which is symmetric under complementation.
+\end{proof}
+
+\subsection{Spectral expansion}
+
+The graph $B$ is connected in both constructions. For $|X|\le pn$ let $f$ and $w$ count clusters contained in $X$ and clusters partially meeting $X$, respectively. Write $b=|\partial_T X|$. Each partial cluster contributes an internal cut edge, so $b\ge w$. Also $f\le n/2$. By \eqref{tanner:eq7}, at least $q(1-r)f/2$ edges of $G$ leave the full clusters. At most $qw$ end at partial clusters. Each edge from a full cluster to an empty one gives two cut edges, whence
+\[
+ b\ge q(1-r)f-2qw,\qquad
+ |X|\le 2p(f+w)\le 2p\left(1+\frac{1+2q}{q(1-r)}\right)b.
+\]
+Thus $b\ge c|X|$ for some $c>0$ independent of $n$.
+
+For a nonnegative function $v$ supported on at most half the vertices, integration over the level sets of $v^2$ and Cauchy--Schwarz give
+\[
+ c\sum v^2\le\sum_{ab\in E(T)}|v_a^2-v_b^2|
+ \le\left(2p\sum v^2\sum_{ab\in E(T)}(v_a-v_b)^2\right)^{1/2}.
+\]
+Subtract a median from any real mean-zero function and apply the inequality separately to the positive and negative parts. Their edge energies sum to at most the original energy and their squared norms sum to at least the original squared norm. The second normalized adjacency eigenvalue is therefore at most $1-c^2/(2p^2)$. Bipartiteness gives symmetry about zero. Together with \eqref{tanner:eq1}, \eqref{tanner:eq2} and Lemma~\ref{tanner:macro}, this proves the assertion for general $p,k$.
+
+\subsection{The induced average degree over five symbols}
+
+Take $p=5$, $k=2$ and the cells in \eqref{tanner:eq3}. Each cluster has ten vertices, eighteen internal edges and minimum internal degree three. Now \eqref{tanner:eq4} reads
+\[
+ \bar d_G(U)\le 13/3+(8/3)\alpha.                                 \tag{\thesection.8}\label{tanner:eq8}
+\]
+Suppose $e_T(X)>t|X|$ with $\gamma=|X|/(10n)$ and $t=\sqrt5+(5/2)\gamma$. Regularity gives $\gamma<1-2/\sqrt5$. Keep $t$ fixed. In a nonempty cluster let $s_i$ count selected vertices, $e_i$ count selected internal edges and $m_i$ count selected edges to other clusters. Empty a cluster whenever $e_i+m_i\le ts_i$, updating the counts. Each deletion preserves the strict violation, so a nonempty set remains with
+\[
+ m_i>ts_i-e_i,\qquad
+ \sum_i m_i/2>\sum_i(ts_i-e_i).                                    \tag{\thesection.9}\label{tanner:eq9}
+\]
+Let $U$ be the remaining nonempty clusters, $\alpha=|U|/n$, and $s$ the average of their $s_i$. Since every vertex has at most two external edges we have excluded $s_i=1$. Thus
+\[
+ 2\le s\le10,\qquad \alpha s\le10\gamma,\qquad
+ \alpha\le5\gamma<5-2\sqrt5<3/5.                                   \tag{\thesection.10}\label{tanner:eq10}
+\]
+Let $D_i$ be the degree of $i$ in $G[U]$, and $h_i$ the number of cells of $H$ in the rectangle of selected rows and columns. Each incident matching edge contributes at most two selected edges between clusters. It can contribute two only when both endpoints of the corresponding cell are selected. Therefore
+\[
+ D_i-m_i/2\ge\max(0,m_i/2-h_i),\qquad e_i+h_i\le s_i^2/4.           \tag{\thesection.11}\label{tanner:eq11}
+\]
+
+Put $A=10\sqrt5-18$. The key local inequality is
+\[
+ \sqrt5 s_i-e_i+D_i-m_i/2\ \ge\ A+(10-s_i)/8.                       \tag{\thesection.12}\label{tanner:eq12}
+\]
+We check three ranges.
+\begin{itemize}[leftmargin=1.4em,nosep]
+\item If $s_i=2$, then \eqref{tanner:eq9} and $e_i\le1$ imply $m_i\ge4$. By \eqref{tanner:eq11} the left side is at least $2\sqrt5+2-(e_i+h_i)\ge2\sqrt5+1>A+1$.
+\item For $3\le s_i\le7$, equations \eqref{tanner:eq9} and \eqref{tanner:eq11} bound the left side below by $\tfrac32(\sqrt5s_i-s_i^2/4)$. Subtracting the right side of \eqref{tanner:eq12} gives a concave quadratic positive at both endpoints.
+\item For $8\le s_i\le10$, let $l=10-s_i$. Removing $l$ vertices loses at least $3l-l^2/4$ internal edges. The left side is at least $A+(3-\sqrt5)l-l^2/4\ge A+l/8$.
+\end{itemize}
+
+Summing \eqref{tanner:eq12} and applying the second inequality in \eqref{tanner:eq9} followed by \eqref{tanner:eq10} gives
+\[
+ \bar d_G(U)>A+(10-s)/8+(5/2)\gamma s
+ \ \ge\ A+(10-s)/8+\alpha s^2/4.
+\]
+This exceeds the bound in \eqref{tanner:eq8}. Indeed $A>13/3$ and
+\[
+ (10-s)/8+\alpha(s^2/4-8/3)\ge0.
+\]
+When the parenthesis is negative, replacing $\alpha$ by $3/5$ gives a lower bound that vanishes at $s=2$ and increases for $s\ge2$. This proves the induced average-degree bound.
+
+Finally $\delta_7=1/98784>10^{-5}$, and \eqref{tanner:eq1} and \eqref{tanner:eq2} give the claimed rate and relative distance. Only the matchings are random, and independent sampling succeeds with probability tending to one. One could enumerate the matching tuples and take the first meeting the two finite conditions in Lemma~\ref{tanner:macro}. The proof gives no deterministic polynomial-time selection rule.\hfill$\square$
+
+\paragraph{The seven exchanges.}
+In the following grid the row is $x$, the column is $y$ and the entry is $x+y$ modulo five. Boxed cells are rewired to another cluster.
+\[
+ \begin{array}{c|ccccc}
+ x\backslash y&0&1&2&3&4\\ \hline
+ 0&\boxed{0}&\boxed{1}&2&3&4\\
+ 1&\boxed{1}&\boxed{2}&3&4&0\\
+ 2&2&3&\boxed{4}&\boxed{0}&1\\
+ 3&3&4&\boxed{0}&1&2\\
+ 4&4&0&1&2&3
+\end{array}
+\]
+For example, if $i,j$ are paired for $(2,3)$, we insert $L_i(2)R_j(3)$ and $L_j(2)R_i(3)$. Both carry label zero, and both impose $F_i(2,3)=F_j(2,3)$. This explains why a pair of exchanged edges costs at most one dimension.

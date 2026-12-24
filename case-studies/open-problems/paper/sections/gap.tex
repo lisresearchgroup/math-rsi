@@ -1,0 +1,1254 @@
+\displayspacing
+\section{An explicit gap below the binary Delsarte limit}\label{sec:gap}
+
+Note~201, Section~5 \cite{note201}, asks for an explicit positive
+constant in its Theorem~1.2. We give a formula in elementary functions
+of the relative distance. It applies to arbitrary binary codes,
+including nonlinear codes. The constant is small, and our argument
+does not estimate the first block length to which the bound applies.
+
+\begin{theorem}\label{gap:main}
+For \(0<\delta<1/2\) define
+\[
+ \begin{gathered}
+ s=10^{-6}\delta(1-2\delta),\qquad w=s^{16},\qquad
+ \tau_0=2^{-2^{w^{-100}}},\qquad d=\tau_0^6,\\
+ H_0=d^{-4},\qquad H=H_0^{\,5^{2000/d}},\qquad L=2^{H^{10}} .
+ \end{gathered}
+\]
+Let \(R^*(\delta)\) be the limiting rate of the binary Delsarte
+linear program. For every sufficiently large \(N\), every nonempty
+\(C\subseteq\{0,1\}^N\) of minimum Hamming distance at least
+\(\delta N\) satisfies
+\[
+ \frac{\log_2|C|}{N}\le R^*(\delta)-c(\delta),
+ \qquad c(\delta)=L^{-1000}.
+\]
+\end{theorem}
+
+We use the limit formula, analytic functions, and unperturbed contours
+of \cite[Theorem~1.1 and Sections~6--8, 10]{note201}. First we allow a
+small rate loss in the real-axis estimates. A comparison between
+frequencies of the inner product then gives an exponential improvement
+on a short complex arc. Through that arc we move a pole of a rational
+function with a prescribed double zero. The resulting holomorphic
+perturbation has an explicit size bound. Finally we integrate the two
+sides of the MacWilliams identity and show that they cannot agree.
+All exponential margins below are in natural logarithms. They are fixed
+before \(N\to\infty\).
+
+\subsection{The two normalizations}\label{gap:setup}
+
+Let \(K,E\) be the complete elliptic integrals of the first and second
+kinds, and write \(k'=\sqrt{1-k^2}\). The parametrization in
+\cite[Equations~(1.2)--(1.3) and (7.2)]{note201} is
+\[
+ \begin{gathered}
+ \alpha=\tfrac12-E(k)/\pi,\qquad
+ \beta=\tfrac12-\frac{E(k)-k'^2 K(k)}{\pi k},\\
+ R=R^*(\beta)=1-R^*(\alpha),\qquad
+ R\ln2=\int_0^k K(\sqrt{1-x^2})\,d\alpha(x).
+ \end{gathered}
+\]
+Use the limiting values at \(k=1\). Put
+\(a=\alpha/(1-\alpha)\), \(b=1-2\beta\), \(\sigma=k/(1+k')\).
+Then \(0<a<b\le2/\pi\) and \(0<k\le1\). With angle brackets denoting
+the average over \(0\le u\le\pi/2\), direct integration gives
+\[
+ \alpha'(x)=\frac{x}{\pi}\int_0^{\pi/2}
+ \frac{\sin^2u}{\sqrt{1-x^2\sin^2u}}\,du\ge x/4,\qquad
+ b=k\left\langle\frac{\cos^2u}{\sqrt{1-k^2\sin^2u}}\right\rangle
+ \in[k/2,k].
+\]
+Also \(\alpha\le k^2/4\) by \(\sqrt{1-k^2\sin^2u}\ge1-k^2\sin^2u\).
+For either branch \(\delta=\alpha\) or \(\delta=\beta\) this implies
+\begin{equation}\label{gap:scales}
+ k\ge10^6s,\qquad a\ge k^2/8,\qquad b-a\ge k/6 .
+\end{equation}
+
+Suppose Theorem~\ref{gap:main} fails along infinitely many lengths.
+By \cite[Theorem~1.1]{note201} we may pass to a subsequence with
+rates tending to \(R_0-\varepsilon\), where \(R_0=R^*(\delta)\) and
+\(0\le\varepsilon\le L^{-1000}\). Write \(E_0=\varepsilon\ln2\) and
+\[
+ F(z)=|C|^{-1}\sum_{\substack{x,y\in C\\x\ne y}}z^{d(x,y)},\qquad
+ V(r)=|C|\left(\frac{1+r}{2}\right)^N.
+\]
+Here \(d(x,y)\) denotes Hamming distance. The coefficients of \(1+F\)
+are the distance distribution of \(C\). Let \(A,B\) be nonnegative
+sequences related by the normalized MacWilliams transform, with
+\(A_0=B_0=1\), \(|A|=\sum_iA_i\), and \(|A||B|=2^N\). We assign the
+distance distribution to the indicated sequence in the two cases
+below, taking Case~A at \(\delta=1/2-1/\pi\).
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Case & Distance & Distribution of \(C\) & \(R_0\) &
+ \(N^{-1}\ln|A|-R\ln2\)\\
+\midrule
+A & \(\delta=\beta(k)\) & \(A\) & \(R\) & \(-E_0+o(1)\)\\
+B & \(\delta=\alpha(k),\ k<1\) & \(B\) & \(1-R\) & \(E_0+o(1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The MacWilliams identity reads
+\begin{equation}\label{gap:mac}
+ B(t)=\sum_{j=0}^N B_jt^j
+ =|A|^{-1}\sum_{i=0}^N A_i(1+t)^{N-i}(1-t)^i .
+\end{equation}
+To see why both sequences are nonnegative for an arbitrary code,
+let \(D\) be its distance distribution. The \(j\)-th coefficient of
+the normalized transform of \(D\) is
+\[
+ \frac1{|C|^2}\sum_{\substack{S\subseteq\{1,\ldots,N\}\\|S|=j}}
+ \left|\sum_{x\in C}(-1)^{\sum_{i\in S}x_i}\right|^2 .
+\]
+This follows by expanding the square and multiplying over coordinates.
+The unnormalized transform squares to \(2^N\) times the identity,
+so the normalized transform interchanges \(A,B\). No dual code is
+required. Let \(P\) be the sum on the right of \eqref{gap:mac} over \(\beta N\le i\le(1-\beta)N\)
+and \(Q\) the sum on the left over \(j\ge\alpha N\). Set
+\[
+ z(t)=\frac{1-t}{1+t},\qquad X(t)=\ln(1+|t|)-R\ln2,\qquad
+ Z(t)=\ln\frac{|1+t|+|1-t|}{2},\qquad \xi(r)=\frac r{1+r}.
+\]
+
+\paragraph{Analytic coordinates.}
+We recall the facts from \cite[Proposition~7.1, Lemmas~7.2--7.3
+and Section~8]{note201} used below. Two rectifiable Jordan curves
+\(\Gamma_{\rm in},\Gamma_{\rm out}\) in the closed unit disk are
+symmetric about both axes. Their interiors satisfy
+\(D_{\rm in}\subset D_{\rm out}\), and the curves cross the positive
+real axis at \(a,b\), respectively. On
+\(\Omega=D_{\rm out}\setminus\overline{D_{\rm in}}\) there are
+holomorphic functions \(J,S\), respectively even and odd. In the right
+half of \(\Omega\) take the primitive
+\[
+ \phi(b)=0,\qquad \phi'(t)=J(t)/t=(S(t)-t)/(1-t^2).
+\]
+On \([a,b]\), \(J\) decreases from \(\alpha\) to zero, while \(S\)
+decreases from \(1\) to \(b\). Extend \(u=\Re\phi\) by even symmetry
+and put \(U=X\) in \(D_{\rm in}\), \(U=u\) in the ring, and \(U=Z\)
+outside \(D_{\rm out}\). Values and gradients agree across the two
+boundaries, with only continuity required at \(\pm i\) where the curves
+meet when \(k=1\). We have \(U\le\min(X,Z)\). In particular
+\(u(t)<\min(0,X(t))\) for \(a<t<b\). Along circles of constant
+\(|t|\), \(U-X\) is nondecreasing from the positive real axis to the
+positive imaginary axis. Along circles of constant \(|z(t)|\), \(U-Z\)
+is nondecreasing from the real axis to the unit circle in the \(t\)-plane.
+
+The conformal coordinate \(q\) lies in the unit disk slit along
+\([-i\sigma,i\sigma]\). In its right half put
+\[
+ p_*=\frac{2q}{1-q^2},\qquad m_*=\sqrt{p_*^2+k^2},\qquad
+ \Delta=\sqrt{1-k^2\sin^2u}.
+\]
+Here \(u\) inside an angular average denotes the integration variable.
+With the branches positive for \(0<q<1\), the same \(S,J\) in these
+coordinates satisfy
+\begin{equation}\label{gap:coordinates}
+ \begin{aligned}
+ S&=\left\langle\arctan(m_*\sin u/\Delta)\sin u\right\rangle,\qquad
+ J=\int_0^k\frac{p_*\,d\alpha(x)}{\sqrt{p_*^2+x^2}},\\
+ t&=\mathcal T(q)=\frac{J}{q(1-J)}=\frac{S-q}{1-qS},\qquad
+ J=\frac{tq}{1+tq},\qquad S=\frac{t+q}{1+tq}.
+ \end{aligned}
+\end{equation}
+The circle maps to the inner boundary and the two sides of the slit
+to the outer boundary. The interval \(0\le q\le1\) maps from \(b\)
+to \(a\). The extension to the left half is by parity.
+
+\paragraph{Terms and contours.}
+Call a nonzero summand of \eqref{gap:mac} an \(A\)-term or \(B\)-term
+according to its sequence, with relative weight \(x=i/N\) or \(j/N\).
+For a term \(T\) use the comparison point \(\tau\), function \(W\), and
+region \(D_T\) of \cite[Table~3]{note201}. The contour
+\(\gamma_T=\partial D_T\) is positively oriented. To specify the regions
+compactly put \(D(E)=D_{\rm in}\cup(D_{\rm out}\cap E)\).
+\begin{center}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllll}
+\toprule
+Term & Range & Comparison point & \(W\) & \(D_T\)\\
+\midrule
+Light \(B\) & \(x<\alpha\) & \(J(\tau)=x,\ a<\tau\le b\)
+ & \(u\) & \(D(\{|t|<\tau\})\)\\
+Bulk \(B\) & \(x\ge\alpha\) & \(\tau=\min(1,x/(1-x))\)
+ & \(X\) & \(D_{\rm in}\)\\
+Light \(A\) & \(x<\beta\) & \(S(\tau)=1-2x,\ a\le\tau<b\)
+ & \(u\) & \(D(\{|z|>z(\tau)\})\)\\
+Bulk \(A\) & \(\beta\le x\le1-\beta\) & \(\tau=1-2x\)
+ & \(Z\) & \(D_{\rm out}\)\\
+Heavy \(A\) & \(x>1-\beta\) & \(S(\tau)=1-2x,\ {-b}<\tau\le-a\)
+ & \(u\) & \(D(\{|z|<z(\tau)\})\)\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+At \(x=1\) the bulk \(B\) comparison point is \(1\).
+Define the excess \(H_T=N^{-1}\ln T(\tau)-W(\tau)\).
+By \cite[Lemma~10.2]{note201}, \(N^{-1}\ln|T|\le H_T+u\) on
+\(\gamma_T\). For bulk terms we also have, on the closed unit disk,
+\begin{equation}\label{gap:bulk}
+ \frac1N\ln|T(t)|\le H_T+
+ \begin{cases}
+ Z(t)-2(x-\xi(|z(t)|))^2 &\text{for bulk \(A\)},\\
+ X(t)-2(\min(x,1/2)-\xi(|t|))^2 &\text{for bulk \(B\)} .
+ \end{cases}
+\end{equation}
+Limits at \(t=-1\) are understood. For either sign \(s_0\) there is a
+holomorphic test function \(\Phi\) on \(\Omega\) with
+\begin{equation}\label{gap:test}
+ \Phi(t)=e^{-N\phi(t)}t^\nu\quad(\Re t>0),\qquad
+ \Phi(-t)=s_0\Phi(t),\qquad |\nu|\le1,\qquad
+ |\Phi(t)|=e^{-Nu(t)+O(1)} .
+\end{equation}
+Indeed for \(k<1\) subtract \(\kappa\log t\) from \(\phi\) to remove
+its purely imaginary period. The resulting primitive is even since
+its derivative is odd. Take
+\(\Phi=e^{-N(\phi-\kappa\log t)}t^{-n}\), with \((-1)^n=s_0\) and
+\(|n-N\kappa|\le1\). For \(k=1\) use \(\nu=0\) and extend by the chosen
+parity. Contour deformation between \(\Gamma_{\rm in}\) and
+\(\gamma_T\) follows from Cauchy's theorem. At \(k=1\) apply it on each
+half separately after cutting out small disks at \(\pm i\). Boundedness
+and continuity on each closed half make the short connecting integrals
+tend to zero.
+
+\subsection{Excess estimates allowing a rate loss}\label{gap:excesssection}
+
+\begin{lemma}\label{gap:excess}
+Along the chosen subsequence,
+\[
+ \max_T H_T\le E_++o(1),\qquad
+ E_+=\begin{cases}E_0&\text{in Case A},\\0&\text{in Case B}.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+We adapt the zero-loss argument of \cite[Proposition~10.4]{note201}.
+The two terms \(j=0\) and \(i=0\) have excesses \(0\) and
+\(R\ln2-N^{-1}\ln|A|\), respectively. Suppose the maximum tends along
+a further subsequence to \(M>E_+\). Such maxima are bounded since
+the coefficients are at most \(2^N\).
+
+Let \(h_2\) be binary entropy in bits. For small weights specified by
+\(h_2(x)\ln2\le(M-E_+)/2\), use the bounds
+\(B_j\le\binom Nj\) and \(A_i\le\binom Ni\). In particular, for a
+light \(A\)-term
+\[
+ N^{-1}\ln T(\tau)-X(\tau)
+ \le h_2(x)\ln2+E_++x\ln z(\tau)+o(1).
+\]
+For the other light terms \(\tau\) stays away from \(b\) for \(B\)
+and from \(a\) for \(A\), so \(u(\tau)<0\) or
+\(u(\tau)<X(\tau)\), respectively, with uniform strictness.
+Monotonicity of \(|t|^j\) and \(z(t)^i\) on the relevant real intervals
+now gives \(c>0\) such that
+\[
+ \begin{aligned}
+ N^{-1}\ln|T(r)|&\le M-c+o(1)&&
+       \text{for light \(B\), }|r|\le\tau,\\
+ N^{-1}\ln T(r)-X(r)&\le M-c+o(1)&&
+       \text{for light \(A\), }\tau\le r\le1 .
+ \end{aligned}
+\]
+
+For real \(a<|r|<b\), integrate \eqref{gap:mac} against
+\(\Phi(t)\,dt/(t-r)\) on \(\Gamma_{\rm in}\), moving each term to its
+own contour. For \(r\) at distance at least \(N^{-3}\) from the
+contours, the termwise bound and residues give
+\[
+ \left|\sum_{B:\,r\in D_T}T(r)-\sum_{A:\,r\in D_T}T(r)\right|
+ \le e^{N(M+u(r)+o(1))}.
+\]
+The same bound holds for the complementary sums by \eqref{gap:mac}.
+The included \(B\)-terms are light with \(|r|<\tau\), and the
+\(A\)-terms are nonnegative. For \(r>0\) the excluded \(A\)-terms
+are light with \(\tau<r\), and the \(B\)-terms are nonnegative. Hence
+\begin{equation}\label{gap:realstrict}
+ \begin{aligned}
+ N^{-1}\ln T(r)&\le M-\min(c,-u(r))+o(1)
+      &&\text{for \(A\), }r\in D_T,\\
+ N^{-1}\ln T(r)-X(r)&\le M-\min(c,X(r)-u(r))+o(1)
+      &&\text{for \(B\), }r>0,\ r\notin D_T .
+ \end{aligned}
+\end{equation}
+For a fixed \(r\) too close to a contour, choose \(r'\) within \(1/N\)
+avoiding all \(O(N)\) circles by at least \(N^{-3}\). Locally their
+centers are real and they cross the real axis orthogonally. Each term
+changes by a bounded factor. A contour crossing between the points
+has a saddle within \(1/N\) of \(r\), giving the bound directly by
+the excess. Thus \eqref{gap:realstrict} holds at every fixed such \(r\).
+
+Consider terms with \(H_T\to M\), passing to limits \(x_*,\tau_*\) of
+their weights and comparison points. For \(A\)-terms, suppose
+\(\beta\le x_*\le1-\beta\). Then \(|\tau_*|\le b\) and
+\(N^{-1}\ln T(\tau_*)\to M\). Interior points \(a<|\tau_*|<b\)
+contradict \eqref{gap:realstrict}. If \(|\tau_*|\le a\), then
+\(T(\tau_*)\le B(\tau_*)\le B(a)\), and \(B(a)\) has exponent strictly
+below \(M\) by the light \(B\) estimate and \eqref{gap:bulk} with
+\(X(a)<0\). At \(\tau_*=b\) apply \eqref{gap:realstrict} just below
+\(b\), at \(r\in D_T\) for large \(N\). The limiting increase from
+\(r\) to \(b\) is
+\[
+ \int_r^b\frac{b-t}{1-t^2}\,dt
+ <\int_r^b\frac{S(t)-t}{1-t^2}\,dt=-u(r),
+\]
+and is less than \(c\) for \(r\) close enough to \(b\). Reflection
+handles \(-b\).
+
+For \(B\)-terms with \(x_*\ge\alpha\), we have \(a\le\tau_*\le1\)
+and \(N^{-1}\ln T(\tau_*)-X(\tau_*)\to M\). Again
+\eqref{gap:realstrict} excludes \(a<\tau_*<b\). On \([0,1]\),
+\(B(t)e^{-NX(t)}\) is nonincreasing by the nonnegative polynomial in
+\(z(t)\) on the right of \eqref{gap:mac} after normalization.
+At \(b\) the light \(A\) estimate gives a strict loss, and all other
+\(A\)-terms have \(b\) on their contours, where \(u(b)=0<X(b)\).
+This excludes \(\tau_*\ge b\). For \(\tau_*=a\), apply
+\eqref{gap:realstrict} just above \(a\), where \(r\notin D_T\) for
+large \(N\). The limiting increase of \(N^{-1}\ln T-X\) from \(r\)
+to \(a\) is
+\[
+ \int_a^r(\xi(t)-\alpha)\frac{dt}t
+ <\int_a^r(\xi(t)-J(t))\frac{dt}t=X(r)-u(r),
+\]
+and is also less than \(c\). This excludes the last possibility.
+
+Compactness now gives \(0<\eta<(M-E_+)/2\) such that all terms with
+\(H_T\ge M-\eta\) are light or heavy, with \(\tau\ge a+\eta\) for
+light \(B\) and \(|\tau|\le b-\eta\) for light or heavy \(A\).
+Neither zero-weight term is among them. Integrate \eqref{gap:mac}
+against \((1+t)\Phi(t)\,dt/(2\pi it)\). By
+\cite[Lemmas~10.2--10.3]{note201}, only small arcs through the saddles
+of these terms can contribute at exponent \(M\). With no perturbation
+each such term contributes order \(N^{-1/2}e^{NH_T}\) in magnitude.
+Under reflection the two light \(B\) saddles combine with factor \(2\)
+or \(2t\) at the positive saddle. Light \(A\) contributes with factor
+\(1+t\), heavy \(A\) with \(s_0(1-t)\) after reflection.
+In Case~A there is no such light \(A\)-term, so take \(s_0=-1\).
+In Case~B there is no such \(B\)-term, so take \(s_0=+1\).
+After bringing the sums to one side these contributions all have the
+same sign and total at least \(e^{NM-o(N)}\) in magnitude. The
+remaining integrals have strictly smaller exponent, a contradiction.
+The qualitative margins in this argument serve only to exclude \(M>E_+\).
+\end{proof}
+
+Lemma~\ref{gap:excess} and \eqref{gap:bulk} give, throughout the closed
+unit disk,
+\begin{equation}\label{gap:disk}
+ |P(t)|e^{-NZ(t)},\quad |Q(t)|e^{-NX(t)}
+ \le e^{N(E_++o(1))}.
+\end{equation}
+In Case~A write \(F=F_0+F_1\), with \(F_1\) containing just the
+distances above \((1-\beta)N\). Then
+\[
+ |P(t)|e^{-NZ(t)}=\frac{|F_0(z(t))|}{V(|z(t)|)},\qquad
+ \frac{|F_1(z)|}{V(|z|)}
+ \le\left(\frac{2\sqrt{|z|}}{1+|z|}\right)^N\quad(|z|\le1).
+\]
+The latter bound uses the coefficient sum at most \(|C|\) and
+\(1-\beta\ge1/2\). In Case~B, \(F=Q\) and
+\(V(|t|)=e^{N(X(t)-E_0+o(1))}\). In both cases, for large lengths
+in the subsequence,
+\begin{equation}\label{gap:real}
+ \sup_{0\le r\le1}F(r)/V(r)\le e^{N(E_0+o(1))}\le e^{2\tau_0 N}.
+\end{equation}
+
+\subsection{An arc with a uniform entropy margin}\label{gap:angle}
+
+On the first-quadrant portion of the outer boundary in Case~A, and
+of the inner boundary in Case~B, use the strictly increasing angular
+parameters of \cite[Section~8]{note201}. Write
+\[
+ (\omega,\omega_*,r)=
+ \begin{cases}
+ (-\arg z(t),\arcsin k,|z(t)|)&\text{in Case A},\\
+ (\arg t,\pi/2,|t|)&\text{in Case B}.
+ \end{cases}
+ \qquad D=\xi(r)=2\rho(1-\rho),\quad 0<\rho<1/2 .
+\]
+We will use the interval \(\omega_*-2w\le\omega\le\omega_*-w\).
+Throughout this interval
+\begin{equation}\label{gap:margin}
+ s^2\le D\le\tfrac12-w^3,\qquad h_2(\rho)+R_0-1\ge s^5 .
+\end{equation}
+
+\paragraph{Outer boundary.}
+In \eqref{gap:coordinates} take
+\(m_*=(k^2-\sin^2\omega)^{1/2}\). Then \(D=(1-S)/2\) and
+\[
+ m_*/4\le S=\left\langle
+ \arctan(m_*\sin u/\Delta)\sin u\right\rangle\le4\sqrt{m_*}.
+\]
+For the lower bound use \(\Delta\le1\) and
+\(\arctan x\ge x/2\) on \([0,1]\). For the upper bound isolate
+the last interval of length \(\sqrt{m_*}\) before \(\pi/2\), using
+\(\Delta\ge\cos u\ge2\sqrt{m_*}/\pi\) elsewhere. Writing
+\(v=\omega_*-\omega\) gives
+\(m_*^2=\sin v\sin(2\omega_*-v)\), so \(2w/\pi\le m_*\le\sqrt{2w}\).
+Thus \(w/(2\pi)\le S\le5s^4\). Also
+\(R\ge\pi\alpha/(2\ln2)\ge k^2/4\), and \(\ln x\le x-1\) gives
+\(1-h_2(\rho)\le(1-2\rho)^2/\ln2=S/\ln2\).
+Together with \eqref{gap:scales} these prove \eqref{gap:margin},
+including at \(k=1\).
+
+\paragraph{Inner boundary.}
+By \eqref{gap:coordinates},
+\[
+ D=J(\omega)=\int_0^k\frac{d\alpha(x)}{\sqrt{1-x^2\sin^2\omega}},
+ \qquad J_1=J(\pi/2).
+\]
+We quantify the comparison in \cite[Lemma~13.2]{note201}. The first
+McEliece--Rodemich--Rumsey--Welch bound applies to the linear program
+itself \cite{mrrw}. Thus \(R\le h_2(\rho_1)\), where
+\(\rho_1=1/2-\sqrt{\beta(1-\beta)}\) and
+\(2\rho_1(1-\rho_1)=b^2/2\). We have
+\[
+ 2J_1=k^2\left\langle\frac{\cos^2u}{\Delta(\Delta+k')}\right\rangle,
+ \qquad b^2\le2J_1\left\langle(1+k'/\Delta)\cos^2u\right\rangle
+ \le2J_1(1-3k^2/16).
+\]
+The inequalities follow from Cauchy--Schwarz and
+\(1-k'/\Delta\ge k^2\cos^2u/2\). In particular
+\(J_1-b^2/2\ge3k^4/128\).
+
+Put \(v=\cos\omega\), so \(2w/\pi\le v\le2w\).
+We have \(\alpha'(x)\le x(1-x^2)^{-1/4}\), since the denominator
+in its integral is at least \((1-x^2)^{1/4}\sqrt{\cos u}\) and
+\(\int_0^{\pi/2}(\cos u)^{-1/2}\,du\le\pi\). With \(y=1-x^2\),
+\[
+ J_1-J(\omega)\le
+ \tfrac12\int_0^1 y^{-3/4}\min(1,v^2/y)\,dy\le3\sqrt v .
+\]
+Conversely, at \(k=1\) the difference of the reciprocal square roots
+in these two integrals is at least \(x^2v^2/2\). Using
+\(\alpha'(x)\ge x/4\) and \(J_1(1)=1/2\) gives
+\[
+ 1/2-J(\omega;k)\ge1/2-J(\omega;1)\ge v^2/32 .
+\]
+Therefore \(D-b^2/2\ge k^4/100\) and \(D\ge\alpha\). Since
+\[
+ \frac{dh_2(\rho)}{dD}=
+ \frac{\ln((1-\rho)/\rho)}{2(1-2\rho)\ln2}\ge1/\ln2,
+\]
+comparison with \(\rho_1\) proves \eqref{gap:margin} in Case~B.
+
+\paragraph{Fixing the arc.}
+Choose a prime \(w^{-20}<p<3w^{-20}\) by Bertrand's postulate applied
+to \(\lceil w^{-20}\rceil\), and take \(m\) nearest to
+\(p(\omega_*-3w/2)/(2\pi)\). Then \(0<2m<p\), and the arc
+\begin{equation}\label{gap:I}
+ I=\{t\text{ on the chosen boundary in the first quadrant}\mid
+             |\omega-2\pi m/p|<\tau_0/10\}
+\end{equation}
+has closure inside the specified angular interval, by
+\(\pi/p+\tau_0/10<w/2\). From \eqref{gap:margin}, uniformly for the
+radii under consideration and all sufficiently large \(N\),
+\begin{equation}\label{gap:rho}
+ \rho\ge s^2/2,\qquad 1/2-\rho\ge w^2,\qquad
+ h_2(\rho)+N^{-1}\log_2|C|-1\ge s^5/2 .
+\end{equation}
+
+\subsection{Transfer between inner-product frequencies}\label{gap:transfer}
+
+We first give the finite sumset estimate that controls the loss in
+changing frequencies. For a positive integer \(u\), \(uT\) denotes
+the \(u\)-fold sumset of \(T\).
+
+\begin{lemma}\label{gap:sumset}
+Let \(S\) have size \(M\) in a finite abelian group, and suppose
+at least \(M^3/H'\) quadruples in \(S^4\) have equal differences,
+where \(H'\ge2\). With \(\Lambda=(H')^{40}\), some \(T\subseteq S\)
+satisfies \(|T|\ge M/\Lambda\) and
+\(|uT-T|\le\Lambda^{u+1}|T|\) for every integer \(u\ge1\).
+\end{lemma}
+\begin{proof}
+Set \(\delta_0=1/(2H')\), and let \(\Delta_0\) consist of differences
+with at least \(\delta_0M\) representations. Then
+\(|\Delta_0|\le M/\delta_0\). The other differences contribute at most
+\(\delta_0M^3\) quadruples. Thus the bipartite graph on two copies of
+\(S\) joining pairs with difference in \(\Delta_0\) has at least
+\(\delta_0M^2\) edges.
+
+Choose a uniform right vertex and let \(U\) be its neighborhood. Call
+an ordered pair on the left bad if it has fewer than \(\delta_0^2M/64\)
+common neighbors, and let \(B\) count the bad pairs in \(U\). Then
+\(\mathbb E|U|^2\ge\delta_0^2M^2\) and
+\(\mathbb E B\le\delta_0^2M^2/64\). Hence
+\(\mathbb E(|U|^2-32B)\ge\delta_0^2M^2/2\), so we can take
+\(|U|\ge\delta_0M/2\) and \(B\le|U|^2/32\). Keep the vertices of
+\(U\) with at most \(|U|/4\) bad partners, obtaining \(T\) of size
+at least \(7|U|/8\). For \(x,z\in T\) at least \(|U|/2\) vertices
+\(y\in U\) are good partners of both. This gives at least
+\[
+ (\delta_0M/4)(\delta_0^2M/64)^2
+\]
+walks \(x,u_1,y,u_2,z\). Their four differences, each taken from left
+to right, belong to \(\Delta_0\). Together with \(x\) they determine
+the walk, and their alternating sum is \(x-z\). Counting walks for one
+chosen pair of endpoints per difference gives
+\[
+ |T-T|\le2^{14}\delta_0^{-9}M\le2^{16}\delta_0^{-10}|T|
+ \le\Lambda|T|,\qquad |T|\ge M/\Lambda .
+\]
+
+For completeness choose nonempty \(X\subseteq T\) minimizing
+\(K=|X-T|/|X|\le\Lambda\). For any finite \(C\), add the translates
+\(X+c\) one at a time. If exactly \(X'+c\) overlaps the previous
+union, then \(X-T+c\) adds at most
+\(|X-T|-|X'-T|\le K(|X|-|X'|)\) points. Summing gives
+\(|X+C-T|\le K|X+C|\), and iteration gives
+\(|X-uT|\le K^u|X|\). Fix one representation \(a-b\) per element
+of \(uT-T\). Inserting \(x\in X\) gives the injection
+\((a-b,x)\mapsto(a-x,x-b)\), so
+\[
+ |uT-T||X|\le|uT-X||X-T|\le K^{u+1}|X|^2 .
+\]
+This proves the asserted bound.
+\end{proof}
+
+For nonempty \(X_1,Y_1\subseteq\mathbb F_p^N\) define
+\[
+ \operatorname{bias}_j(X_1,Y_1)=\max_{|f|,|g|\le1}
+ \left|\mathbb E_{x\in X_1,y\in Y_1}
+ f(x)g(y)e^{2\pi ij\langle x,y\rangle/p}\right|,
+\]
+where the test functions are complex-valued. Set
+\[
+ \gamma=w^{10}/p^2,\qquad b_0=\gamma/(2+120(p+1)),\qquad
+ n_0=\lceil\ln(p)/b_0\rceil,\qquad\zeta=b_0/2^{n_0+4}.
+\]
+These choices give \(b_0>w^{72}\), \(n_0<w^{-74}\), and
+\(\zeta>1000\tau_0\).
+
+\begin{lemma}\label{gap:freq}
+For all sufficiently large \(N\), uniformly in the two sets and every
+\(j\not\equiv0\bmod p\),
+\[
+ \operatorname{bias}_j\ge e^{-\zeta N}\quad\Longrightarrow\quad
+ \operatorname{bias}_1\ge e^{-\gamma N}.
+\]
+\end{lemma}
+\begin{proof}
+Multiplying \(Y_1\) by \(j\) reduces the assertion to passing from
+frequency \(1\) to any \(1\le u'<p\), since we may then take
+\(u'=j^{-1}\bmod p\). In the rescaled coordinates put
+\[
+ f_0(x)=\left|\mathbb E_{y\in Y_1}e^{2\pi i\langle x,y\rangle/p}\right|,
+ \qquad e_0=e^{-\zeta N},\qquad e_{i+1}=e_i^2/2,\qquad
+ M_0=1+N\log_2p .
+\]
+Since \(e_i=2^{1-2^i}e_0^{2^i}\) and \(n_0\) is independent of \(N\),
+\(\prod_{i=1}^{n_0+1}(e_i/(2M_0))\ge e^{-b_0N}\) for large \(N\).
+Starting at \(T_0=X_1\), suppose the bias at frequency \(1\) for
+\(T_i,Y_1\) is at least \(e_i\). Cauchy--Schwarz in \(y\) gives
+\(\mathbb E_{x,x'\in T_i} f_0(x-x')\ge e_i^2\), so a fraction at
+least \(e_{i+1}\) of pairs have \(f_0(x-x')\ge e_{i+1}\).
+Group these differences into at most \(M_0\) dyadic classes by their
+representation counts. Take \(T_{i+1}\) to be the class accounting for
+the most pairs. Its differences cover a fraction at least
+\(e_{i+1}/M_0\) of all pairs. Canceling the phase of the inner average
+by an \(x\)-side test function supplies the bias for the next step.
+
+Some \(1\le l\le n_0\) has \(|T_{l+1}|\le e^{b_0N}|T_l|\), since
+otherwise growth from \(T_1\) would exceed \(p^N\). By the sum of
+squares of representation counts, \(T_l\) has at least
+\[
+ \frac{(e_{l+1}|T_l|^2/M_0)^2}{|T_{l+1}|}
+ \ge e^{-3b_0N}|T_l|^3
+\]
+equal-difference quadruples. Lemma~\ref{gap:sumset} with
+\(H'=e^{3b_0N}\), \(\Lambda=(H')^{40}\), gives \(T\subseteq T_l\)
+of size at least \(|T_l|/\Lambda\) and
+\(|u'T-T|\le\Lambda^{u'+1}|T|\). Some value \(v_0=u'x-y\) for
+\(x,y\in T\) has at least \(|T|/\Lambda^p\) representations with
+distinct \(x\), since the multiple \(u'x\) belongs to the sumset \(u'T\).
+Thus at least a fraction \(\Lambda^{-p-1}\) of \(x\in T_l\) satisfy
+\(f_0(u'x-v_0)\ge e_l\).
+
+Pass back from \(T_i\) to \(T_{i-1}\). Representation counts in one
+class differ by at most a factor of two. Fixing a second coordinate
+of the pairs by averaging and absorbing it into the translation
+therefore retains at least a factor \(e_i/(2M_0)\) of the fraction
+at each step. For some translation \(v_1\) this gives
+\[
+ \mathbb E_{x\in X_1} f_0(u'x-v_1)
+ \ge e^{-2b_0N}\Lambda^{-p-1}=e^{-\gamma N}.
+\]
+The translation is absorbed by the \(y\)-side phase, and the \(x\)-side
+phase makes the inner averages nonnegative. This proves the lemma.
+\end{proof}
+
+\subsection{An exponential improvement on the arc}\label{gap:arc}
+
+\begin{lemma}\label{gap:arclemma}
+On \(I\cup\bar I\), for all sufficiently large \(N\) in the subsequence,
+\[
+ |P(t)|e^{-NZ(t)}\le e^{-\tau_0N}\quad\text{in Case A},\qquad
+ |Q(t)|e^{-NX(t)}\le e^{-\tau_0N}\quad\text{in Case B}.
+\]
+\end{lemma}
+\begin{proof}
+We prove, for every radius under consideration and \(|u-1|\le\tau_0\),
+\begin{equation}\label{gap:phase}
+ |F(re^{\pm2\pi im/p}u)|\le e^{-10\tau_0N}V(r).
+\end{equation}
+By \eqref{gap:margin},
+\(2\sqrt r/(1+r)=\sqrt{1-(1-2D)^2}\le e^{-2w^6}\).
+Thus the formulas preceding \eqref{gap:real} and
+\(|e^{i(\omega-2\pi m/p)}-1|<\tau_0\) on \(I\) will give the result.
+
+\paragraph{A product measure and constant-weight rectangles.}
+Let \(\mu\) be the product of \(N\) Bernoulli laws of mean \(\rho\).
+For \(x,y\in C\) and \(\chi\in\{0,1\}^N\) set
+\[
+ U=x\oplus\chi,\qquad V'=y\oplus\chi,\qquad
+ W=2^N\mu(U)\mu(V')/|C|^2 .
+\]
+For a one-bit kernel \(G\), let \(G_{=}\) and \(G_{\ne}\) be the
+expectations of \(G\) restricted to equal and unequal pairs of
+independent bits, respectively, without renormalizing. Multiplication
+over coordinates gives, when \(G_{=}\ne0\),
+\begin{equation}\label{gap:product}
+ \sum_{x\ne y,\,\chi} W G^{\otimes N}(U,V')
+ =2^N|C|^{-1}G_{=}^N F(G_{\ne}/G_{=}).
+\end{equation}
+For \(G\ge0\), \(G_{=}>0\), and \(G_{\ne}/G_{=}\le1\), the right side
+is at most \(e^{2\tau_0N}(\mathbb E G)^N\) by \eqref{gap:real}.
+For \(G(i,j)=u^{\mathbf1_{\{i\ne j\}}}\) it equals \(F(ru)/V(r)\),
+since the probabilities of unequal and equal bits are \(D\) and \(1-D\).
+
+Let \(\eta=w^4\) and retain typical pairs for which both weights differ
+from \(\rho N\) by at most \(\eta N\). By \eqref{gap:rho}, their
+diagonal mass is at most
+\[
+ 2^N|C|^{-1}\max_{U\ \mathrm{typical}}\mu(U)
+ \le\exp\{N[-s^5(\ln2)/2+\eta\ln(2/s^2)]\}\le e^{-wN}.
+\]
+The atypical off-diagonal mass is at most
+\(4e^{(2\tau_0-7\eta^2/8)N}\). To see this, use
+\(G(i,j)=e^{\pm\eta(i-\rho)}\) and the interchanged kernels.
+Their ratios are at most \(1\) because \(1-\rho\ge\rho e^\eta\).
+Hoeffding's lemma gives \(\mathbb E G\le e^{\eta^2/8}\), and the
+exponential Markov bound gives the claim.
+
+Fixing \(\chi,|U|,|V'|\) gives a rectangle of constant weight \(W\),
+including the diagonal when present. Write \(\Sigma_j\) for the sum
+over nonempty typical rectangles of their masses times their
+\(\operatorname{bias}_j\). Splitting according to the hypothesis of
+Lemma~\ref{gap:freq} gives
+\[
+ \Sigma_j\le e^{-\zeta N}(e^{2\tau_0N}+e^{-wN})
+           +e^{\gamma N}\Sigma_1\qquad(p\nmid j).
+\]
+
+\paragraph{The frequency-one estimate.}
+On \(L^2\) of the Bernoulli law of mean \(\rho\), consider the kernel
+\(M(a,b)=e^{2\pi iab/p}\) for \(a,b\in\{0,1\}\). Write \(A_1=1-\rho\), \(B_1=\rho\), and
+\(D_1=2A_1B_1\sin(\pi/p)\). In the orthonormal point basis the two
+singular values have squares summing to \(1\) and product
+\(D_1\ge2s^2/p\). The larger one satisfies
+\(\sigma_1\le e^{-D_1^2/2}\le e^{-10\gamma}\).
+Take the entrywise absolute value of the kernel of \(\sqrt{MM^*}\).
+The same kernel \(G\) results from \(\sqrt{M^*M}\). The characteristic
+equation of a two-by-two matrix gives
+\[
+ G=(1+2D_1)^{-1/2}
+ \begin{pmatrix}
+ 1+D_1/A_1&|A_1+B_1e^{2\pi i/p}|\\
+ |A_1+B_1e^{2\pi i/p}|&1+D_1/B_1
+ \end{pmatrix}.
+\]
+Thus \(G_{\ne}/G_{=}\le r\) and \(\max G\le1+2\pi/p\).
+A diagonal unitary removes the off-diagonal phase of a Hermitian
+two-by-two matrix, so \(\mathbb E G\le\sigma_1\).
+
+Extend the two test functions on each rectangle by zero. Applying
+singular value decomposition to the tensor product and using
+\(2|ab|\le|a|^2+|b|^2\) bounds the mass times the bias by the average
+of the sums of \(WG^{\otimes N}\) over the two squares formed from
+its respective sides. Each square of a given weight is counted at
+most \(N+1\) times in this average. By \eqref{gap:product} and the
+diagonal bound,
+\[
+ \Sigma_1\le(N+1)
+ \left(e^{2\tau_0N}\sigma_1^N+e^{-wN}(1+2\pi/p)^N\right)
+ \le e^{-2\gamma N}.
+\]
+The identity \(d(x,y)=|U|+|V'|-2\langle U,V'\rangle\) reduces the
+desired phase on typical rectangles to frequencies \(\pm2m\),
+allowing additional one-sided factors of modulus at most \(1\).
+Removing the diagonal and restoring the atypical terms gives a bound
+of \(e^{-100\tau_0N}\) on the absolute weighted sum, since
+\(\zeta>1000\tau_0\). Finally the separated expansion
+\[
+ u^{d(x,y)}=\prod_{i=1}^N
+ \left(\frac{1+u}{2}+\frac{1-u}{2}(-1)^{x_i}(-1)^{y_i}\right)
+\]
+has coefficient sum in absolute value at most \(e^{\tau_0N}\) for
+\(|u-1|\le\tau_0\). Applying the phase bound to each separated term
+and using \eqref{gap:product} proves \eqref{gap:phase}.
+\end{proof}
+
+\subsection{A bounded perturbation with a double zero}\label{gap:poles}
+
+The qualitative approximation in \cite[Lemma~11.2]{note201} can be
+made explicit by starting with poles on either side of a specified
+real point. We move the pole in the ring through the arc \(I\) by a
+finite sequence of truncated geometric series.
+
+\paragraph{Separating the two sides of the slit.}
+In the \(q\)-coordinate of \eqref{gap:coordinates} set
+\[
+ v=\frac{\sqrt{q^2+\sigma^2}-q}{\sigma},\qquad
+ q=\tfrac\sigma2(v^{-1}-v),
+\]
+choosing the square root asymptotic to \(q\) at infinity. The two
+sides of the slit correspond to the two semicircles of \(|v|=1\).
+Write
+\[
+ B(\theta)=\sqrt{\sigma^{-2}-\sin^2\theta},\qquad
+ r(\theta)=\sqrt{1+B(\theta)^2}-B(\theta),\qquad r_0=r(0).
+\]
+The closed ring in this coordinate is \(r(\theta)\le|v|\le1\),
+\(\theta=\arg v\), since \(|q|=1\) on the inner boundary. For \(k=1\)
+retain only the right half, \(-\pi/2\le\theta\le\pi/2\). We have
+\begin{equation}\label{gap:radii}
+ r(\theta)\ge r_0\ge\sigma/3,\qquad
+ |r(\theta_1)-r(\theta_2)|\le|\theta_1-\theta_2|,\qquad
+ 1-r(\theta)\ge|\cos\theta|/2 .
+\end{equation}
+Indeed \(B(\theta)=\sqrt{\sigma^{-2}-1+\cos^2\theta}\) is
+\(1\)-Lipschitz, as is \(x\mapsto\sqrt{1+x^2}-x\) for \(x\ge0\).
+The last inequality uses \(B\ge|\cos\theta|\) and
+\(1+x-\sqrt{1+x^2}\ge x/2\) on \([0,1]\).
+
+Take \((v_0,t_0)=(1,b)\) in Case~A and \((r_0,a)\) in Case~B.
+Let \(Y\) be the image in the \(v\)-plane of the two boundaries
+with \(I,\bar I\) removed, adjoining \([-1,-r_0]\) when \(k<1\).
+
+\begin{lemma}\label{gap:laurent}
+There exists a real-coefficient Laurent polynomial \(G\) such that
+\begin{equation}\label{gap:double}
+ G(v_0)=G'(v_0)=0,\qquad -G''(v_0)\ge1,\qquad
+ \Re G(v)\ge |v-v_0|^2/10\quad(v\in Y).
+\end{equation}
+Moreover \(|G|\le2^{H^3}\) on \(\sigma/6\le|v|\le2\).
+\end{lemma}
+\begin{proof}
+Put \(e=\tau_0^3=\sqrt d\), \(z_0=v-v_0\) and
+\(G_*(v)=z_0^2/(z_0^2-e^2)\). If \(|z_0|\ge2e\), then
+\(|G_*-1|\le1/3\) and \(\Re G_*\ge|z_0|^2/6\) on \(Y\). If
+\(0<|z_0|<2e\), only the boundary through \(v_0\) can occur.
+Indeed \(|\theta|\le\pi|z_0|/r_0\) and the radial separation is
+at least \(\cos\theta/2\). For \(|\theta|\le1/10\),
+\[
+ 0\le r(\theta)-r_0\le B(0)-B(\theta)\le\theta^2.
+\]
+Thus \(|\Re z_0|\le2\theta^2\le|z_0|/4\), so
+\(\Re(z_0^2)\le-|z_0|^2/2\) and
+\[
+ \Re G_*=\frac{|z_0|^4-e^2\Re(z_0^2)}{|z_0^2-e^2|^2}
+ \ge\frac{|z_0|^2}{50e^2}.
+\]
+It suffices to approximate \(1/(z_0^2-e^2)\) on \(Y\) to within
+\(1/100\) and multiply by \(z_0^2\). Since \(v_0\in Y\), this also
+ensures the required second derivative.
+
+\paragraph{Paths for the poles.}
+Let \(\theta_*\in(0,\pi/2)\) correspond to the center
+\(\omega_c=2\pi m/p\) of the chosen arc. In Case~A,
+\(\omega=2\arctan(\sigma\sin\theta)\). In Case~B,
+\(q=e^{-i\omega}\) and
+\(\cos\omega=\sqrt{1-\sigma^2\sin^2\theta}\cos\theta\).
+Hence \(\cos\theta_*\ge w/4\), using
+\(|d\omega/d\theta|\le2\) and the distance at least \(w\) to the upper
+endpoint in Case~A, and \(\cos\theta_*\ge\cos\omega_c\) in Case~B.
+On the inner boundary \(|d\omega/d\theta|=|dq/d\theta|\le10/\sigma\)
+by \eqref{gap:radii} and the formula for \(q(v)\). Thus every point
+of the chosen boundary within angular distance \(\sigma\tau_0/200\)
+of \(\theta_*\) lies in \(I\). This interval lies in the first
+quadrant since \(\omega_c\) is at least \(w\) from both endpoints.
+
+In Case~A move \(1+e\) along the positive real axis to \(4\). Rotate
+\(1-e\) at fixed radius to angle \(\theta_*\), then move radially to
+\(4e^{i\theta_*}\). In Case~B move \(r_0-e\) to \(0\). Move \(r_0+e\)
+along \((r(\theta)+e)e^{i\theta}\) to angle \(\theta_*\), then radially
+to \(0\).
+
+Each path has length less than \(10\) and distance at least \(d\) from
+\(Y\). During the rotations the radial clearance at the same angle is
+at least \(e\), since the ring width is at least \(w/8\) up to
+\(\theta_*\). During radial passage through the arc the distance in
+radius to the opposite boundary increases. The two direct paths also
+have radial clearance at least \(e\). If a path point came within \(d\)
+of a boundary point \(v\in Y\), their moduli would differ by less than
+\(d\) and their angular distance by at most \(3\pi d/\sigma\), since
+the unit directions differ by at most \(2d/|v|\). By the Lipschitz
+bound in \eqref{gap:radii} this contradicts either the radial clearance
+or the angular width of the deleted arc. At zero use \(r_0\ge\sigma/3\)
+directly. The negative real segment stays at distance at least \(r_0\)
+from the paths in the right half-plane.
+
+\paragraph{Degree and coefficient bounds.}
+Treat each pole separately, starting from \(X=1/(v-c)\).
+Subdivide its path into at most \(100/d\) steps of length at most \(d/4\).
+To move from \(c\) to \(c'\), substitute for \(X\) the polynomial
+\[
+ X'\sum_{j=0}^{M-1}\big((c-c')X'\big)^j,\qquad X'=1/(v-c').
+\]
+The error on \(Y\) is at most \(2d^{-1}4^{-M}\). Both exact and
+truncated values are at most \(2/d\) in modulus, and the sum of
+absolute coefficients in the substitution is at most \(2\). At an
+endpoint of modulus \(4\) make one final substitution
+\(-c^{-1}\sum_{j=0}^{M-1}(v/c)^j\) with the same bounds. At zero the
+expression is already a polynomial in \(v^{-1}\).
+
+Before step \(i\), set \(H_i=H_0^{5^i}\). Maintain degree at most
+\(H_i\) and sum of absolute coefficients at most \(2^{H_i}\).
+With \(M=\lceil H_i^3\rceil\), the new degree is at most
+\(H_iM\le H_i^5\) and the new coefficient sum at most \(2^{2H_i}\).
+Factoring differences of powers, the change in value on \(Y\) is at most
+\[
+ 2^{H_i}H_i(2/d)^{H_i}\,2d^{-1}4^{-M}<d^4
+\]
+because \(H_i\ge d^{-4}\). Thus each path costs less than \(200d^3\)
+in total error, and the final bounds on degree and coefficient sum
+are \(H\) and \(2^H\).
+
+Subtract the two approximations in the partial fraction expansion and
+divide by \(2e\). The error for \(1/(z_0^2-e^2)\) is less than
+\(200d^3/e<1/100\). Conjugation symmetry of \(Y\) allows us to replace
+the coefficients by their real parts without increasing the error.
+Multiplication by \(z_0^2\) now gives \eqref{gap:double}. On the larger
+annulus the modulus is bounded by
+\[
+ |G(v)|\le \frac9e\,2^H(6/\sigma)^H\le2^{H^3}.
+\]
+\end{proof}
+
+\subsection{Analytic control near the real segments}\label{gap:analytic}
+
+Put \(g(t)=G(v(q(t)))\), with \(q(t)\) the inverse of the map
+\(\mathcal T\) in \eqref{gap:coordinates}. This is single-valued and
+holomorphic in the ring, continuous on its closure, and symmetric under
+conjugation. Continuity suffices at the slit tips. When \(k=1\) we now
+use only the right half of the ring and omit all statements about the
+negative segment. All contours there have common endpoints \(\pm i\),
+so the deformations described after \eqref{gap:test} still apply.
+
+Let \(\mathcal Y\) consist of \(\Gamma_{\rm in}\cup\Gamma_{\rm out}\)
+with \(I,\bar I\) removed, together with \([-b,-a]\) when \(k<1\).
+We claim
+\begin{equation}\label{gap:analyticbounds}
+ \begin{gathered}
+ |g|\le L^{1/100}\ \text{on the ring},\qquad
+ g(t_0)=g'(t_0)=0,\qquad -g''(t_0)\ge L^{-1},\\
+ \Re g(t)\ge L^{-1}|t-t_0|^2\quad(t\in\mathcal Y),\\
+ -J'(t)\ge L^{-1}(t-a),\qquad -S'(t)\ge L^{-1}(b-t)
+ \quad(a\le t\le b).
+ \end{gathered}
+\end{equation}
+On the \(L^{-1}\)-neighborhood of \([a,b]\) we use analytic branches
+of \(g,\phi\) and
+\begin{equation}\label{gap:phases}
+ f_B=x\log t-\phi,\qquad
+ f_A=\log(1+t)+x\log z(t)-\phi\qquad(0\le x\le1)
+\end{equation}
+real on the real axis. Their derivatives of orders one through three,
+\(|g|\), and the real partial derivatives of \(X,Z\) of orders one
+through three are bounded by \(L^{1/100}\). The same bounds for \(g\)
+hold near the negative segment. We give the quantitative continuation
+argument to keep the radii independent of any unspecified constants.
+
+\paragraph{Continuation of the coordinate maps.}
+For every \(q_0\in[0,1]\), the real branches of \(\mathcal T,v\)
+extend holomorphically to the disk of radius \(s^{10}\) about \(q_0\),
+with modulus at most \(10\). For \(v\) use \(\sigma\ge k/2\) and the
+root positive on the positive axis. To bound \(\mathcal T\) when
+\(q_0\ge s\), write
+\[
+ D_x=4q^2+x^2(1-q^2)^2,\qquad
+ W=J/q=\int_0^k2D_x^{-1/2}\,d\alpha(x),\qquad
+ \mathcal T=W/(1-qW).
+\]
+At the real center \(D_x\ge4s^2\), and on the disk
+\(|D_x'|\le100\), giving \(|W'|\le100s^{-3}\). On the real interval
+\(q_0W(q_0)\le\alpha\) and \(W(q_0)\le1\), the latter from
+\(\mathcal T(q_0)\le b\). Therefore \(|1-qW|>1/2\) and \(|W|<2\)
+on the disk.
+
+When \(q_0\le s\), use \(\mathcal T=(S-q)/(1-qS)\).
+Since \(|p_*|\le5s\), we have \(|\arg m_*|\le1/10\).
+The arctangent in \eqref{gap:coordinates} has modulus at most \(2\),
+by radial integration of \(1/(1+z^2)\) using
+\(|1+z^2|\ge\cos(1/5)(1+|z|^2)\) in this sector. The integral is thus
+holomorphic and bounded, with the single endpoint at \(k=1\) understood
+by a limit.
+
+Cauchy's estimates bound the first two derivatives on disks of half
+the radius by \(s^{-24}\). Since \(S_q(0)=0\), \(J_q(1)=0\), we have
+\(-\mathcal T'(0)=1-b^2\) and \(-\mathcal T'(1)=a\). Put \(m_0=s^{30}\).
+On the two end intervals of length \(m_0\), we have
+\(-\mathcal T'\ge k^2/16\). By \cite[Lemma~8.3]{note201},
+\(z\mapsto\mathcal T((1+z)/2)\) is univalent on the open unit disk.
+The Koebe distortion theorem bounds its derivative modulus divided by
+the central value between
+\((1-|z|)/(1+|z|)^3\) and \((1+|z|)/(1-|z|)^3\).
+Comparing \(q=m_0\) with each point of the middle interval gives
+\(-\mathcal T'\ge s^{130}\) throughout \([0,1]\).
+
+On any disk of radius \(s^{200}\) centered on this interval, the
+variation in \(\mathcal T'\) is at most \(s^{176}\). Hence the average
+derivative on any chord is nonzero and \(\mathcal T\) is univalent.
+Rouch\'e's theorem, comparing with the linear part, shows that the
+image contains the disk of radius \(s^{350}\) about \(\mathcal T(q_0)\).
+Neighboring inverses agree along the real interval. On these disks
+\(\sigma/6\le|v|\le2\). Lemma~\ref{gap:laurent},
+\(\phi'=q/(1+tq)\), and Cauchy's estimates now give the derivative
+bounds. For example the third derivative costs at most
+\(6(2s^{-350})^3\), and even its product with \(2^{H^3}\) is below
+\(L^{1/100}\). The logarithms and real partial derivatives are bounded
+directly using \(a\ge k^2/8\), \(b\le2/\pi\). Oddness of
+\(\mathcal T,v\) gives the analogous continuation at the negative segment.
+
+\paragraph{Lower bounds.}
+For \(|v-v_0|\le s^{20}\) we have \(|q-q_0|\le s^{-2}|v-v_0|\),
+where \(q_0\) is zero on the right side of the slit or \(1\).
+Points near \(v_0=1\) lie on the right branch. Thus
+\(|t-t_0|\le s^{-26}|v-v_0|\). Elsewhere use \(|t-t_0|\le2\).
+Equation~\eqref{gap:double} gives the lower bound on \(\Re g\)
+in \eqref{gap:analyticbounds}. The same local comparison in the
+limit gives the bound on \(-g''(t_0)\) by the chain rule.
+For \(0<q<1\), \eqref{gap:coordinates} yields
+\[
+ \begin{aligned}
+ \frac{dJ}{dq}
+ &=\int_0^k\frac{2x^2(1-q^4)}{D_x^{3/2}}\,d\alpha(x)
+       \ge\frac{k^4}{100}(1-q),\\
+ \frac{dS}{dq}
+ &=\frac{p_*p_*'}{m_*}
+   \left\langle\frac{\Delta\sin^2u}{1+p_*^2\sin^2u}\right\rangle
+       \ge q/10 .
+ \end{aligned}
+\]
+For the first estimate use \(D_x\le4\) and \(\alpha'(x)\ge x/4\).
+For the second use \(\Delta\ge\cos u\),
+\(p_*'/(1+p_*^2)=2/(1+q^2)\), and \(p_*/m_*\ge2q/(1+q^2)\).
+Taking one-sided limits at the endpoints, using
+\(|\mathcal T'|\le s^{-24}\), and applying the mean value theorem
+proves the final line of \eqref{gap:analyticbounds}.
+
+\subsection{The contours near the real axis}\label{gap:geometry}
+
+Write \(y=\Im t\). For \(|y|\le L^{-1}\), the parts of the two
+boundaries near the positive axis are graphs \(x_{\rm in}(y)\) and
+\(x_{\rm out}(y)\) satisfying
+\begin{equation}\label{gap:graphs}
+ |x_{\rm in}(y)-a|+|x_{\rm out}(y)-b|\le(L/4)y^2 .
+\end{equation}
+Indeed \(q=e^{-i\omega}\) on the inner boundary, where
+\(|y|\ge a|\sin\omega|\). On the right side of the outer boundary,
+\(q=-iu_1\) and \(t=(S+iu_1)/(1+iu_1S)\), so
+\(|u_1|/4\le|y|\le|u_1|\) since \(0\le S\le b\). Small \(|y|\)
+therefore forces both parameters into the continuation neighborhoods
+of Section~\ref{gap:analytic}. At zero parameter both tangents are
+vertical with speeds at least \(s^{130}\), and locally the second
+derivatives have modulus at most \(10s^{-24}\). Hence the imaginary
+part is strictly monotone there, and Taylor's formula gives
+\eqref{gap:graphs}. Reflection gives the negative side. This also
+identifies the continued inverse branches with those of the ring in
+the narrow strip.
+
+On the positive side, the contour of a light \(B\)-term is obtained
+by restricting \(\sqrt{\tau^2-y^2}\) to the interval between the
+two graphs, replacing values outside by the nearest endpoint.
+For a light \(A\)-term use the left branch of \(|z(t)|=z(\tau)\)
+in the same way. This circle has center \((1+\tau^2)/(2\tau)\)
+and radius \((1-\tau^2)/(2\tau)\). The left branch is required
+because the region for a light \(A\)-term includes the exterior
+of this circle within \(D_{\rm out}\), together with \(D_{\rm in}\).
+Thus both kinds of light term satisfy
+\begin{equation}\label{gap:clamped}
+ |\Re t-\tau|\le Ly^2
+\end{equation}
+on their positive arcs. For a light \(A\)-term the negative arc is
+on the outer boundary. A heavy \(A\)-term is its reflection under
+\(t\mapsto-t\), with positive arc on the outer boundary.
+
+We shall also use
+\begin{equation}\label{gap:continuation}
+ U(t)\ge\Re\phi(t)\qquad
+ \big(\operatorname{dist}(t,[a,b])\le L^{-6}\big).
+\end{equation}
+In the ring equality holds. Along a boundary the gradient of
+\(X-\Re\phi\) or \(Z-\Re\phi\) vanishes, so the Hessian annihilates the
+tangent. At \(a,b\) the tangent is vertical. Hence the second derivative
+in the real direction equals the Laplacian, respectively
+\(1/(a(1+a)^2)\) and \(1/(1-b^2)\), both greater than \(1\).
+The third derivative bounds keep this derivative at least \(1/2\)
+within radius \(L^{-3}\) of each endpoint. By \eqref{gap:graphs}
+each relevant point outside the ring can be joined horizontally to
+the corresponding boundary within such a neighborhood. Integration
+along this segment proves \eqref{gap:continuation}.
+
+\subsection{A uniform loss away from the real saddles}\label{gap:offreal}
+
+\begin{lemma}\label{gap:loss}
+Put \(h=L^{-10}\). For every light or heavy term and every
+\(t\in\gamma_T\) with \(|y|=|\Im t|\ge h\),
+\[
+ \mathcal D_T(t)\coloneqq H_T+u(t)-N^{-1}\ln|T(t)|\ge L^{-90}.
+\]
+For a heavy \(A\)-term the positive side of the outer boundary has
+\(\mathcal D_T(t)\ge b^2/4\) even when \(|y|<h\).
+\end{lemma}
+\begin{proof}
+We know \(\mathcal D_T\ge0\) on the contour. Reflection reduces heavy \(A\)
+to light \(A\) and permits us to study light \(B\) on the right only.
+
+Two boundary estimates follow from \eqref{gap:coordinates}. On the
+inner boundary, with \(t=|t|e^{i\omega}\),
+\[
+ \xi(|t|)-\alpha\ge (k^4/32)\sin^2\omega
+\]
+by \((1-z)^{-1/2}\ge1+z/2\) and \(\alpha'(x)\ge x/4\).
+On the right side of the outer boundary \(b-S\ge u_1^2/20\).
+Indeed for \(m_*=\sqrt{k^2-(2u_1/(1+u_1^2))^2}\),
+\[
+ \frac{dS}{dm_*}
+ =\left\langle\frac{\Delta\sin^2u}{\Delta^2+m_*^2\sin^2u}\right\rangle
+ \ge\langle\cos u\sin^2u\rangle>1/10,
+ \qquad k-m_*\ge u_1^2/2.
+\]
+
+\paragraph{Circular portions.}
+For light \(B\), a point with \(|t|=\tau\) outside \(D_{\rm in}\)
+satisfies \(\tau\ge a+(k^4/32)y^2\), by the inner estimate along
+the same ray. For light \(A\) we have \(b-\tau\ge y^2/320\).
+To see this, start at zero in the \(z\)-plane and follow the ray of
+argument \(-\omega=\arg z(t)\) to \(z(t)\). It first meets the outer
+boundary at or before that point. Since \(|z(t)|=z(\tau)<1\), the
+first intersection is on the right side, where
+\(u_1=\tan(\omega/2)\) and \(z(\tau)\ge(1-S)/(1+S)\) by
+\eqref{gap:coordinates}. Hence \(\tau\le S\). Also
+\(|y|\le2\sin|\omega|\le4|u_1|\), giving the claimed inequality.
+
+After conjugation if needed, parameterize the circles by
+\(t_B(v_1)=\tau e^{iv_1}\) and
+\(t_A(v_1)=z(z(\tau)e^{-iv_1})\) for \(v_1\ge0\). For the corresponding
+\(f_B,f_A\) of \eqref{gap:phases}, \(f'(\tau)=0\) and
+\[
+ f_B''(\tau)=-J'(\tau)/\tau,\qquad
+ f_A''(\tau)=-S'(\tau)/(1-\tau^2).
+\]
+The velocities at zero are purely imaginary with moduli \(\tau\)
+and \((1-\tau^2)/2\). Since the specified point has \(|y|\ge h\),
+the bounds on \(\tau\) and \eqref{gap:analyticbounds} imply that
+the second derivative of \(\Re f(t_\bullet(v_1))\) at zero is at
+most \(-L^{-23}\). Its third derivative has modulus at most \(L^2\)
+on \([0,L^{-30}]\), since the first three derivatives of the two
+parametrizations have modulus less than \(100\) there. Thus by
+\(v_1=L^{-30}\) the value has decreased by at least \(L^{-84}\).
+This angle precedes the specified point, and the initial segment lies
+in the neighborhood in \eqref{gap:continuation}. Replacing \(\Re\phi\)
+by \(U\) can only increase the loss. The angular monotonicity of
+\(U-X\) and \(U-Z\) then preserves it up to the given point, since
+\(X\) or \(Z-\ln|1+t|\), respectively, is constant on the circle.
+
+\paragraph{Boundary portions.}
+For a light \(B\)-term on the outer boundary, \(|t|\le\tau\) and
+\(u(\tau)\le0\), so
+\[
+ \mathcal D_T\ge Z(t)\ge\tfrac12\ln(1+y^2)\ge y^2/4.
+\]
+The middle inequality follows by the triangle inequality for the two
+Euclidean lengths. On the inner boundary \(r=|t|\ge\tau\), \(x\le\alpha\),
+and
+\[
+ \begin{aligned}
+ \mathcal D_T&=X(\tau)-u(\tau)+\ln\frac{1+r}{1+\tau}-x\ln\frac r\tau\\
+ &\ge\frac{(\tau-a)^2}{8}+2(\xi(r)-\xi(\tau))^2
+ \ge\frac{(\xi(r)-\alpha)^2}{16}.
+ \end{aligned}
+\]
+For the first term integrate \((\xi(t)-J(t))/t\ge(t-a)/4\) on
+the real segment. For the others use \(x\le\xi(\tau)\) and Pinsker's
+inequality for Bernoulli laws.
+
+For light \(A\) on the inner boundary we have \(|z|\le z(\tau)\).
+Since \(X(\tau)\ge u(\tau)\) and \(|t|-\Re t\ge y^2/2\),
+\[
+ \mathcal D_T\ge\ln\frac{1+|t|}{|1+t|}\ge y^2/8.
+\]
+On the outer boundary \(r=|z(t)|\ge r_\tau=z(\tau)\), whence
+\begin{equation}\label{gap:lightA}
+ \begin{aligned}
+ \mathcal D_T&=-u(\tau)+\ln\frac{1+r}{1+r_\tau}-x\ln\frac r{r_\tau}\\
+ &\ge\frac{(b-\tau)^2}{2}+2(\xi(r)-\xi(r_\tau))^2
+ \ge(\xi(r)-\beta)^2 .
+ \end{aligned}
+\end{equation}
+Here \(-u(\tau)=\int_\tau^b(S(t)-t)/(1-t^2)\,dt\), and
+\(\xi(r_\tau)=(1-\tau)/2\ge\beta\ge x\). On the right side,
+\(\xi(r)-\beta=(b-S)/2\ge y^2/40\), while on the left it is at least
+\(b/2\). These estimates prove the required loss for \(|y|\ge h\).
+The last left-side bound, after reflection, gives the assertion for
+heavy \(A\) on the positive side.
+\end{proof}
+
+\subsection{The perturbed contour integrals}\label{gap:integrals}
+
+In Case~A take \(t_0=b\), \(W_0=Z\), and \(\phi_0=\phi\).
+In Case~B take \(t_0=a\), \(W_0=X\), and
+\(\phi_0=\phi-\log(1+t)+R\ln2\). In either case
+\(\phi_0(t_0)=\phi_0'(t_0)=0\). Fix
+\[
+ \eta=L^{-3},\qquad h=L^{-10},\qquad\lambda=L^{-120},\qquad
+ \rho_*=L^{-130},\qquad D_0=L^{-400}.
+\]
+Put \(t_1=b+D_0\) in Case~A and \(t_1=a-D_0\) in Case~B, and set
+\[
+ H_*=\phi_0+\lambda g,\qquad
+ \ell(t)=-H_*(t_1)-H_*'(t_1)(t-t_1),\qquad
+ \psi=\lambda g+\ell .
+\]
+Then \(\phi_0+\psi\) has a double zero at \(t_1\). Since
+\(H_*(t_0)=H_*'(t_0)=0\), we have
+\(|\ell|+|\ell'|\le10LD_0\) on the unit disk.
+Thus \(|\psi|\le L^{-118}\) on the closed ring. The same bound holds
+for \(\psi\) and its first three derivatives on the \(L^{-1}\)-neighborhood
+of the real segments.
+
+Multiply \eqref{gap:mac} by \(\Phi e^{-N\psi}\,dt/(2\pi it)\) and
+integrate, taking the even sign in \eqref{gap:test}. Move the bulk
+sums \(P,Q\) to the outer and inner boundaries, respectively, and
+each other term to its own contour. The contours have uniformly
+bounded length and \(|t|\ge a\). The additional deformations below
+take place only in the continuation neighborhoods near the real axis.
+
+\paragraph{Parts with a strict exponential loss.}
+We first show that the following integrals have total absolute value
+at most \(e^{N(E_+-L^{-382}+o(1))}\).
+
+For nonbulk terms, the portions with \(|y|\ge h\) retain a loss of
+at least \(L^{-91}\) after perturbation by Lemmas~\ref{gap:loss}
+and~\ref{gap:excess}. The negative portions with \(|y|\le h\)
+are within \(2h\) of \([-b,-a]\), where \eqref{gap:analyticbounds}
+and the derivative bounds give \(\Re\psi\ge L^{-124}\) throughout
+these portions. On the positive side heavy \(A\)-terms satisfy the
+last bound of Lemma~\ref{gap:loss}.
+
+For light terms on the positive side with \(|y|\le h\), first consider
+\(\tau<a+\eta\) in Case~A and \(\tau>b-\eta\) in Case~B.
+By \eqref{gap:clamped} these portions lie within \(2\eta\) of \(a,b\),
+respectively. At that endpoint \(\Re g\ge L^{-1}(b-a)^2\), and
+moving within \(2\eta\) costs at most \(2\eta L^{1/100}\), so again
+\(\Re\psi\ge L^{-124}\). This accounts for the only light \(A\)-term
+\(i=0\) in Case~A and the only light \(B\)-term \(j=0\) in Case~B.
+The positive light arcs left to evaluate are those of light \(B\)
+with \(\tau\ge a+\eta\) in Case~A and of light \(A\) with
+\(\tau\le b-\eta\) in Case~B.
+
+For the bulk terms set aside the short arc \(|y|\le\rho_*\) through
+\(t_0\) on the selected boundary. On \(I,\bar I\) the loss given by
+Lemma~\ref{gap:arclemma} remains at least \(\tau_0/2\). Everywhere
+else on the remaining boundaries we have \(|t-t_0|\ge\rho_*\), by
+\eqref{gap:graphs} and the separation of the other boundary from
+\(t_0\) by at least \((b-a)/2\) near the real axis. Thus
+\[
+ \Re\psi\ge\lambda L^{-1}\rho_*^2-10LD_0\ge L^{-382}.
+\]
+Combining with \eqref{gap:disk} proves the asserted total bound.
+The \(O(N)\) terms and fixed multiplicative constants are absorbed
+in \(o(1)\) in the exponent.
+
+\paragraph{Positive contributions from the remaining light terms.}
+Write \(f=f_B-\psi\), \(c_T=B_j\) in Case~A and
+\(f=f_A-\psi\), \(c_T=A_i/|A|\) in Case~B, retaining only nonzero terms.
+By \eqref{gap:analyticbounds} and separation by at least \(\eta\)
+from the degenerate endpoint, the unperturbed second derivative at
+\(\tau\) is at least \(L^{-4}\). For \(|t-\tau|\le2h\) we have
+\[
+ \Re f''(t)\ge L^{-4}/2,\qquad |f''(t)|,|f'''(t)|\le2L .
+\]
+As \(|f'(\tau)|\le L^{-118}\), strict monotonicity on the real axis
+gives a unique nearby real critical point \(\tau'\) with
+\(|\tau'-\tau|\le2L^{-114}\).
+
+Replace the entire positive portion of \eqref{gap:clamped} with
+\(|y|\le h\), including any switches between curves, by the vertical
+segment \(\tau'+iy\) and two horizontal connectors. On the segment
+\[
+ \Re f(\tau'+iy)\le f(\tau')-L^{-4}y^2/4.
+\]
+Each connector has length at most \(2Lh^2\) and \(|f'|\le5Lh\) there.
+The increase over the vertical endpoint is at most
+\(10L^2h^3<L^{-4}h^2/8\). The positive arc runs upward. Taylor expansion
+with cubic remainder on \(|y|\le N^{-2/5}\), and the preceding
+exponential estimates elsewhere, give the integral over this arc as
+\begin{equation}\label{gap:saddle}
+ (1+o(1))\,c_T e^{Nf(\tau')}
+ \frac{(\tau')^{\nu-1}}{\sqrt{2\pi Nf''(\tau')}} .
+\end{equation}
+Indeed the cubic remainder in the exponent is \(O(LN^{-1/5})\)
+on this central interval. With \(L\) fixed, the derivative bounds
+and \(\tau'\ge a/2\) make the Gaussian estimate uniform in \(T,\nu\).
+The original integral is real by conjugation symmetry, hence is
+eventually positive for each retained term. For \(j=0\) in Case~A
+and \(i=0\) in Case~B the critical point is exactly \(t_1\).
+The corresponding \(c_Te^{Nf(t_1)}\) are \(1\) and \(2^{RN}/|A|\),
+respectively.
+
+\paragraph{The remaining bulk arc.}
+Let \(\Psi=\Re(\phi+\psi)-W_0\). Gradient matching and the vertical
+tangent at \(t_0\) give \((\Re\phi-W_0)_{yy}(t_0)=0\), so
+\[
+ \Psi_{yy}(t_0)=-\lambda g''(t_0)\ge\lambda/L .
+\]
+The third derivative bounds give \(\Psi_{yy}\ge\lambda/(2L)\) on
+\(|t-t_0|\le2\rho_*\). At \(t_1\), both \(\Psi\) and its gradient
+vanish, since on the real axis \(W_0\) is \(0\) or
+\(\ln(1+t)-R\ln2\) and is even in the imaginary direction. Hence
+\[
+ \Psi(t_1+iy)\ge\lambda y^2/(4L)\qquad(|y|\le\rho_*).
+\]
+Deform the short arc to this vertical segment with two horizontal
+connectors. By \eqref{gap:graphs} the latter have length at most
+\(2L\rho_*^2\), and on them \(|\nabla\Psi|\le20L\rho_*\). Thus
+\[
+ \Psi\ge\lambda\rho_*^2/(4L)-40L^2\rho_*^3\ge L^{-382}.
+\]
+On the vertical segment where \(|y|\ge D_0/L^2\), we have
+\(\Psi\ge L^{-926}\). On the remaining part \(\Psi\ge0\), and the
+weight restrictions supply the loss through \eqref{gap:bulk}.
+
+In Case~A, \(\xi(|z(t)|)=|1-t|/(|1+t|+|1-t|)\) equals
+\(\beta-D_0/2\) at \(t_1\), and is at most \(\beta-D_0/4\) on this
+last part, while each term of \(P\) has weight fraction at least
+\(\beta\). In Case~B, \(\xi(|t_1|)\le\alpha-D_0/4\) and
+\(\xi(|t|)\le\alpha-D_0/8\) on the same part, while even the weight
+fractions of \(Q\) truncated at \(1/2\) are at least \(\alpha\).
+The changes of the two ratios are bounded by \(2|y|\) and \(|y|\),
+respectively, by the triangle inequality. Thus the additional loss
+is at least \(D_0^2/32\). The new path is entirely in the unit disk,
+so \eqref{gap:disk} and \eqref{gap:bulk} show that this bulk arc
+contributes at most \(e^{N(E_+-L^{-926}+o(1))}\) in absolute value.
+
+\paragraph{Conclusion of the proof of Theorem~\ref{gap:main}.}
+After these estimates, one side of the integrated identity
+\eqref{gap:mac} has absolute value at most
+\(e^{N(E_+-L^{-926}+o(1))}\). Up to an error of the same size, the
+other side is a sum of positive contributions from \eqref{gap:saddle},
+bounded below by a fixed positive constant times
+\[
+ \begin{cases}
+ N^{-1/2}&\text{in Case A},\\
+ N^{-1/2}\,2^{RN}/|A|&\text{in Case B}.
+ \end{cases}
+\]
+The exponent in the second line is \(-E_0+o(1)\). Since
+\(E_++E_0\le2(\ln2)L^{-1000}<L^{-926}\), the two sides cannot be
+equal for all sufficiently large lengths of the subsequence.
+This contradiction establishes the theorem.\hfill\(\square\)

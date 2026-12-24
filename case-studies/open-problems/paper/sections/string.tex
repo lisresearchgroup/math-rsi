@@ -1,0 +1,1328 @@
+\setlength{\parskip}{3.4pt}
+\section{String isomorphism without the classification of finite simple groups}\label{sec:string}
+
+Source Note~178, Problem~4.3 \cite{note178}, asks whether one can prove
+its Theorem~1.1 without the classification of finite simple groups.
+We give such a proof, retaining both the time bound and the output of
+all isomorphisms.
+
+\begin{theorem}\label{string:main}
+Given a permutation group \(G\) on \(n\) points by generators and two
+strings \(x,y\) on these points, one can compute
+\[
+ \operatorname{Iso}_G(x,y)
+   =\{g\in G:x(p)=y(p^g)\text{ for every point }p\}
+\]
+deterministically in time \(n^{O(\log n)}\) under the polynomial input
+conventions of Note~178. The algorithm returns either the empty set or
+one solution and generators of \(\operatorname{Aut}_G(x)\), specifying
+the full right coset of solutions. The proof is independent of the
+classification of finite simple groups.
+\end{theorem}
+
+There are two uses of the classification to replace. To bound the
+number of points pinned in the search for an asymmetric relation, we
+keep a direct product quotient on disjoint sets of five points. The
+fraction of common fixed points controls how many factors can be lost.
+For the primitive groups in the recursion, we bound the degrees of
+alternating sections and allow the current action to be represented
+by a group acting on a different set. Two monotone quantities then
+control the cost of branching.
+
+\paragraph{Conventions and inputs to the proof.}
+We use right actions, \(n\ge2\), and base-two logarithms except for
+\(\ln\) or an explicit base. Write \(G_D,G_{(D)},G^D\) for the setwise
+stabilizer, pointwise stabilizer and induced group on an invariant set,
+respectively. A giant is a natural alternating or symmetric group.
+The thickness \(\theta(G)\) is the largest \(j\ge5\) for which \(A_j\)
+is a quotient of a subgroup of \(G\), or four if no such \(j\) exists.
+It is monotone under subgroups and quotients and equals the maximum of
+the thicknesses of the kernel and quotient in a normal extension, by
+simplicity. If several normal subgroups each map onto a perfect group,
+their intersection still maps onto it, since the intersection of two
+contains their commutator subgroup.
+
+As in Note~178, Definition~6.1, write \(\ell(G)\) for the largest number
+of pairs in a chain
+\[
+ G\ge H_1\ge N_1\ge H_2\ge N_2\ge\cdots,\qquad
+ N_i\triangleleft H_i,\quad H_i/N_i\simeq A_5 .
+\]
+This quantity is subadditive under normal extensions. Intersecting with
+the kernel gives a chain there from the pairs that still map onto
+\(A_5\), and the other pairs project to a chain in the quotient.
+Also \(60^{\ell(G)}\mid |G|\). These are the elementary parts of
+Lemma~6.3 of the note.
+
+We use the polynomial-time permutation group operations of Note~178,
+Section~5.1, including orders, orbits, pointwise stabilizers, blocks,
+kernels and inverse images of subgroups. We also use its window
+operations and coherent configurations from Sections~5.3 and~5.4, and
+the combinatorial results of Theorems~8.1 and~9.1 and their
+classification-free consequences. The proof does not use the
+classification results of Section~5.2, Theorem~6.2, Cameron group
+recognition or the main theorem of the note. In particular, we will
+only need to control the quotients constructed here, without a bound
+for arbitrary chains of transitive sections.
+
+\subsection{Direct product quotients with transitive kernel}\label{string:product}
+
+\begin{lemma}\label{string:transitive}
+Let \(H\le\operatorname{Sym}(\Omega)\), \(|\Omega|=m\), and let
+\(\psi\colon H\twoheadrightarrow A_5^t\) have transitive kernel \(N\).
+Then
+\begin{equation}\label{string:single}
+ t\le3\log_5 m .
+\end{equation}
+For a quotient \(\prod_j A_{k_j}\) with \(k_j\ge5\) and transitive
+kernel, one has \(\sum_j\lfloor k_j/5\rfloor\le3\log_5 m\).
+The action need not be primitive.
+\end{lemma}
+
+\begin{proof}
+Write \(F_j\) for the \(j\)th individual factor in the product.
+
+\paragraph{Support of a lift.}
+Take \(h\) with \(1\ne\psi(h)\in F_j\). Among all elements with this
+property choose \(g\) of minimum support size \(a>0\). Conjugate \(g\)
+in \(H\) so that \(\psi(g)\) does not commute with \(\psi(h)\). This is
+possible since any nonidentity conjugacy class generates the centerless
+simple group \(F_j\). For every \(z\in N\) the commutator \([g,h^z]\)
+still has nontrivial image in \(F_j\) alone.
+
+For any permutations \(p,q\) their commutator moves at most three times
+the size of \(I=\operatorname{supp}(p)\cap\operatorname{supp}(q)\).
+Indeed \(pq\) and \(qp\) can differ only on
+\(I\cup I^{p^{-1}}\cup I^{q^{-1}}\). Averaging over uniform \(z\in N\),
+transitivity gives
+\[
+ a\le3\,\mathbf E|\operatorname{supp}(g)\cap\operatorname{supp}(h^z)|
+   =3a|\operatorname{supp}(h)|/m .
+\]
+Thus every such lift satisfies
+\begin{equation}\label{string:support}
+ |\operatorname{supp}(h)|\ge m/3.
+\end{equation}
+
+\paragraph{Normalizers of transitive nilpotent groups.}
+For any transitive nilpotent \(R\le\operatorname{Sym}(U)\) we claim
+\begin{equation}\label{string:nilpotent}
+ \ell\bigl(N_{\operatorname{Sym}(U)}(R)\bigr)\le\log_5|U| .
+\end{equation}
+Induct on \(|U|\), the singleton being immediate. Choose a nontrivial
+Sylow \(p\)-subgroup of \(Z(R)\) and take its elements of order dividing
+\(p\). They form a characteristic elementary abelian subgroup
+\(E=\Omega_1(Z(R)_p)\) of order \(p^d\). It acts semiregularly, since
+a central element fixing a point fixes the entire orbit. On the
+\(E\)-orbits the normalizer normalizes a transitive nilpotent group,
+contributing at most \(\log_5(|U|/p^d)\) by induction. In the kernel of
+this action take the further kernel of conjugation on \(E\). Its
+elements act by translations on each \(E\)-orbit, so it is abelian.
+The remaining quotient embeds in \(\mathrm{GL}_d(p)\).
+
+To bound its contribution, let \(v_q\) denote the \(q\)-adic valuation.
+For an odd prime \(p\ne5\), put \(b=\operatorname{ord}_5(p)\) and
+\(a=\lfloor d/b\rfloor\). The prime factor count of Note~178,
+Lemma~6.3, gives
+\[
+ \begin{aligned}
+ \ell(\mathrm{GL}_d(p))&\le v_5(|\mathrm{GL}_d(p)|)
+   =a v_5(p^b-1)+v_5(a!)\\
+ &\le a\bigl(\log_5(p^b)-\log_5 2+1/4\bigr)\le\log_5 p^d ,
+ \end{aligned}
+\]
+using that \(p^b-1\) is even. For \(p=2\), use \(b=4\) and \(v_5(15)=1\)
+to get \(5d/16\le\log_5 2^d\). For \(p=5\) use the prime three, with
+order two and \(v_3(24)=1\), giving \(3d/4\le d\). Subadditivity now
+proves \eqref{string:nilpotent}.
+
+\paragraph{Index and missing factors.}
+For any \(L\le A_5^t\),
+\begin{equation}\label{string:missing}
+ |\{j:F_j\not\le L\}|\le\log_5[A_5^t:L].
+\end{equation}
+Induct on \(t\). Write \(L'\) for the projection to the first \(t-1\)
+coordinates, \(J\) for the last projection, and \(D=L\cap F_t\).
+The index acquires a factor \([F_t:D]\). If \(D=F_t\) there is no
+loss. Otherwise \(L\) is the inverse image of the graph of a
+surjection \(L'\to J/D\). An individual factor contained in \(L'\)
+can be lost in \(L\) only if its image in \(J/D\) is nontrivial.
+Simplicity forces \(J=F_t\) and \(D=1\), and at most one earlier factor
+can be lost because distinct factors commute. In this case at most two
+are lost including \(F_t\), and \(\log_5 60>2\). In the other cases
+only \(F_t\) is lost and the new index factor is at least five, the
+minimum proper subgroup index of \(A_5\).
+
+\paragraph{A minimal subgroup mapping onto the product.}
+Choose an inclusion-minimal \(P\le H\) still mapping onto \(A_5^t\)
+and put \(R=P\cap N\). Every maximal subgroup of \(P\) contains \(R\),
+since otherwise its product with \(R\) is \(P\), contrary to minimality.
+In particular \(R\) is nilpotent. Indeed for any Sylow subgroup \(S\)
+of \(R\), normality and Sylow conjugacy give \(P=R N_P(S)\). A proper
+normalizer would lie in a maximal subgroup, which is impossible. Thus
+\(S\triangleleft P\).
+
+For an \(R\)-orbit \(U\) put \(u=|U|\). Its \(P\)-orbit consists of
+\(d\) such blocks with \(du\le m\). Set
+\[
+ L_U=\psi(P_U),\qquad D_U=\psi(P_{(U)}).
+\]
+Since \(R\le P_U\), the index of \(L_U\) is \(d\). By
+\eqref{string:missing}, it misses at most \(\log_5 d\) factors.
+The group \(L_U/D_U\) is a quotient of \(P_U^U\), which normalizes the
+transitive nilpotent group \(R^U\). Factors contained in \(L_U\) but
+not in \(D_U\) project to commuting nonabelian simple groups generating
+their direct product in this quotient. By \eqref{string:nilpotent}
+there are at most \(\log_5 u\) of them. Consequently
+\begin{equation}\label{string:orbitloss}
+ |\{j:F_j\not\le D_U\}|\le\log_5 d+\log_5 u\le\log_5 m .
+\end{equation}
+
+Fix \(j\) and put \(P_j=P\cap\psi^{-1}(F_j)\). For all blocks with
+\(F_j\le D_U\), we have \(P_j\le P_U\) since \(F_j\le L_U\) and
+\(R\le P_U\). The groups \((P_j)_{(U)}=P_j\cap P_{(U)}\) are therefore
+normal in \(P_j\) and each maps onto \(F_j\). Their intersection still
+maps onto \(F_j\). Choose \(h_j\in P_j\) projecting nontrivially to
+\(F_j\) and fixing all these blocks pointwise. By
+\eqref{string:support} and \eqref{string:orbitloss},
+\begin{equation}\label{string:sum}
+ tm/3\le\sum_j|\operatorname{supp}(h_j)|
+ \le\sum_U |U|\,|\{j:F_j\not\le D_U\}|\le m\log_5m .
+\end{equation}
+This proves \eqref{string:single}. Only the lower bound in
+\eqref{string:sum} required transitivity of \(N\). For the general
+statement take disjoint five-point alternating groups in each
+\(A_{k_j}\) and pass to the inverse image of their product. The kernel
+is unchanged.
+\end{proof}
+
+\subsection{The fraction of common fixed points}\label{string:fraction}
+
+\begin{lemma}\label{string:fixed}
+Let \(H\le\operatorname{Sym}(\Omega)\) admit a surjection
+\(\psi\colon H\twoheadrightarrow S=A_5^t\) with transitive kernel \(N\).
+Suppose \(P\le H\) still maps onto \(S\) and fixes a nonempty set \(F\)
+pointwise. There is an absolute constant \(C\) such that
+\begin{equation}\label{string:ratio}
+ t\le C\ln\frac{|\Omega|}{|F|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(m=|\Omega|\), \(f=|F|\), and \(S_j\) for the individual
+factors of \(S\). Every normal subgroup of \(S\) is a product of
+coordinate factors. Indeed a nontrivial projection gives the whole
+corresponding factor on taking commutators with that factor. By
+Lemma~\ref{string:transitive} and \eqref{string:support},
+\begin{equation}\label{string:basic}
+ t\le3\log_5 m,\qquad f\le2m/3\quad(t>0),
+\end{equation}
+since we can choose a lift of a nonidentity single-coordinate element
+inside \(P\).
+
+\paragraph{Distributing factors along a chain of partitions.}
+Suppose \(H\) preserves a partition \(\mathcal B\) into equal blocks.
+For the kernel \(K\) of the block action write
+\(\psi(K)=\prod_{j\in J}S_j\). The remaining coordinates give a
+quotient of the induced block group. Its kernel is transitive, since
+it contains the image of \(N\). The image of \(P\) still maps onto the
+quotient and fixes all blocks meeting \(F\).
+
+For any block \(B\) meeting \(F\), the induced group \(H_B^B\) has
+quotient \(\prod_{j\in J}S_j\). Indeed, fix \(j\in J\). If
+\(K\cap H_{(B)}\) projected nontrivially to \(S_j\), normality in \(K\)
+would make the projection surjective. All blocks are conjugate under
+\(H\), and inner automorphisms of \(S\) preserve each factor. Thus the
+same would hold for every block. The intersection of these normal
+subgroups of \(K\) would still map onto \(S_j\), contradicting
+faithfulness. Hence \([K,H_{(B)}]\le K\cap H_{(B)}\) projects trivially
+to \(S_j\), forcing the projection of \(H_{(B)}\) to centralize all of
+\(S_j\) and thus be trivial. This proves the quotient assertion.
+Moreover \(N_B\) is transitive on \(B\), and \(P\le H_B\) maps onto the
+required product and fixes \(B\cap F\).
+
+Iterate on a chain of invariant partitions from the full set to
+singletons. If a parent has \(b_i\) children, of which \(a_i\) meet the
+current fixed set, continue inside one containing the most fixed points.
+With \(t_i\) factors assigned to level \(i\) we obtain
+\begin{equation}\label{string:partition}
+ \sum_i t_i=t,\qquad \sum_i\ln(b_i/a_i)\le\ln(m/f).
+\end{equation}
+Indeed the children have equal sizes and the chosen one retains at
+least a fraction \(1/a_i\) of the fixed points, giving \(f\le\prod_i a_i\).
+Repeated levels can be omitted. If all fixed points in each parent
+lie in a single child, that level has \(a_i=1\) along the chosen branch.
+
+\paragraph{A directed orbital.}
+Suppose \(H\) is primitive but not doubly transitive, and \(f\ge2\).
+Choose an orbit \(X\) of ordered pairs of distinct points, viewed as
+a digraph of common out- and in-degree \(d\), such that
+\begin{equation}\label{string:orbital}
+ \frac{|X\cap F^2|}{fd}\ge\frac{f-1}{m-1}.
+\end{equation}
+This follows by averaging over the off-diagonal orbits with weights
+equal to their out-degrees. Reversing all arcs preserves the ratio.
+The digraph is strongly connected. Indeed, a finite vertex-transitive
+digraph has no arcs between distinct strong components, and these
+components form an invariant partition.
+
+Write \(D^+(x),D^-(x)\) for the out- and in-neighborhoods. Let
+\(I_+,I_-\) be the coordinate sets of the images under \(\psi\) of
+the pointwise stabilizers of these neighborhoods in \(H_x\).
+Transitivity of \(N\) implies \(\psi(H_x)=S\), so these are normal
+images, independent of \(x\) by conjugacy. Orient \(X\) so that
+\(r=|I_+|\ge u=|I_-|\). Averaging \eqref{string:orbital} over the
+in-neighborhoods gives an \(x\in F\) with
+\begin{equation}\label{string:neighborhood}
+ D=D^-(x),\qquad f_D=|F\cap D|,\qquad
+ f_D/d\ge(f-1)/(m-1).
+\end{equation}
+Some arc has both ends in \(F\), so its pointwise stabilizer contains
+\(P\). By conjugacy every arc stabilizer maps onto \(S\).
+
+On \(D\) the group induced by \(H_x\) retains the \(t-u\) coordinates
+outside \(I_-\). The kernel is transitive. Indeed, for \(y\in D\) the
+group \(H_{x,y}\) maps onto \(S\), so \(N_x\) alone is transitive on
+\(D\). The image of \(P\) still maps onto all retained coordinates and
+fixes \(F\cap D\).
+
+\paragraph{Propagation through directed balls.}
+Let \(L_e(z)\) fix pointwise all vertices reachable from \(z\) in at
+most \(e\) directed steps, including \(z\). Write
+\[
+ \psi(L_e(z))=\prod_{j\in J_e}S_j,\qquad
+ C_e=J_e\setminus J_{e+1}\quad(e\ge1).
+\]
+These sets are independent of \(z\), with \(J_1=I_+\), and strong
+connectivity makes them eventually empty. For any arc \(y\to x\) we
+claim, writing \(\pi_C\) for projection to the indicated coordinates,
+\begin{equation}\label{string:ball}
+ \pi_{C_e}\psi(L_e(x)\cap H_y)=1 .
+\end{equation}
+If a projection to \(S_j\), \(j\in C_e\), were nontrivial, it would be
+onto by normality in the arc stabilizer and surjectivity of that
+stabilizer. Conjugacy would give the same for \(L_e(w)\cap H_z\) on
+every arc \(z\to w\). Since \(e\ge1\), we have \(L_e(z)\le H_{z,w}\).
+Both \(L_e(z)\) and \(L_e(w)\cap H_z\) are normal in \(H_{z,w}\), and
+their commutators show that their intersection still maps onto \(S_j\).
+These intersections over the out-neighbors \(w\) are normal in
+\(L_e(z)\), so their total intersection still maps onto \(S_j\). That
+intersection is \(L_{e+1}(z)\), a contradiction. In this argument
+\(L_e(w)\) need not fix the in-neighbor \(z\).
+
+Put \(K_-=(H_x)_{(D)}\). Since
+\([K_-,L_e(x)]\le L_e(x)\cap H_y\) for every \(y\in D\),
+\eqref{string:ball} implies \(I_-\cap C_e=\varnothing\). Otherwise the
+two groups would have surjective commutator image in a common
+coordinate. Taking the union over \(e\) gives
+\(I_-\cap I_+=\varnothing\).
+
+\paragraph{Paying for the lost coordinates inside \(D\).}
+Put \(M_e=L_e(x)\cap\ker(\pi_{C_e}\psi)\). The groups
+\[
+ L_e(x)\ge M_e\ge L_{e+1}(x)
+\]
+are normal in \(H_x\), so their orbits on \(D\) form an invariant chain
+of partitions. Complete it by the two trivial partitions. Whenever
+\(C_e\ne\varnothing\), each \(L_e(x)\)-orbit splits into precisely
+\(60^{|C_e|}\) orbits of \(M_e\), since \eqref{string:ball} places every
+point stabilizer in \(L_e(x)\) on \(D\) inside \(M_e\).
+
+All points fixed by \(P\) in such a parent orbit lie in a single child.
+Indeed suppose \(y,y^g\) are fixed by \(P\), with \(g\in L_e(x)\). For
+each \(p\in P\), \(gpg^{-1}p^{-1}\) belongs to \(L_e(x)\cap H_y\). By
+\eqref{string:ball}, \(\pi_{C_e}\psi(g)\) centralizes
+\(\pi_{C_e}\psi(P)=\prod_{j\in C_e}S_j\), so \(g\in M_e\).
+
+Let \(\mathcal I\) denote these strict refinements from \(L_e(x)\)-orbits
+to \(M_e\)-orbits. Apply the partition argument to \(D\). Since
+\(\sum_e|C_e|=r\), the preceding counts and \eqref{string:basic} yield
+\begin{equation}\label{string:designated}
+ \sum_{i\in\mathcal I}\ln(b_i/a_i)=r\ln60,\qquad
+ \sum_{i\in\mathcal I}t_i\le3r\log_5 60 .
+\end{equation}
+The \(u\le r\) coordinates lost on passing to \(D\) can thus be charged
+to the same levels. If \(r=0\), neither direction loses any coordinates.
+
+We also need \(d\le m-\sqrt m/2\). This is immediate for \(d\le m/2\).
+Otherwise take a different off-diagonal orbital together with its
+reverse. The resulting undirected graph is connected by primitivity and
+has degree at most \(2(m-d-1)\). Every point in \(D\) has the same
+positive number of neighbors outside \(D\), by transitivity of \(H_x\)
+on \(D\) and connectivity. Thus \(d\le2(m-d)^2\), which gives the claim.
+
+\paragraph{Successive doubly transitive actions.}
+As long as the current group is doubly transitive, fix a point in \(F\)
+and use its stabilizer acting on the remaining points. If another fixed
+point remains, the two-point stabilizer contains \(P\) and maps onto
+\(S\), so the kernel is still transitive. The action on the remaining
+points is faithful and no coordinate is lost.
+
+There can be only \(O(\log m)\) consecutive steps for \(t>0\). After
+\(h\) such steps the initial group is at least \((h+1)\)-transitive.
+For \(m\ge6\) it cannot contain \(A_m\), by simplicity of \(A_m\) and
+the abelian quotient \(S_m/A_m\). Put \(a=\min(h,\lfloor m/3\rfloor)\)
+and suppose \(a\ge5\). The setwise stabilizer of an \(a\)-set acts
+faithfully on its complement. Otherwise a nonidentity element supported
+on at most \(a\) points could be conjugated to give two supports meeting
+in just one point. The corresponding permutations do not commute, so
+their commutator is a nonidentity even permutation moving at most three
+points. It is a \(3\)-cycle, and triple transitivity then gives all
+\(3\)-cycles, a contradiction.
+
+In that setwise stabilizer take the subgroup inducing even permutations
+on the \(a\)-set. On its complement this group has quotient \(A_a\)
+with transitive kernel by \((a+1)\)-transitivity. Taking the inverse
+image of \(\lfloor a/5\rfloor\) disjoint five-point alternating groups
+and applying Lemma~\ref{string:transitive} gives
+\[
+ \lfloor a/5\rfloor\le3\log_5(m-a).
+\]
+For sufficiently large \(m\) this forces \(a=h=O(\log m)\).
+Increasing the absolute constant covers the remaining degrees.
+
+\paragraph{Closing the induction.}
+Put \(\eta(m)=m^{-1/8}/10\). For \(t>0\) we prove by induction on \(m\)
+the stronger inequality
+\begin{equation}\label{string:strong}
+ t\le C\bigl(\ln(m/f)-\eta(m)\bigr).
+\end{equation}
+The difference in parentheses is at least \(\ln(3/2)-1/10>0\) by
+\eqref{string:basic}, so increasing \(C\) handles all bounded degrees.
+For \(f\le m^{3/4}\) the same estimate gives \eqref{string:strong}
+directly. Suppose now that \(m\) is large and \(f>m^{3/4}\).
+
+First perform the consecutive doubly transitive steps. This leaves
+\(m'=m-h\) points and \(f'=f-h\ge2\) fixed points. For an imprimitive
+group use the two levels on and within blocks, each of degree at most
+\(m'/2\), and put \(u=r=0\). Otherwise the group is primitive and no
+longer doubly transitive. Use the directed orbital construction and its
+chain on \(D\), with degrees at most \(d\le m'-\sqrt{m'}/2\). In both
+cases all degrees are at most \(m-\sqrt m/3\), the levels account for
+\(t-u\) coordinates, and \eqref{string:partition} and
+\eqref{string:neighborhood} give
+\begin{equation}\label{string:error}
+ \sum_i\ln(b_i/a_i)
+ \le\ln(m/f)+O\bigl(m^{-3/4}\ln m\bigr).
+\end{equation}
+Indeed the sum is bounded by \(\ln((m-h-1)/(f-h-1))\).
+
+If \(r=0\), at least one level has \(t_i>0\). Sum
+\eqref{string:strong} on all such levels. The total saving is at least
+\[
+ C\eta(m-\sqrt m/3)\ge C\bigl(\eta(m)+c m^{-5/8}\bigr)
+\]
+for some absolute \(c>0\), enough to absorb the error in
+\eqref{string:error}. If \(r\ge1\), use \eqref{string:designated} on
+\(\mathcal I\), adding the \(u\le r\) lost coordinates. On all other
+levels use induction and discard the savings. This yields
+\[
+ t\le C\sum_i\ln(b_i/a_i)
+   -r\bigl(C\ln60-3\log_5 60-1\bigr).
+\]
+Choose \(C\) so that the last parenthesis is at least \(C\). This
+absorbs both the error and the required saving in
+\eqref{string:strong}, completing the induction.
+\end{proof}
+
+\subsection{Pinning logarithmically many points}\label{string:pin}
+
+Let \(G\) have permutation degree at most \(n\), and let \(x,y\) be
+strings on an invariant set \(\Omega\). For a window \(W\subseteq\Omega\)
+use \(\operatorname{Iso}_G^W(x,y)\) for the elements satisfying
+\(x(p)=y(p^g)\) on \(W\), and write
+\(\operatorname{Aut}_G^W(x)=\operatorname{Iso}_G^W(x,x)\).
+As in Note~178, Definition~7.1, a giant representation is a homomorphism
+\[
+ \varphi\colon G\to S_{\mathcal P}\le\operatorname{Sym}(\Gamma),
+ \qquad \varphi(G)\ge A_{\mathcal P}=\prod_{i=1}^s
+ \operatorname{Alt}(\Gamma_i),\qquad K=\ker\varphi .
+\]
+Here \(|\Gamma|=k\), the parts \(\Gamma_i\) of \(\mathcal P\) have at
+least eight points each, and \(S_{\mathcal P}\) permutes the parts as
+a system. Write \(A_\tau=(A_{\mathcal P})_{(\tau)}\) for an injective
+tuple \(\tau\). A window isomorphism call under \(L\le G\) is
+\emph{reduced} if, for some string \(z\) on \(\Omega\),
+\[
+ \varphi(L)\cap A_{\mathcal P}=1,\qquad
+ L\cap K=\operatorname{Aut}_K(z).
+\]
+
+\begin{proposition}\label{string:pins}
+There is an absolute constant \(L_0\) such that if \(s=1\) or every
+part has at least \(L_0\log n+s\) points, we can compute all
+isomorphisms or find relations \(R_x,R_y\) on \(\Gamma\) of arity at
+most \(L_0\log n\) such that every isomorphism takes \(R_x\) to \(R_y\)
+and \(A_{\mathcal P}\) fails to preserve \(R_x\). The cost is
+\(k^{O(\log n)}\) reduced calls and \(k^{O(\log n)}\) additional time.
+\end{proposition}
+
+\begin{proof}
+We track the witnesses for both strings while successively pinning
+points and extending the window of comparison.
+
+\paragraph{Two lists of cosets.}
+Use Note~178, Definition~7.5 and Lemmas~7.6 and~7.7. For the window
+\(W\) already read, put
+\[
+ R_z(\tau,W)=\{\tau^{\varphi(g)}:g\in\operatorname{Iso}_G^W(x,z)\},
+ \qquad z=x,y .
+\]
+Any isomorphism takes one relation onto the other, by right
+multiplication by the isomorphism and its inverse. Initially the tuple
+and window are empty. The group of an admissible state is
+\(B=\operatorname{Aut}_{G_{(\tau)}}^W(x)\). It preserves \(W\) and has
+\(\varphi(B)\ge A_\tau\). For each tuple image the full set of witnesses
+is a right coset of \(B\). Keep both lists, for \(z=x,y\), indexed by
+tuple images.
+
+Pinning a point splits a list according to its image. We can also try
+to read a \(B\)-orbit \(O\subseteq\Omega\setminus W\). If
+\(\varphi(\operatorname{Aut}_B^O(x))\ge A_\tau\), add \(O\) to \(W\)
+and use this letter stabilizer as the new group. Otherwise \(O\) is
+an obstruction. Lemma~7.7 of the note tests this condition and updates
+the lists with at most \(k^3+2k^{|\tau|}\) reduced calls. It tests
+lifts of \(3\)-cycles and then uses the complement in (7.1) of the note
+to compute the cosets. The groups of these calls intersect \(K\) in
+exactly \(B\cap K\), the stabilizer in \(K\) of the string equal to
+\(x\) on \(W\) and a fresh letter elsewhere. First try to read all
+orbits with the empty tuple. Success gives the answer from the list
+for \(y\). Otherwise start with the first obstruction.
+
+\paragraph{A quotient retained on each obstruction.}
+In the current tuple \(\tau\) distinguish disjoint sets of five points,
+each within one part. Permit an arbitrary even permutation on each
+such set and fix all other entries, giving \(S=A_5^t\). Let \(Y\) be
+the set of all elements of \(G\) matching \(x\) with itself on \(W\)
+and inducing one of these permitted tuple actions. We maintain that
+\(Y\) is a group preserving \(W\) and \(O\), with the action on the
+tuple giving
+\begin{equation}\label{string:retained}
+ Y/B\simeq S,\qquad Y_{(O)}\le B .
+\end{equation}
+Initially \(S=1\). If \(R_x(\tau,W)\) fails to be invariant under
+\(A_{\mathcal P}\), return the two relations immediately. Otherwise
+the presence of \(\tau\) and invariance give witnesses for every
+permitted tuple action. The lists and Lemma~7.6 of the note recover
+the corresponding cosets. To discard a coordinate, fix its five points
+individually and take in \(Y\) the inverse image of the product of the
+remaining factors.
+
+For a trial take six distinct points outside \(\tau\), a point \(b\)
+and a tuple \(\sigma\) of five points in a single part. Extend to
+\(\tau'=(\tau,b,\sigma)\), temporarily permitting the new factor
+\(F=\operatorname{Alt}(\sigma)\) in the quotient \(S\times F\).
+Before any further letters are read the witness group is obtained by
+restricting the action of \(Y\) on the new points, so it preserves \(O\).
+Invariance of the relation ensures surjectivity.
+
+During the trial denote the current witness group by \(Y'\) and the
+kernel of its tuple action by \(B'\). Between completed reads maintain
+the following rule. When a \(Y'\)-invariant set \(U\) has been read
+successfully one current \(B'\)-orbit at a time, replace \(Y'\) by
+its letter stabilizer on \(U\). The new kernel agrees with the result
+of the successive reads, since each orbit is invariant under the kernel
+just before its read. Every permitted witness after the read already
+satisfied the earlier conditions, and the earlier group preserves all
+of \(U\). Thus the letter stabilizer is exactly the full new witness
+group. It still maps onto the product as long as the relation remains
+invariant. During an unfinished read it suffices to maintain the two
+lists for the pointwise tuple stabilizer.
+
+\paragraph{Trial reads and backtracking.}
+If the unread portion of \(O\) is a single \(B'\)-orbit, try to read
+it directly. Otherwise take as one batch the union of all its
+\(B'\)-orbits of size at most \(|O|/2\). This batch is \(Y'\)-invariant.
+Inside it choose one \(Y'\)-orbit \(V\), a union of \(d\) equally sized
+\(B'\)-orbits. First try to read all of \(V\). On success no factor is
+lost. Continue choosing orbits of the updated witness group in the
+remainder until the batch is complete or an obstruction occurs.
+At any point a noninvariant relation ends the procedure. If the read
+fails and \(d=1\), \(V\) itself is an obstruction.
+
+If the read fails with \(d>1\), restore both lists to their state before
+the attempt on \(V\). The action on the \(d\) kernel orbits factors
+through the current product quotient. The stabilizer of one such orbit
+in the quotient has index \(d\). By \eqref{string:missing} it contains
+all but at most \(\log_5 d\) of the individual factors. Each contained
+factor is normal and so fixes every one of the \(d\) orbits. Discard the
+other factors, process these \(d\) sets separately, and within each
+apply the same rule to the orbits of the current witness group. A
+failure on one kernel orbit gives the next obstruction. Each failed
+trial set was invariant under the witness group before that trial.
+
+To justify backtracking, let \(B_0\) be the kernel before attempting
+\(V\). Unless a relation is returned, a complete read is possible
+exactly when \(\varphi(\operatorname{Aut}_{B_0}^V(x))\ge A_{\tau'}\).
+Necessity follows from the final kernel. For sufficiency, this
+simultaneous stabilizer is contained in every successive letter
+stabilizer, in any order of orbit reads. Discarding factors does not
+change the pointwise tuple kernel. Thus after a failed attempt we
+must find an obstruction within \(V\) or return a relation. Each
+subsequent failed set after a split has size at most \(1/d\) of its
+predecessor. Down to the selected obstruction \(O'\), the total number
+of coordinates discarded at splits is at most
+\begin{equation}\label{string:rollback}
+ \log_5(|O|/|O'|).
+\end{equation}
+Completed successful trials outside the failed set need no repetition,
+and the failed sets have only logarithmic nesting depth. Hence the
+extra work per round is a polynomial factor. This construction avoids
+assuming that the old witness group preserves a new orbit after a
+partially completed read.
+
+\paragraph{Existence of an acceptable trial.}
+If \(s=1\) and fewer than six points remain, append them all and read
+\(O\). There can be no further obstruction since \(A_{\tau'}=1\).
+The image of \(H=\operatorname{Aut}_B^O(x)\) misses some element of
+\(A_\tau\). The image of the full tuple under this element cannot have
+a witness, giving the required relation.
+
+Otherwise try at most \(k^6\) choices of six points. Unless we have
+already returned a relation, accept a small obstruction
+\(|O'|\le |O|/2\) and discard the new factor if still present. For a
+larger obstruction require that the subgroup of witnesses fixing \(O'\)
+pointwise project trivially to the new factor. Reject the trial if all
+of \(O\) is read or if a large obstruction fails this test. Before a
+large obstruction all prior batches have been read in full and there
+has been no backtracking, since a split confines failure to a kernel
+orbit of at most half the original size. Thus both at a large
+obstruction and at completion we have \(O'=O\setminus V\), where \(V\)
+now denotes all positions read in this round and \(O'=\varnothing\)
+at completion.
+
+To prove that some choice works, put \(H=\operatorname{Aut}_B^O(x)\).
+By Note~178, Lemma~7.2, there are two possibly equal parts
+\(\Gamma_i,\Gamma_j\) and a \(3\)-cycle \(c\) on unused points of the
+first part such that no element of \(\varphi(H)\) agrees with \(c\) on
+\(\Delta=\Gamma_i\cup\Gamma_j\). For one part it suffices that
+\(3\)-cycles generate the alternating group. Take \(\sigma\) containing
+the support of \(c\) and \(b\in\Gamma_j\). At a large obstruction or
+at completion restrict all old factors to the identity, obtaining
+\[
+ Y_*=\{g\in\operatorname{Aut}_B^V(x):
+   b^g=b,\ g\text{ induces an even permutation on }\sigma\}.
+\]
+This group maps onto \(\operatorname{Alt}(\sigma)\) and stabilizes both
+parts. Squaring an element makes its permutations on the remaining
+unpinned points of each of the two parts even. Cancel these permutations
+using the current pointwise kernel, whose image contains \(A_{\tau'}\).
+Since squares generate \(A_5\), the group \(Y_*^\Delta\) contains the
+entire copy of \(\operatorname{Alt}(\sigma)\) supported on \(\sigma\).
+
+If the pointwise stabilizer of \(O'\) in the full witness group had
+nontrivial projection to the new factor, its normal image in the direct
+product would contain that factor alone. Hence
+\(M_*=(Y_*)_{(O')}\) would still map onto \(\operatorname{Alt}(\sigma)\).
+It is normal in \(Y_*\). On \(\Delta\), commutators with the copy
+supported on \(\sigma\) would place this whole perfect group inside
+\(M_*^\Delta\), including \(c\). But \(M_*\) preserves the letters on
+\(V\) and fixes \(O\setminus V\) pointwise, so \(M_*\le H\), a
+contradiction. This also rules out completion without a relation,
+since then \(M_*=Y_*\). The algorithm may accept any passing choice.
+
+\paragraph{Loss of factors and number of rounds.}
+Write \(Y',B'\) for the current witness group and pointwise kernel,
+and \(M=Y'_{(O')}\). The final failed read is on one kernel orbit
+preserved by \(Y'\), so \(M\triangleleft Y'\). Its image in the quotient
+is a product \(S_0\) of old factors. Apply the fixed-point estimate
+to all these factors at once. In the group \(Y\) at the start of the
+round take the inverse image of \(S_0\) and restrict it to \(O\).
+By \eqref{string:retained} the action still has quotient \(S_0\) with
+transitive kernel \(B^O\). The image of \(M\) on \(O\) maps onto \(S_0\)
+and fixes \(O'\) pointwise. Lemma~\ref{string:fixed} bounds the number
+of factors in \(S_0\) by \(C\ln(|O|/|O'|)\). Discarding these factors
+restores \eqref{string:retained} for the next round.
+
+Let \(b,a\) count completed rounds with large and small obstructions,
+respectively. Write \(t\) for the current number of retained factors
+and \(m\) for the current obstruction size. Small obstructions at least
+halve the size. Every large obstruction adds one factor, and the
+logarithms for both kinds of losses telescope along the nested
+obstructions. From \eqref{string:rollback}, Lemma~\ref{string:fixed}
+and Lemma~\ref{string:transitive}, every unfinished prefix satisfies
+\[
+ a\le\log_2(n/m),\qquad
+ b\le t+\log_5(n/m)+C\ln(n/m),\qquad
+ t\le3\log_5 m .
+\]
+Thus even including the final trial there are \(O(\log n)\) rounds.
+Choose \(L_0\) large enough to cover the arity and leave at least
+\(s+5\) unused points in each part before every multipart trial.
+Each orbit read uses Lemma~7.7 of the note. The list operations, trials
+and group calculations take \(k^{O(\log n)}n^{O(1)}=k^{O(\log n)}\)
+additional time, since \(k\ge8\). This proves the proposition without
+using Theorem~6.2 of the note.
+\end{proof}
+
+\paragraph{From the two relations to a single proper coset.}
+We use coherent configurations as in Note~178, Definition~5.7. Tuples
+through the specified arity have colors determining the equality
+pattern, the colors under coordinate selections and the counts of
+each possible color of a one-point extension when allowed. A
+configuration is \(h\)-homogeneous if, for each length at most \(h\),
+the injective tuples of that length all have the same color. A
+\emph{query} will mean the problem of Definition~5.10 of the note,
+computing all isomorphisms between two homogeneous seven-ary coherent
+configurations that fail to be \(6\)-homogeneous.
+
+Apply Proposition~\ref{string:pins} in place of Proposition~7.4 of
+Note~178. Suppose \(s=1\), or
+\begin{equation}\label{string:threshold}
+ k\ge(10L_0\log n)^8,\qquad |\Gamma_i|\ge k^{3/4}\quad(1\le i\le s).
+\end{equation}
+In the latter case \(s\le k^{1/4}\), so the part sizes suffice for
+pinning and the arity \(t\le L_0\log n\) meets the requirement
+\(k\ge(10t)^8\) of Proposition~10.1 of the note. That proposition uses
+color refinement and the combinatorial proofs of Sections~8 and~9
+of the note. It finds a local color asymmetry, using a short-tuple
+configuration query or a small base, or it uses an equivalence
+relation across parts. It returns an empty set or a coset containing
+all partition-preserving permutations taking \(R_x\) to \(R_y\).
+In the nonempty case its group fails to contain \(A_{\mathcal P}\).
+
+Since \(\varphi(G)\ge A_{\mathcal P}\), membership in \(\varphi(G)\)
+can be tested in \(S_{\mathcal P}/A_{\mathcal P}\le S_2\wr S_s\).
+One coset intersection there, followed by inverse images in the
+returned coset and in \(G\), suffices. We obtain the following
+replacement for Theorem~10.2 of Note~178.
+
+\begin{proposition}\label{string:coset}
+Under the one-part hypothesis or \eqref{string:threshold}, we can
+compute the exact solution set or a single coset \(G'g\) with
+\[
+ \operatorname{Iso}_G(x,y)\subseteq G'g\subseteq G,\qquad K\le G'<G .
+\]
+This takes \(k^{O(\log n)}\) reduced calls, the same order of additional
+time, at most one coset intersection in \(S_2\wr S_s\), and at most
+\(2s\) configuration queries, each on the size of one part.
+\end{proposition}
+
+Indeed \(2^k\le|A_{\mathcal P}|\le n!\), so the
+\(k^{O(t+\log k)}\) cost of Proposition~10.1 of the note fits this
+bound.
+
+\subsection{Thickness of primitive groups outside the giant case}\label{string:thickness}
+
+\begin{lemma}\label{string:primitive}
+For a primitive group \(P\le S_m\) with \(A_m\not\le P\),
+\[
+ \theta(P)=O(\sqrt m\log^2 m).
+\]
+If \(P\) is doubly transitive, then
+\(\theta(P)\le40\log_5 m+5\).
+\end{lemma}
+
+\begin{proof}
+We bound the order for the first class of actions. In the doubly
+transitive case a bound on minimum support will suffice.
+
+\paragraph{Actions that are not doubly transitive.}
+We use Babai's method of distinguishing rows by orbital
+colors~\cite{babaiUni}. Color ordered pairs by their \(P\)-orbits,
+writing \(\chi\) for the resulting matrix. In every row color \(i\)
+occurs \(k_i\) times, and the column counts are the same by regularity.
+Write \(D(x,y)\) for the Hamming distance between rows and \(\delta\)
+for its least positive value. Different rows are distinct since the
+diagonal has its own color. Let \(X\) be the undirected graph of pairs
+at distance \(\delta\), of degree \(f\). Every nonempty loopless
+\(P\)-invariant graph is connected by primitivity.
+
+Fix \(z\). The classes of \(\chi(x,z)\) are the orbits of \(P_z\).
+Each class has an edge to another class, and transitivity within the
+class makes the number of outgoing edges the same at every vertex.
+Thus each vertex has a neighbor of a different color in that column.
+Counting directed edges together with columns distinguishing their
+ends gives \(mf\delta\ge m^2\). The same outgoing-edge property holds
+for any connected \(P\)-invariant graph.
+
+Put \(a=\max_i k_i\), \(b=m-a\). For two independent uniform rows the
+mean distance is \(m-\sum_i k_i^2/m\ge b\). On the other hand
+\(D(x,y)\le\delta\,d_X(x,y)\).
+
+If \(a\le m/2\), take every third vertex along a shortest path. Their
+closed neighborhoods are disjoint, so the diameter is at most
+\(3m/(f+1)\). Comparison with the mean gives \(\delta\ge f/6\).
+
+If \(a>m/2\), the largest color is unique and symmetric under reversal.
+The distance in \(X\) from a point to any of its neighbors in this
+color is a constant \(l\). If \(l=1\), the diameter is at most two,
+since two neighborhoods of this color intersect. Thus \(\delta\ge b/2\).
+The other off-diagonal colors form a nonempty graph \(Y\) of degree
+\(b-1\). Each point of the largest color class in a column has a
+\(Y\)-neighbor outside it, so \(a\le b(b-1)\) and \(b\ge\sqrt m\).
+
+If \(a>m/2\) and \(l\ge2\), then \(f\le b\). On a shortest path to
+a neighbor in the largest color take every third point starting at
+distance zero and stopping at distance at most \(l-2\). Their disjoint
+closed neighborhoods avoid the largest color class, giving
+\(l-1\le3b/(f+1)\). Intersecting largest-color neighborhoods give
+diameter at most \(2l\le8b/f\), whence \(\delta\ge f/8\).
+
+Together with \(f\delta\ge m\), all cases give
+\(\delta\ge\sqrt{m/8}\). Take \(\lceil3m\ln(m)/\delta\rceil\)
+independent uniform columns. A given pair of rows is left
+undistinguished with probability at most \(m^{-3}\), so some choice
+distinguishes every row. Its pointwise stabilizer is trivial. Counting
+its possible images gives \(\log|P|=O(\sqrt m\log^2m)\), and
+\(|A_j|\ge2^j\) for \(j\ge5\) gives the thickness bound. Sampling is
+used only to prove the order estimate.
+
+\paragraph{Doubly transitive actions.}
+Let \(d\) be the minimum support size of a nonidentity element,
+attained by \(g\), and choose \(a^g=b\ne a\). Take a uniform conjugate
+\(h\) of \(g\) conditioned on its support containing \(a\). Double
+transitivity gives
+\[
+ \Pr(b\notin\operatorname{supp}h)=\frac{m-d}{m-1},\qquad
+ \mathbf E|\operatorname{supp}g\cap\operatorname{supp}h|
+   =1+\frac{(d-1)^2}{m-1}.
+\]
+When \(h\) fixes \(b\), the two permutations do not commute. The
+commutator support estimate therefore yields
+\[
+ d(m-d)\le3(m-1)+3(d-1)^2.
+\]
+For \(d\ge6\) this implies \(d\ge m/8\). If \(d<6\) and \(m>17\), the
+displayed expectation is strictly below two, so a conjugate exists with
+support meeting that of \(g\) only at \(a\). The commutator is then a
+nonidentity even permutation supported on at most three points, hence
+a \(3\)-cycle.
+
+A primitive group containing a \(3\)-cycle contains \(A_m\). Indeed
+the supports of the conjugates form a connected triple system, since
+components give an invariant partition. Alternating groups on two
+intersecting sets of size at least three generate the alternating group
+on the union. With two common points, enlarge one set point by point
+using \(3\)-cycles through the common pair. With just one common point,
+move it by a \(3\)-cycle on one side so that the other set and its
+image share at least two points, then apply the preceding case twice.
+Merging along the triples proves the assertion, a contradiction.
+
+Now a section \(A_k\) gives a subgroup mapping onto \(A_5^r\) with
+\(r=\lfloor k/5\rfloor\). The upper bound in \eqref{string:sum} used
+only a minimal subgroup mapping onto this product and applies even if
+the kernel is intransitive. The minimum support bound in \(P\)
+replaces \eqref{string:support}, giving
+\[
+ rm/8\le\sum_i|\operatorname{supp}h_i|\le m\log_5m .
+\]
+Hence \(\theta(P)\le40\log_5m+5\), using
+\(\theta(P)\le\max(4,m)\) for the small degrees.
+\end{proof}
+
+\subsection{String isomorphism with configuration queries}\label{string:recursion}
+
+\begin{proposition}\label{string:oracle}
+Let \(G\le\operatorname{Sym}(U)\times\operatorname{Sym}(Z)\) be of
+Young type, meaning that the pure column group
+\(J=G\cap\operatorname{Sym}(Z)\) is the direct product of the full
+symmetric groups on the classes of a partition of \(Z\). If
+\(|U||Z|\le n\), all string isomorphisms on any invariant window in
+\(U\times Z\) can be computed in \(n^{O(\log n)}\) time with configuration
+queries on at most \(\theta(G^U)\) points. The time includes issuing
+the queries and excludes answering them.
+\end{proposition}
+
+\begin{proof}
+As in Note~178, Section~11.2, process one orbit of the current group
+in the window at a time. For the row projection \(\bar O\) of a
+transitive window \(O\), keep a strict chain of invariant partitions
+from one block to singletons. At level \(i\) each parent block has
+\(m_i\ge2\) children. Let \(P_i\) be its setwise stabilizer's induced
+action on the children.
+
+\paragraph{An auxiliary representation at each level.}
+Keep an explicit permutation group \(T_i\) of degree \(e_i\le m_i\)
+and a surjection
+\[
+ T_i\twoheadrightarrow P_i .
+\]
+Start with \(T_i=P_i\). The kernel may be nontrivial. Transitivity on
+rows lets us work with one parent per level and transport to the others
+by conjugation. The direction of this map matters. The recursion never
+requires an embedding of \(P_i\) back into \(T_i\).
+
+Upon restricting to a row orbit of a subgroup, the new parent stabilizer
+acts on the retained children as a subgroup of the old \(P_i\) acting
+on an invariant subset. Indeed any element stabilizing a restricted
+parent sends the original parent to one meeting it and therefore to
+itself. Compute the new stabilizer's image on \emph{all} original
+children, take its inverse image in \(T_i\), and then restrict the
+target action to the retained children. This gives an auxiliary group
+of the same degree. Remove a level with only one remaining child.
+Likewise, on inserting an invariant intermediate partition, both
+new actions are quotients of subgroups of the old action and can
+inherit the old auxiliary degree. If a new degree of the main action
+is smaller we can use this action itself instead.
+
+All setwise stabilizers here are point stabilizers in known block
+actions. For homomorphisms on induced domains store the restricted
+generators paired with their images. Kernel containment ensures that
+the map is well defined. The graph subgroup on a disjoint union of
+the two domains allows generator reduction. These are the operations
+of Note~178, Section~5.1.
+
+Write \(P\) for the action on the \(m\) top blocks. While it is
+imprimitive insert a coarser nontrivial invariant partition until the
+top action is primitive. Write \(\rho\colon T\twoheadrightarrow P\)
+for its auxiliary representation of degree \(e\le m\).
+
+\paragraph{An order bound and direct enumeration.}
+In a faithful transitive group \(P\) of degree \(m\), two elementwise
+commuting transitive subgroups are regular. A permutation centralizing
+a transitive group and fixing a point fixes all points. If one of the
+two, say \(A\), is normal in \(P\), the point stabilizer embeds in
+\(\operatorname{Aut}(A)\) by conjugation. Thus
+\begin{equation}\label{string:smallorder}
+ |P|\le m|\operatorname{Aut}(A)|\le m^{1+\log m},
+\end{equation}
+since \(A\) needs at most \(\log m\) generators. In a primitive group
+above this order bound, any two nontrivial normal subgroups therefore
+have nontrivial commutator, since each is transitive. In particular
+every finite intersection of nontrivial normal subgroups is nontrivial.
+
+Whenever a primitive main action has order at most
+\(m^{4\lceil\log m\rceil}\), enumerate it and descend to the kernel
+of the top action. We shall also enumerate in one highly transitive
+case below. Both enumerations will have cost at most
+\(m^{C_0\log m}\) for an absolute \(C_0\) used only in the analysis.
+In the following reductions assume the small-order case has already
+been handled.
+
+\paragraph{Intransitive auxiliary groups and primitive groups with kernel.}
+If \(T\) is intransitive, some orbit \(E\) satisfies
+\(\rho(T_{(E)})=1\). Otherwise the orbit kernels all have nontrivial
+normal images. For an intersection \(D\) of kernels already considered
+and the next kernel \(E_0\), the image \(\rho(D\cap E_0)\) contains
+\([\rho(D),\rho(E_0)]\). By \eqref{string:smallorder} and induction the
+total intersection would have nontrivial image, whereas it is trivial.
+Replace the representation by \(T^E\twoheadrightarrow P\) without
+branching. If \(T\) is primitive with nontrivial kernel, that kernel
+is transitive. Any point stabilizer of \(T\) still maps onto \(P\).
+Delete its fixed point to reduce the degree without branching.
+
+\paragraph{An auxiliary block system.}
+Suppose \(T\) is transitive with a nontrivial system of \(b\) blocks
+of size \(c\), where \(bc=e\). Let \(L\) be the kernel on blocks. If
+\(\rho(L)=1\), use the block action of degree \(b\le e/2\). Otherwise
+\(\rho(L)\) is transitive on the \(m\) points of the main action.
+Choose one auxiliary block \(C\) and set
+\[
+ P'=\rho(T_C),\qquad [P:P']\le b .
+\]
+In the original problem enumerate all right cosets of the inverse
+image of \(P'\) under the main action, absorbing each representative
+into the target string. This contributes at most \(b\le m\) branches
+per source position, or \(b|P'|\) if \(P'\) is then enumerated.
+The group \(P'\) is transitive since it contains \(\rho(L)\). If it
+is imprimitive, immediately insert an invariant level in the main
+action. If primitive of small order, enumerate it. In the remaining
+large primitive case we claim
+\begin{equation}\label{string:blockkernel}
+ \rho(T_{(C)})=1 .
+\end{equation}
+This gives a new auxiliary representation of degree \(c\le e/2\),
+even when \(P'=P\).
+
+Perform the partition insertion, representation update or combined
+enumeration on the entire inverse image of \(P'\) \emph{before}
+splitting the source window into orbits. This inverse image is
+transitive on the top blocks even if it is intransitive on the window.
+Each subsequent orbit inherits the new data. The same order of
+operations applies to the second block descent below.
+
+To prove \eqref{string:blockkernel}, choose a minimal nontrivial normal
+subgroup \(M\) of \(P\) contained in \(\rho(L)\). It is transitive and
+cannot be abelian, since then it would be regular and
+\eqref{string:smallorder} would apply. It is a direct product of
+nonabelian simple groups. Indeed, take a minimal nontrivial normal
+subgroup of \(M\). Its distinct \(P\)-conjugates commute and generate
+\(M\) by minimality. Since \(Z(M)=1\), their product is direct, and
+each factor is simple since a normal subgroup of one factor would be
+normal in \(M\). Normal subgroups of this product are products of
+coordinate factors, by taking commutators with individual factors.
+
+Put \(K=\rho(T_{(C)})\triangleleft P'\) and
+\(\widetilde M=L\cap\rho^{-1}(M)\triangleleft T\).
+Since \(\widetilde M\le L\le T_C\), it normalizes \(T_{(C)}\).
+If \(K\ge M\), the image of \([\widetilde M,T_{(C)}]\) contains
+\([M,M]=M\). Hence \(\widetilde M\cap T_{(C)}\) maps onto \(M\).
+By conjugacy the same holds for every block. All these intersections
+are normal in \(\widetilde M\), so their total intersection still maps
+onto \(M\), a contradiction. Thus \(M\cap K<M\). Its complementary
+product of factors \(A=C_M(M\cap K)\) is nontrivial. Since \(M\le P'\)
+and both \(M,K\) are normal in \(P'\), we have \(A\triangleleft P'\)
+and \(A\cap K=1\). If \(K\ne1\) these are commuting nontrivial normal
+subgroups, impossible for the large primitive group \(P'\). This proves
+\eqref{string:blockkernel}. The algorithm need not find \(M\).
+
+\paragraph{Two primitive actions.}
+We can now identify \(T\) with \(P\) through \(\rho\), in degrees \(e\)
+and \(m\), respectively. If \(T\) contains \(A_e\) with \(e\ge8\), use
+the giant step below. Bounded \(e\) fits direct enumeration.
+
+Suppose \(T\) is at least sixfold transitive and does not contain
+\(A_e\). Its maximum transitivity degree \(h\) satisfies
+\(h\le\theta(T)=O(\log e)\) by Lemma~\ref{string:primitive}, since the
+setwise stabilizer of an \(h\)-set has quotient \(S_h\). With
+\(w=h+\lceil c_0\log e\rceil\), where \(c_0\) is from Note~178,
+Theorem~8.1, the tuple orbits through arity \(w\) form a coherent
+configuration of maximum homogeneity \(h\). That theorem gives a
+base of length \(O(\log e)\), so \(|P|=|T|\le e^{O(\log e)}\) and we
+may enumerate. The existence of this base is needed only for the
+order bound. Sixfold transitivity, or the exact smaller value of \(h\),
+can be tested using successive point stabilizers and orbits.
+
+\paragraph{Fixing at most five auxiliary points.}
+For \(1\le h\le5\), take the pointwise stabilizer \(T_0\) of \(h\)
+distinct auxiliary points and descend to the inverse image of
+\(\rho(T_0)\), at index at most \(e^5\). We claim that if \(T_0\) has
+an orbit \(V\) of size greater than \(e/2\), it either preserves a
+nontrivial partition of \(V\) or its action there factors through
+its action on an invariant set of size at most \(e/2\).
+
+After fixing the first \(h-1\) points, the action on the remaining
+points is transitive but not doubly transitive. Write \(v\) for the
+last point fixed. The orbit \(V\) corresponds to the unique
+off-diagonal orbital of degree greater than \(e/2\), so the orbital
+is symmetric. The remaining off-diagonal orbitals form a regular
+undirected graph \(X\) of degree \(1\le d<e/2\). Put \(D=X(v)\).
+Then \(V\) consists of all nonneighbors of \(v\) other than \(v\)
+itself. All distinct nonadjacent pairs have the same number of common
+neighbors. If this number is zero, \(X\) is a disjoint union of equal
+cliques. The cliques outside the one containing \(v\) give a nontrivial
+partition of \(V\), since each has at least two points and has size
+at most \(e/2\). Otherwise partition \(V\) by equality of neighborhoods
+in \(D\). Each class has at most \(d-1\) points since a common neighbor
+is also adjacent to \(v\). If every class is a singleton, fixing \(D\)
+pointwise fixes \(V\) pointwise. In every other case the partition
+is nontrivial. This proves the claim.
+
+\paragraph{Passing back to the main action.}
+For each coset, process the orbits in the window successively by the
+chain rule of Note~178, Section~5.3. By the time a subwindow is reached,
+earlier letter constraints may have reduced its group further. Let its
+row projection meet \(m'\) of the original top blocks. If \(m'\le m/2\),
+pass directly to the next node. If the transitive action on these
+blocks is imprimitive, insert an invariant level before recursion. If
+it is of small order, enumerate. It remains to handle \(m'>m/2\)
+with a large primitive group \(Q\) on those \(m'\) blocks.
+
+Here some \(T_1\le T_0\) maps onto \(Q\). Take the current group's
+image on all \(m\) original blocks, pull it back by \(\rho\), and restrict
+the target action to the \(m'\) blocks. As in the intransitive case
+there is an orbit \(E\) of \(T_1\) through whose action \(T_1^E\) the
+map factors. If \(|E|\le e/2\) this suffices. Otherwise \(E\subseteq V\).
+When the action on \(V\) factors through \(D\), restriction to \(T_1\)
+still gives a surjection \(T_1^D\twoheadrightarrow Q\) of auxiliary
+degree at most \(e/2\). In the partition case its restriction to \(E\)
+remains nontrivial. Both the original block size and number of blocks
+are at most \(e/2\), whereas \(|E|>e/2\). Keep the temporary
+representation \(T_1^E\twoheadrightarrow Q\) even if \(|E|>m'\) and
+apply the auxiliary block step once. Either its degree drops to at
+most \(e/2\), or one can insert a level in the main action or enumerate
+it. The extra index is at most \(e\).
+
+Thus the ordinary branches due to pinning auxiliary points number at
+most \(m^6\) per position, before a possible final enumeration. Each
+branch halves the top block count, inserts a nontrivial partition,
+halves the auxiliary degree or eliminates the top action.
+
+\paragraph{Giant actions.}
+When \(T\) is \(A_e\) or \(S_e\) and \(\rho\) is an isomorphism,
+compose the top block action of \(G\) with \(\rho^{-1}\). Its kernel
+\(K\) is the top block kernel. This is a one-part giant representation
+regardless of how the top blocks are labeled, with
+\[
+ e\le\theta(G^U),\qquad J\le K .
+\]
+Apply Proposition~\ref{string:coset}. The coset intersection on one
+part involves just two signs. In every reduced call under \(L\), first
+descend to \(L\cap K\) at index at most two, then recurse on orbits.
+There are \(e^{O(\log n)}\) such calls and each row projection lies
+in a single original top block. If the proposition has not returned
+the exact answer, continue on its one proper subgroup coset. It
+contains all possible solutions, so one continuation suffices for
+all tuples.
+
+\paragraph{Single rows and correctness.}
+On one position simply compare letters and retain the entire group
+on a match. For a single row use Note~178, Lemma~11.4. Encode each
+pure column orbit in the window by the multiset of its letters and
+solve ordinary string isomorphism on these orbits under a quotient
+of the row group. In \(G\) take the full inverse images of both the
+solution coset and the source multiset stabilizer, since the kernel
+on the orbit set can be larger than \(J\). By sorting inside orbits,
+correct one representative of the former and every generator of the
+latter. Add generators of \(\operatorname{Aut}_J^W(x)\). This generates
+the required image modulo \(J\) and covers the intersection with \(J\).
+We first prove the time bound for ordinary strings, where there is
+only one column and a single row is a singleton, then substitute it
+here.
+
+Every ordinary descent exhausts the cosets of a specified subgroup.
+For a right coset \(Hg\), replace the target by \(y^{g^{-1}}\) and
+restore \(g\) after solving under \(H\). Combine nonempty results into
+the full solution coset as in Note~178, Section~5.3. After any successful
+orbit read the group for the remaining window is the source letter
+stabilizer. It therefore suffices to follow the source partitions and
+auxiliary representations. Descent to the inverse image of a subgroup
+of the top action preserves \(J\). For processed orbits and reduced
+calls use Note~178, Lemma~11.3(b,c), and observe that \(L\cap K\) and
+\(L\) have the same pure column group. Hence all groups remain of
+Young type. Queries arise only at giant steps, and monotonicity under
+subgroups and quotients bounds their degrees by the original row
+thickness.
+
+\paragraph{Counting branches.}
+At each level put \(u_i=\log m_i\), \(v_i=\log e_i\). Use two
+nonnegative quantities
+\[
+ A=\log|\bar O|=\sum_i u_i,\qquad
+ B=\sum_i(u_i^2+u_iv_i),\qquad
+ A\le\log n,\quad B\le2\log^2 n .
+\]
+The inheritance rule makes both nonincreasing on restriction to an
+orbit. Splitting a level with \(m=ab\) children into levels of sizes
+\(a,b\ge2\) allows both to inherit the auxiliary degree \(e\), capped
+by their respective main degrees. The new cross terms total at most
+\((\log a+\log b)\log e\), and the squares save
+\(2\log a\log b\ge\log m\). This explains why auxiliary representations
+are kept at all levels.
+
+Fix a source position and count transitive window nodes containing
+it. Each call split into orbits yields at most one such child. Include
+changes of representation and partition insertions that produce no
+new isomorphism call in the current node. For each of the at most
+\(m^5\) cosets in the auxiliary pinning step, combine the possible
+second descent of index at most \(m\) with that step. Also include
+any final small-order enumeration in this count.
+
+\begin{itemize}
+\item There are at most \(m^6\) ordinary branches and each decreases
+\(B\) by at least \((\log m)/2\). If \(m'\le m/2\), the top square
+alone saves at least \(\log m\). If \(m'>m/2\), inserting a partition
+saves at least \(\log m'\) in the squares, and halving the auxiliary
+degree saves at least \(\log m'\) in the cross term. Here
+\(\log m'\ge(\log m)/2\), including \(m=2,3\).
+\item An enumeration leaves the position in a single original top
+block, decreasing \(A\) by at least \(\log m\). There are at most
+\(m^6m^{C_0\log m}\) branches of this kind. Even if we enumerate only
+after restricting to \(m'\) blocks, the enumeration fixes those blocks
+individually, so only one of the original \(m\) remains.
+\item At a giant step, the reduced calls give at most
+\(e^{O(\log n)}\le n^{O(\log m)}\) children and decrease \(A\) by at
+least \(\log m\). There is at most one continuation child, for which
+we only need both quantities to be nonincreasing.
+\end{itemize}
+
+Every actual recursive edge strictly decreases the original group.
+A change of representation without proper subgroup descent stays in
+the current node. With the group fixed, there are at most \(\log n\)
+partition insertions and at most \(n\) successive decreases of auxiliary
+degree between insertions. Thus recursion terminates, and any path has
+at most \(\log(|U|!|Z|!)\le2n\log n\) edges.
+
+To avoid a multiplicative path-length cost at every step, put mass
+one at the root and distribute fractions of each node's mass to its
+children, discarding any unassigned mass. Ordinary and enumeration
+branches may coexist. Give each ordinary branch \(1/(2m^6)\) of the
+mass and each enumeration branch \(1/(2m^{6+C_0\log m})\). At a giant
+node give the continuation, if present, a fraction \(1-n^{-4}\), and
+each of at most \(n^{C_1\log m}\) reduced branches a fraction
+\(n^{-4-C_1\log m}\), for sufficiently large \(C_1\). The fractions
+at each node sum to at most one.
+
+Along a path the negative logarithms of the ordinary fractions sum to
+\(O(\log^2 n)\) by the total drop of \(B\). For enumeration and reduced
+branches each negative logarithm is \(O(\log n\log m)\), giving the
+same total bound by the drop of \(A\). The continuation terms sum to
+only \(O(n^{-4}n\log n)\). Hence each leaf has mass at least
+\(2^{-O(\log^2 n)}\) and the number of leaves is at most its reciprocal.
+Multiplying by the path length bounds all nodes, even with varying
+\(m,e\). Summing over positions leaves \(n^{O(\log n)}\) nodes.
+The extra work and number of queries per node fit the same bound,
+as does substitution of the ordinary string bound for single-row
+calls. This proves the proposition.
+\end{proof}
+
+\subsection{Eliminating configuration queries}\label{string:eliminate}
+
+Fix an absolute \(M_0\) large enough that for all \(M\ge M_0\),
+\[
+ M^{3/4}\ge(10L_0\log(M^8))^8,\qquad
+ C_2\sqrt M\log^2M\le M^{3/4},
+\]
+where \(C_2\) is the constant in Lemma~\ref{string:primitive}.
+
+\paragraph{Separating large alternating actions.}
+For a permutation group of degree at most \(M\), take a maximal chain
+of invariant partitions on each orbit. The blocks form a forest under
+inclusion. At each internal node the setwise stabilizer acts primitively
+on its children. Mark those nodes whose local action is a giant of
+degree greater than \(M^{3/4}\). All other local actions have thickness
+at most \(M^{3/4}\) by Lemma~\ref{string:primitive} or the degree bound.
+This replaces the use of Corollary~5.6(b) in Lemma~12.2 of Note~178.
+
+Let \(\Gamma^*\) be the set of all children of marked nodes, partitioned
+by their parents into \(\mathcal P^*\). A marked node has no marked
+proper descendant, since the equal block sizes would then give it
+more than \(M^{3/2}\) leaves. Hence \(|\Gamma^*|\le M\) and there are
+fewer than \(M^{1/4}\) parts. Taking successive kernels down the levels
+of the forest, the factors of the pointwise stabilizer of \(\Gamma^*\)
+embed in products of local groups at unmarked nodes. Thus this kernel
+has thickness at most \(M^{3/4}\). If there are no marks, we are done.
+
+Otherwise let \(G^*\) be the image on \(\Gamma^*\) and put
+\(N=G^*\cap A_{\mathcal P^*}\). The quotient embeds in
+\(S_2\wr S_{|\mathcal P^*|}\) by signs and part permutations, of
+thickness at most \(M^{1/4}\). The stabilizer of each part induces a
+giant on it. Its normal subgroup \(N\) must induce the full alternating
+group there, since otherwise this large alternating group would be
+a section of the small quotient.
+
+Identify points having equal stabilizers in \(N\). Two parts have
+equal action kernels precisely when this identifies them completely
+by a bijection. Indeed, equal point stabilizers have equal normal
+cores in \(N\). Conversely equal kernels imply isomorphic alternating
+images of the same degree, and for \(j\ge7\) every automorphism of
+\(A_j\) is induced by a point permutation, as shown below.
+
+The remaining parts have distinct maximal normal subgroups as action
+kernels in \(N\). On any fixed part all the other kernels map onto
+its alternating group, so their intersection also maps onto it.
+Thus \(N\) induces the full product of alternating groups and acts
+faithfully after the identifications. The new kernel modulo the old
+one embeds in \(G^*/N\). This gives a giant representation on
+\(k\le M\) points with all part sizes greater than \(M^{3/4}\) and
+kernel of thickness at most \(M^{3/4}\). Marking requires only testing
+containment of the natural alternating group. We compute \(N\) by
+kernels and perform the identifications by comparing point stabilizers.
+These operations take polynomial time.
+
+\paragraph{Automorphisms of the alternating group.}
+For \(j\ge7\), an element of order three consisting of \(r\) disjoint
+\(3\)-cycles has centralizer of order \(3^r r!(j-3r)!/2\) in \(A_j\).
+This is strictly largest at \(r=1\). For \(r=2\) compare directly, and
+for \(r\ge3\) use \((3r-3)!>3^{r-1}r!\), by induction on successive
+ratios starting at \(r=3\). Automorphisms therefore permute the cyclic
+subgroups generated by \(3\)-cycles, equivalently their three-point
+supports. Two distinct supports meeting in two, one or zero points
+give generated groups of orders \(12,60,9\), respectively. Thus
+adjacency by intersection in two points is preserved.
+
+The maximal cliques of size greater than four in this graph are exactly
+the triples containing a fixed pair. Indeed, given two adjacent triples,
+any common neighbor contains their intersection or lies in their
+four-point union. If a member omits the intersection then the whole
+clique lies in that union. Intersections of the large cliques recover
+the relation of intersection on pairs, whose maximal cliques of size
+greater than three in turn recover the individual points. Composing
+with a point permutation, we may arrange that every three-point support
+is fixed. Each group element and its image now act identically on the
+supports and hence are equal by faithfulness.
+
+\paragraph{The number of large queries.}
+Take \(|D|,|Z|\le M\) and a Young-type group
+\(G\le\operatorname{Sym}(D)\times\operatorname{Sym}(Z)\) acting
+coordinatewise on \(D^7\times Z\). Put \(U=D^7\) and \(n=M^8\).
+Apply the preceding construction to \(G^D\). If the thickness is at
+most \(M^{3/4}\), simply use Proposition~\ref{string:oracle}. Otherwise
+compose the giant representation with \(G\to G^D\) and apply
+Proposition~\ref{string:coset}. Every part has size at most
+\(\theta(G^D)\), since the corresponding part stabilizer induces a
+group containing its alternating group.
+
+Every reduced instance remains of Young type, and its row group has
+thickness at most \(M^{3/4}\). Indeed the kernel on the row group lies
+in the small-thickness kernel just constructed and the image embeds in
+\(S_2\wr S_s\), where \(s<M^{1/4}\). The coset intersection on \(2s\)
+signs becomes a string isomorphism problem on \(4s^2\) points for the
+product of two groups by encoding the diagonal, as in Note~178,
+Section~5.3. Its group also has small thickness. Applying
+Proposition~\ref{string:oracle} to these problems gives only queries
+on at most \(M^{3/4}\) points.
+
+If only a proper subgroup coset has been found, continue inside it.
+The subgroup contains the representation kernel and therefore the
+row kernel, so it remains of Young type and its image on \(D\) decreases
+strictly. There are at most \(1+\log(M!)\) iterations. Only the at most
+\(2s\) direct queries of Proposition~\ref{string:coset} per iteration
+can exceed \(M^{3/4}\) points. We have thus proved the following bound.
+
+\begin{proposition}\label{string:large}
+For \(M\ge M_0\), string isomorphism on \(D^7\times Z\) under the
+hypotheses above takes \(M^{O(\log M)}\) time apart from answering
+queries. All queries have size at most \(\theta(G^D)\), and at most
+\(M^3\) have size greater than \(M^{3/4}\).
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{string:main}]
+Consider a configuration query on \(M\) points. Let
+\(h\in\{1,\ldots,5\}\) be the maximum homogeneity of the source.
+Fix an injective tuple \((u,v)\) of length \(h\), where \(v\) is its
+last point. Try its at most \(M^5\) possible images, relabeling the
+target so that the maps sought fix this tuple. By Note~178,
+Definitions~5.7 and~5.9, the colors over \(u\) on the remaining points
+give a homogeneous configuration of arity at least three that fails
+to be \(2\)-homogeneous. The off-diagonal pair colors have constant
+and equal in- and out-degrees. In each case reject the chosen image
+if the corresponding target structure fails to match.
+
+If all degrees are at most \(M/2\), group the points by color over
+\(v\) in this configuration. Matching the classes gives a coset
+containing all possible maps with group thickness at most \(M/2\).
+
+Otherwise the unique color of degree greater than \(M/2\) is symmetric.
+The other off-diagonal colors form a regular graph of degree
+\(1\le d<M/2-1\). By the one-point extension counts, all distinct
+nonadjacent pairs have equally many common neighbors. If this number
+is zero, the graph is a disjoint union of equal cliques. Both the
+number and size of the cliques are at most \(M/2\), so the group
+preserving the clique partition has thickness at most \(M/2\).
+
+If the number is positive, let \(D\) be the neighborhood of \(v\) and
+\(Z\) the remaining nonneighbors. Regard the incidence matrix between
+them as a string on \(D^7\times Z\) depending only on the last row
+coordinate and the column. Use Proposition~\ref{string:large} under
+\(\operatorname{Sym}(D)\times\operatorname{Sym}(Z)\) to find all
+matrix isomorphisms, with queries on at most \(M/2\) points. Every
+column is nonempty and at most \(d\) columns have any given
+neighborhood. Thus the image of the source matrix automorphism group
+on \(D\) and its kernel there both have thickness at most \(M/2\),
+as does the group itself.
+
+For each nonempty resulting coset, encode the full configuration on
+\(V^7\), assigning to each tuple the colors of all its prefixes. Apply
+Proposition~\ref{string:large} again with \(D=V\) and \(|Z|=1\) inside
+that coset. This gives the exact solutions. Undo the relabelings and
+combine the results for all tuple images. There have been at most
+\(2M^5\) applications of Proposition~\ref{string:large}. Every query
+has size at most \(M/2\) and at most \(2M^8\le M^9\) have size greater
+than \(M^{3/4}\).
+
+Let \(f(M)\) be the maximum time for a query on at most \(M\) points.
+Below \(M_0\) enumerate all bijections. Before recursion compress the
+color names jointly in both inputs to keep the encoding length
+polynomial in the query degree. We obtain
+\[
+ f(M)\le M^9 f(M/2)+M^{c\log M}\bigl(1+f(M^{3/4})\bigr).
+\]
+Choose \(A\ge3c+10\) large enough for the base cases of
+\(f(M)\le2^{A\log^2 M}\). With \(l=\log M\) the logarithms of the two
+terms after substitution of the induction hypothesis are bounded by
+\(9l+A(l-1)^2\) and \(1+(c+9A/16)l^2\). Each is at most \(Al^2-1\)
+for \(M\ge M_0\), closing the induction.
+
+Finally use the single-column case of Proposition~\ref{string:oracle}
+for ordinary strings. There are \(n^{O(\log n)}\) queries and each
+costs \(n^{O(\log n)}\) since \(\theta(G)\le\max(4,n)\). This proves
+the theorem.
+\end{proof}
+
+Taking ordered vertex pairs as positions gives graph isomorphism
+decision in the same asymptotic time. The argument concerns
+Theorem~1.1 of Note~178. The bounded-degree parameter bound of its
+Theorem~1.3 and a classification-free canonization algorithm are
+outside this conclusion.

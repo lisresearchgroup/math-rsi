@@ -1,0 +1,214 @@
+\displayspacing
+\section{Alphabet size for random linear codes near capacity}\label{sec:alphabet}
+
+Problem~6.1 of Note~202 \cite{note202} asks whether the leading coefficient in the number of bits per symbol can be reduced from $4/\eta$ to $1/\eta$ at the list size of its Corollary~1.2. We obtain this coefficient for average-radius list decoding and give the dependence on block length explicitly.
+
+Use binary logarithms and write $h(t)=-t\log t-(1-t)\log(1-t)$. Fix $0<R,\eta<1$ and put
+\[
+ L=\left\lceil\frac{1-R-\varepsilon}{(1-\eta)\varepsilon}\right\rceil,
+ \qquad m=L+1,\quad \rho=R+\eta\varepsilon,\quad b=\log q.
+\]
+\begin{theorem}\label{alphabet:main}
+There is a constant $C$ depending only on $R,\eta$ such that for every sufficiently small $\varepsilon>0$, every prime power $q$ and every positive integer $n$ with
+\[
+ (\eta\varepsilon-m/n)b \ \ge\ h(R)+C\,\frac{\log m}{\sqrt m},             \tag{\thesection.1}\label{alphabet:eq1}
+\]
+a uniformly random $k=\lceil Rn\rceil$ dimensional subspace of $\F_q^n$ is $(1-R-\varepsilon,L)$ average-radius list decodable with probability at least $1-3(m-1)2^{-n/\sqrt m}$.
+\end{theorem}
+
+Explicitly, the average relative Hamming distance from any $m$ distinct codewords to any center is strictly greater than $1-R-\varepsilon$. This implies ordinary list decoding with the same parameters. The rate is at least $R$, with equality when $Rn$ is integral.
+
+When $n/m^2\to\infty$, we have $m/n=o(\varepsilon)$. Choosing the smallest power of two satisfying \eqref{alphabet:eq1} adds less than one bit by rounding. Thus the sufficient number of bits per symbol is
+\[
+ \left(\frac1\eta+o(1)\right)\frac{h(R)}{\varepsilon}.
+\]
+For example, $n\ge m^{9/4}$ and $b\ge(h(R)+m^{-1/8})/(\eta\varepsilon)$ suffice, since at the lower endpoint the cost of finite length is $O_{R,\eta}(m^{-1/4})$. The list size is exactly the one asked for. The length threshold and failure exponent may differ from those of the original corollary.
+
+We use the affine flags and representative sampling of \cite[Sections~3--4]{note202}. A rough bound for every sublist will first control the total deviation of hit frequencies across a cut of the tree. Most indicator bits can then be encoded using parameter $R$. Choosing hyperplanes in reverse order also lets us treat long nested chains at once.
+
+\subsection{A simultaneous bound over flags}
+
+Let $G\in\F_q^{k\times n}$ have independent uniform entries, with columns $g_i$. A message $x$ encodes to $xG$. Given a message set $V\subseteq\F_q^k$ with $2\le |V|\le m$, choose an affine basis $x_0,\ldots,x_r$ in $V$. Put $A_{-1}=\varnothing$ and $A_j=\operatorname{aff}(x_0,\ldots,x_j)$. Call
+\[
+ P=(U_0,\ldots,U_r),\qquad U_j=V\cap(A_j\setminus A_{j-1})
+\]
+a flag partition of $V$ of dimension $\dim P=r$. Selecting one representative per block always gives an affinely independent set, since each new point in index order lies outside the affine span of its predecessors. Recursively splitting nonsingleton blocks gives a flag tree.
+
+Fix a center $y\in\F_q^n$. At coordinate $i$, let $X$ be the set of messages with $\langle x,g_i\rangle=y_i$. A block is hit if it intersects $X$. Let $M$ index the hit children, replacing $M$ by the empty mask if fewer than two are hit. Define
+\[
+ c_P=(|M|-1)_+,\qquad
+ g_P=\sum_{j\in M}\log\frac{|U_j|}{|X\cap U_j|}.
+\]
+Here $g_P$ is the cost in bits of guessing representatives. We use $\mathbb E_i$ for the average over coordinates and $\mathbb E_G$ for expectation over the matrix.
+
+For each flag consider three fixed rules for generating masks. The random bits are independent within each rule. Always replace an output of size less than two by the empty mask.
+\begin{enumerate}[label=\arabic*.,nosep,leftmargin=1.65em]
+\item Generate $r+1$ fair bits.
+\item Generate a Bernoulli$(R)$ bit for each of $U_1,\ldots,U_r$ and an exception bit of parameter $1/m$. If the first $r$ bits are zero, output the empty mask. Otherwise use the complement of the exception bit for $U_0$. To encode the data, use the actual hit bits on the last $r$ children. The exception bit indicates that the parent is hit but $U_0$ is missed.
+\item Generate a Bernoulli$(R)$ switch. When on, output all indices. Otherwise generate $r+1$ bits of parameter $1/m$. An encoding may use the on state at any coordinate with a full mask. In the off state encode the mask after collapsing singleton hits.
+\end{enumerate}
+
+For the output law $\pi$ of a fixed rule define
+\[
+ W_{P,\pi}(g)=\sum_{M}\pi(M)q^{(|M|-1)_+}
+ \Pr_{x_j\in U_j\ (j\in M)}
+ [\langle x_j,g\rangle\text{ all coincide}].
+\]
+The inner probability for the empty mask is one. Given independently and uniformly chosen representatives, equality of their inner products gives exactly $(|M|-1)_+$ independent constraints on $g$ by affine independence. Averaging over representatives gives $\mathbb E_g W_{P,\pi}=1$. For any actual hit pattern and any encoding producing its mask, let $\ell_P$ be the negative logarithm of the probability of that encoding. The probability of selecting hit representatives gives
+\[
+ \log W_{P,\pi}(g)\ge b c_P-g_P-\ell_P.
+\]
+The auxiliary choices may depend on the whole list and center, since the probability of any one encoding is at most the probability of its output mask.
+
+Translating the flag preserves $W_{P,\pi}$. Once $x_0=0$, there are at most $q^{rk}$ choices of the remaining basis elements. The other points are described by a sequence of length $m-1-r$ in this $r$-dimensional space, padded with zeros. Thus there are at most $q^{rk+r(m-1-r)}$ relevant flags of dimension $r$. For each flag and rule, independence gives $\mathbb E_G\prod_i W_{P,\pi}(g_i)=1$. Use Markov's inequality at threshold $2^{r(Rn+m)b+nr/\sqrt m}$. Since $k+m-1-r\le Rn+m$, the union bound gives failure probability at most
+\[
+ 3\sum_{r=1}^{m-1}2^{-nr/\sqrt m}\le3(m-1)2^{-n/\sqrt m}.
+\]
+Consequently all flags, rules, centers and coordinatewise encodings satisfy simultaneously
+\[
+ b\mathbb E_i c_P\le Rbr+\mathbb E_i(g_P+\ell_P)
+                 +r\left(\frac{mb}{n}+\frac1{\sqrt m}\right).
+ \tag{\thesection.2}\label{alphabet:eq2}
+\]
+No union bound over centers or trees is needed because the pointwise lower bound holds for every feasible encoding. We work on this event below.
+
+\subsection{Hit probabilities on a frontier}
+
+Suppose an $m$-point message list $S$ violates the average-radius conclusion at some center. Restrict $X$ to $S$ at each coordinate. For $\varnothing\ne U\subseteq S$ write
+\[
+ p_U=\Pr_i(X\cap U\ne\varnothing),\quad
+ c(U)=\mathbb E_i(|X\cap U|-1)_+,\quad
+ d_U=c(U)-\rho(|U|-1),\quad e_x=p_{\{x\}}-\rho .
+\]
+Then
+\[
+ d_S\ge m(R+\varepsilon)-1-\rho(m-1)\ge0,\quad
+ p_U-\rho=\sum_{x\in U}e_x-d_U.
+ \tag{\thesection.3}\label{alphabet:eq3}
+\]
+The inequality uses $L(1-\eta)\varepsilon\ge1-R-\varepsilon$.
+
+In a flag tree each dimension is the number of children minus one, so the dimensions sum to the number of leaves minus one. At each coordinate $c_P$ is the sum of child hit indicators minus the parent hit indicator. These contributions telescope to the positive part of the number of hits minus one. For a subtree with $s$ leaves and $a$ hits the actual representative costs satisfy
+\[
+ \sum_P g_P\le 2\log\binom{s-1}{a-1}\quad(a\ge1),
+ \tag{\thesection.4}\label{alphabet:eq4}
+\]
+and the cost for $a=0$ is zero. To verify \eqref{alphabet:eq4}, suppose at least two children are hit, with sizes and hit counts $s_j,a_j$. By induction the exponential of the cost is bounded by $\prod_{j\in M}(s_j/a_j)\binom{s_j-1}{a_j-1}^2$. Split $M$ into two nonempty groups. In a first selection require one prescribed point in each block of the first group, and in a second selection do this in the second group. In all other blocks choose freely subject to the hit counts. The product of the two counts equals the displayed expression, and each count is at most $\binom{s-1}{a-1}$. With at most one hit child the claim follows by monotonicity.
+
+Sum \eqref{alphabet:eq2} over a whole tree for $U$ under rule~1. Both the mask cost and, by \eqref{alphabet:eq4}, the representative cost are at most $2(|U|-1)$. Since \eqref{alphabet:eq1} implies $m/n<\rho-R$, we get
+\[
+ d_U\le 5(|U|-1)/b .
+ \tag{\thesection.5}\label{alphabet:eq5}
+\]
+Apply \eqref{alphabet:eq3} and \eqref{alphabet:eq5} to the set of points with $e_x>0$ if nonempty. This gives $\sum_x(e_x)_+\le1+5m/b$. At the root \eqref{alphabet:eq3} also gives $\sum_x e_x\ge-1$. As $b=\Omega_{R,\eta}(m)$,
+\[
+ \sum_{x\in S}|e_x|=O_{R,\eta}(1).
+ \tag{\thesection.6}\label{alphabet:eq6}
+\]
+
+A frontier $\mathcal F$ consists of disjoint nodes covering all leaves. Apply rule~1 only above it. Nonnegativity lets us use \eqref{alphabet:eq4} for the whole tree to bound the representative cost above the frontier. Telescoping gives
+\[
+ d_S-\sum_{U\in\mathcal F}d_U\le 5m/b.
+\]
+By \eqref{alphabet:eq5}, $\sum_{U\in\mathcal F}(d_U)_+\le5m/b$. Since $d_S\ge0$, the sum of the negative parts is at most $10m/b$, giving $\sum_{U\in\mathcal F}|d_U|\le15m/b$. Equations \eqref{alphabet:eq3} and \eqref{alphabet:eq6} imply
+\[
+ \sum_{U\in\mathcal A}|p_U-\rho|=O_{R,\eta}(1)
+ \tag{\thesection.7}\label{alphabet:eq7}
+\]
+for any disjoint family of nodes $\mathcal A$, since one can complete it to a frontier by adding missing singletons. In \eqref{alphabet:eq6} and \eqref{alphabet:eq7} we may use $R$ as the reference value, since $m(\rho-R)=O_{R,\eta}(1)$.
+
+\subsection{Choosing flags in reverse order}
+
+For the message set $V$ of a nonsingleton node begin with $A_r=\operatorname{aff}(V)$. Among the affine hyperplanes of $A_j$, choose $A_{j-1}$ maximizing the size of its intersection with $V$. If $V\cap A_j$ spans $A_j$, the maximizing intersection spans $A_{j-1}$. Otherwise one could add a point of $V\cap A_j$ outside its span and extend the larger span to a hyperplane, increasing the intersection size. Working backwards gives a flag.
+
+Suppose a child $U=V\cap(A_j\setminus A_{j-1})$ satisfies $|U|>2|V|/3$ and $|V|-|U|\le\sqrt m$. Then
+\[
+ |V\cap A_{j-1}|\le |V|-|U|,\qquad
+ \max_{H\subsetneq A_j\ \text{affine hyperplane}}|V\cap H|\le |V|-|U|.
+\]
+Here $j\ge1$ since $U_0$ is a singleton. Each fiber of a linear functional restricted to $A_j$ is empty, a hyperplane or the whole space. Hence either all of $U$ is hit or
+\[
+ |X\cap U|\le |V|-|U|\le\min\{\sqrt m, |U|/2\}.
+ \tag{\thesection.8}\label{alphabet:eq8}
+\]
+Call this child terminal and choose any flag tree within it. Keep choosing flags in reverse order on all other nonsingleton children.
+
+Call the flags within a terminal subtree inner flags and the rest outer flags. Terminal sets are disjoint. Outer flags and their immediate children occupy at most
+\[
+ D=2+\lceil\sqrt m\rceil+\left\lceil\frac{\log m}{\log(3/2)}\right\rceil=O(\sqrt m),
+ \tag{\thesection.9}\label{alphabet:eq9}
+\]
+levels, since before entry into a terminal set each step reduces the size by a factor of at least $3/2$ or removes more than $\sqrt m$ points. There is no restriction on the depth within a terminal subtree.
+
+\subsection{Cost of the outer flags}
+
+Use rule~2. A bit generated with parameter $R$ and observed with frequency $p$ has mean cost
+\[
+ h(R)+(p-R)\log\frac{1-R}{R}.
+ \tag{\thesection.10}\label{alphabet:eq10}
+\]
+For a bit of parameter $1/m$ observed with frequency $a$, the mean is at most $a\log m+O(1/m)$. The exception frequency is exactly $p_V-p_{U_0}$. Apply \eqref{alphabet:eq7} separately to nodes and children on each level. Both the total absolute deviation of the $R$ bits and the sum of exception frequencies are $O_{R,\eta}(D)$. Consequently
+\[
+ \sum_{P\ \text{outer}}\mathbb E_i\ell_P
+ \le h(R)\sum_{P\ \text{outer}}\dim P+O_{R,\eta}(D\log m).
+ \tag{\thesection.11}\label{alphabet:eq11}
+\]
+For a child $U$ of size $s\ge2$ let $a=|X\cap U|$. When $a\ge1$, the secant bound for $-\log x$ on $[1/s,1]$ gives
+\[
+ \log(s/a)\le\frac{\log s}{1-1/s}(1-a/s)\le2\log m(1-a/s).
+\]
+Even guessing a representative for every hit child costs on average at most
+\[
+ 2\log m\left(p_U-\frac1s\sum_{x\in U}p_{\{x\}}\right).
+\]
+Singletons cost zero. Children on each level are disjoint, so \eqref{alphabet:eq6}, \eqref{alphabet:eq7} and \eqref{alphabet:eq9} give
+\[
+ \sum_{P\ \text{outer}}\mathbb E_i g_P=O_{R,\eta}(D\log m).
+ \tag{\thesection.12}\label{alphabet:eq12}
+\]
+This includes guessing one representative in a large terminal set from its outer parent.
+
+\subsection{Cost within terminal subtrees}
+
+For a terminal set $U$ of size $s$ let $w_U=\Pr_i(X\supseteq U)$ and $\bar p_U=s^{-1}\sum_{x\in U}p_{\{x\}}$. Use rule~3 on every inner flag, encoding its switch by the indicator that all of $U$ is hit. By \eqref{alphabet:eq8},
+\[
+ s(\bar p_U-w_U)
+ =\mathbb E_i\big[|X\cap U|\mathbf{1}_{X\not\supseteq U}\big]
+ \le\min\{\sqrt m,s/2\}(p_U-w_U).
+\]
+It follows that $p_U-w_U\le2(p_U-\bar p_U)$. Use \eqref{alphabet:eq6} and \eqref{alphabet:eq7} on the disjoint terminal sets to obtain
+\[
+ \sum_U(p_U-w_U)=O_{R,\eta}(1),\qquad
+ \sum_U |U|(\bar p_U-w_U)=O_{R,\eta}(\sqrt m).
+\]
+Since
+\[
+ \sum_U |U||w_U-R|\le \sum_{x\in S}|p_{\{x\}}-R|+\sum_U |U|(\bar p_U-w_U)=O_{R,\eta}(\sqrt m),
+\]
+and there are at most $s-1$ inner flags in $U$, formula \eqref{alphabet:eq10} bounds the total average switch cost by
+\[
+ h(R)\sum_{P\ \text{inner}}\dim P+O_{R,\eta}(\sqrt m).
+\]
+When the switch is off, the total Hamming weight of nonempty masks within $U$ is at most $2\sum_{P\in T(U)}c_P=2(|X\cap U|-1)_+$, where $T(U)$ is the set of flags in its subtree. Thus across all terminal sets we write only $O_{R,\eta}(\sqrt m)$ ones on average. There are at most $2(s-1)$ mask bits within each $U$, so the extra mean cost is $O_{R,\eta}(\sqrt m\log m)$. Guessing representatives costs zero on a full hit. Otherwise use $\binom{s-1}{a-1}\le m^{a-1}$ in \eqref{alphabet:eq4} to obtain the same bound for the total guessing cost. We conclude that
+\[
+ \sum_{P\ \text{inner}}\mathbb E_i(\ell_P+g_P)
+ \le h(R)\sum_{P\ \text{inner}}\dim P+O_{R,\eta}(\sqrt m\log m).
+ \tag{\thesection.13}\label{alphabet:eq13}
+\]
+This estimate is independent of the subtree heights.
+
+\subsection{Combining the estimates}
+
+Sum \eqref{alphabet:eq2} over the tree and use \eqref{alphabet:eq9} and \eqref{alphabet:eq11}--\eqref{alphabet:eq13}. This gives
+\[
+ b c(S)\le (R+m/n)b(m-1)+h(R)(m-1)+O_{R,\eta}(\sqrt m\log m).
+\]
+But \eqref{alphabet:eq3} requires $c(S)\ge(R+\eta\varepsilon)(m-1)$. Substitution gives $(\eta\varepsilon-m/n)b\le h(R)+O_{R,\eta}(\log m/\sqrt m)$, contradicting \eqref{alphabet:eq1} once $C$ exceeds the implied constant.
+
+On the simultaneous event the matrix also has full row rank. Otherwise choose the two-point flag consisting of zero and a nonzero kernel message, with center zero. Rule~1 in \eqref{alphabet:eq2} gives $(1-R-m/n)b\le2+1/\sqrt m$, impossible for sufficiently small $\varepsilon$. Write $E$ for the simultaneous event and $F$ for full row rank. Since $E\subseteq F$,
+\[
+ \Pr(E\mid F)=\Pr(E)/\Pr(F)\ge\Pr(E).
+\]
+Conditional on $F$, each $k$-dimensional subspace has equally many ordered bases, so the row space is uniform. This proves Theorem~\ref{alphabet:main}.\hfill$\square$
+
+The sharp bound concerns lists of size $m$. The proof uses only the coarse estimate \eqref{alphabet:eq5} for shorter sublists.

@@ -1,0 +1,623 @@
+\section{Canonical forms for graphs and strings}\label{sec:canon}
+
+Source Note~178, Problem~4.2 \cite{note178}, asks whether graphs admit a
+canonical form computable in time \(n^{O(\log n)}\). We prove the stronger
+statement for strings under permutation groups.
+
+\begin{theorem}\label{canon:main}
+Let \(G\) act on an ordered set of positions, and let \(x\) be a string on
+these positions. There is a deterministic algorithm that returns a string
+\(y\in x^G\) and the full coset of elements taking \(x\) to \(y\). The output
+string is identical for all inputs \(x^a\), \(a\in G\). The running time is
+\(n^{O(\log n)}\), where \(n\) bounds the permutation degree and the string
+length under the polynomial input conventions of Note~178. In particular,
+a graph on \(N\) vertices has a canonical form computable in time
+\(N^{O(\log N)}\).
+\end{theorem}
+
+The difficulty is that the isomorphism algorithm in Note~178 chooses
+points and windows using one particular input string. We fix the
+\emph{target} positions and compute, for every possible source tuple,
+the canonical letters that can be placed there. A class of tuples with
+the same record either breaks an alternating symmetry or supplies the
+alternating quotient needed to bound the number of points fixed. In the
+first case we use the class to determine a single target coset.
+
+We use the string isomorphism and coset algorithms of Note~178,
+Theorem~1.1 and Corollary~1.2, as independent subroutines. This proof
+retains the dependence of that note on the classification of finite
+simple groups. The representative need not be lexicographically least,
+and we make no claim of an \(n^{o(\log n)}\) bound.
+
+\subsection{Canonical choices and target cosets}\label{canon:choices}
+
+All logarithms are to base two. We use right actions, so
+\(x^g(v^g)=x(v)\). We fix the ordered target, group, action, invariant
+window \(\Omega\) and any inherited chain of partitions. Only the letters
+in the window enter the comparison. All choices must depend on the group
+itself, independently of the generators supplied. If necessary, take a
+point stabilizer chain in fixed order and, at each level, the
+lexicographically first element realizing each possible image of the next
+point. These transversals generate the group and can be found in
+polynomial time by minimizing successive images using orbits and
+stabilizers. We order the alphabet and compress long labels by their ranks
+in the sorted list of distinct labels before recursion, restoring them
+afterwards.
+
+Once a target string is known, the cited isomorphism algorithm gives
+all transporters to it. We use the cited algorithms for stabilizers and
+coset intersections only on explicit permutation domains and strings of
+polynomial size. In particular, the large tables of high-arity colors
+below are handled directly.
+
+Suppose an auxiliary structure has a canonical target with transporter
+set \(gB\), where \(B\) stabilizes the target. If changing the input to
+\(x^a\) changes this set to \(a^{-1}gB\), the residual orbit \((x^g)^B\)
+is independent of both the input representative and the choice of \(g\).
+We may therefore continue under \(B\). This also lets us process a window
+one orbit at a time, updating the target stabilizer after each orbit.
+For descent to a fixed subgroup \(H\le G\), enumerate the cosets \(gH\),
+canonize \(x^g\) under \(H\), and take the least result. Changing the input
+permutes the orbits considered. More generally, we can minimize any
+ordered records whose collection is unchanged by changing the source.
+The parameters and partition chains for the branches are always
+determined on the target.
+
+\subsection{Reading letters at fixed target positions}\label{canon:read}
+
+Use a giant representation in the sense of Note~178, Definition~7.1.
+Thus \(\mathcal P=\{\Gamma_1,\ldots,\Gamma_s\}\) partitions a set
+\(\Gamma\) of size \(k\), \(S_{\mathcal P}\) permutes the parts as a system,
+and
+\[
+ \varphi\colon G\longrightarrow S_{\mathcal P},\qquad
+ A_{\mathcal P}=\prod_i\operatorname{Alt}(\Gamma_i)\le\varphi(G),
+ \qquad K=\ker\varphi .
+\]
+We use the induced action on \(\Gamma\) without writing \(\varphi\) each
+time. Every part has size at least eight, and for \(s>1\) we require size
+at least \(18\log n+s\). Parenthesized subscripts denote pointwise
+stabilizers. For an injective tuple \(\tau\), put
+\(A_\tau=(A_{\mathcal P})_{(\tau)}\). Number the unused points of each
+part in target order. The permutations in \((S_{\mathcal P})_{(\tau)}\)
+that preserve the number of every point numbered at least three form
+the complement \(Q_\tau\) of Note~178, (7.1), so
+\((S_{\mathcal P})_{(\tau)}=A_\tau\rtimes Q_\tau\).
+
+\paragraph{The table.}
+The target data consist of \(\tau\), the window \(W\) already read, the
+letters \(y|_W\), and a group \(B\le G_{(\tau)}\) preserving \(W\) and its
+letters, with \(\varphi(B)\ge A_\tau\). We keep a nonempty table with at
+most one entry for each source tuple \(\alpha\),
+\begin{equation}\label{canon:table}
+ C_\alpha=h_\alpha B,\qquad \alpha^{h_\alpha}=\tau,\qquad
+ x^{h_\alpha}|_W=y|_W.
+\end{equation}
+A change \(x\mapsto x^a\) leaves the target data fixed and takes the entry
+at \(\alpha\) to \(a^{-1}C_\alpha\) at \(\alpha^a\). Initially both tuples
+and the window are empty and the sole entry is \(G\). We may filter the
+table by target data. We never require it to contain every tuple
+compatible with the letters read so far.
+
+To extend \(\tau\) to \(\tau'\), split each entry according to the value
+of \((\tau')^{h^{-1}}\) for \(h\in C_\alpha\). Every nonempty fiber has
+the form \(h'B_{(\tau')}\), and the old prefix determines its old entry.
+Tuple orbits and transporters give all the fibers. The change-of-source
+rule is preserved, and the new group has image containing \(A_{\tau'}\).
+
+\paragraph{Reading one orbit for one entry.}
+For a \(B\)-orbit \(O\subseteq\Omega\setminus W\), put \(z=x^{h_\alpha}\)
+and compute \(H=\operatorname{Aut}_B^O(z)\), the subgroup preserving the
+letters on \(O\). If \(\varphi(H)\) does not contain \(A_\tau\), call \(O\)
+an \emph{obstruction} and stop before reading it. Changing the
+representative conjugates \(H\) inside \(B\), so the test is well defined.
+Otherwise, for
+\[
+ L=B\cap\varphi^{-1}(Q_\tau)
+\]
+we have \(B=HL\) by the complement decomposition. Thus the \(L\)-orbit
+of \(z|_O\) is its entire \(B\)-orbit. Recursively canonize it under \(L\)
+and write the result at the target positions in \(O\). The result is
+independent of the source and representative for the corresponding entry.
+If \(l\in L\) realizes it, the new entry is exactly
+\[
+ \{q\in C_\alpha:x^q|_O=y|_O\}
+   =h_\alpha lB',\qquad B'=\operatorname{Aut}_B^O(y).
+\]
+The new group is determined by the target and still has image containing
+\(A_\tau\). Entries giving the same target record can be kept together.
+
+These recursive calls are reduced instances in the sense of Note~178,
+Definition~7.3. Indeed, after every extension or successful read,
+\(B\cap K=\operatorname{Aut}_K(z_0)\), where \(z_0\) records \(y|_W\) and
+has one fresh letter elsewhere. The forward inclusion follows from the
+invariant. Conversely, take a kernel element preserving the final \(z_0\)
+and revisit the successful reads in order. Pinning points never restricts
+the kernel. If the element belongs to the group just before a read, it
+preserves the orbit being read and its final letters, so it belongs to the
+group just afterwards. This proves the reverse inclusion. Consequently
+\(L\cap K=B\cap K\) and \(\varphi(L)\cap A_{\mathcal P}=1\).
+
+\subsection{An equivariant relation from the table}\label{canon:relation}
+
+\begin{lemma}\label{canon:pattern}
+Under the hypotheses of Section~\ref{canon:read}, one can canonize the
+window or produce a relation \(R(x)\subseteq\Gamma^t\), \(t\le18\log n\),
+such that
+\begin{equation}\label{canon:equivariance}
+ R(x^a)=R(x)^a\quad(a\in G),\qquad
+ A_{\mathcal P}\not\le\operatorname{Aut}(R(x)).
+\end{equation}
+This takes \(k^{O(\log n)}\) reduced canonization calls and
+\(n^{O(\log n)}\) additional time.
+\end{lemma}
+
+\begin{proof}
+Starting with the empty tuple, read successive orbits in a fixed target
+order. If all are read, the resulting string is canonical. Otherwise an
+obstruction \(O\) is found for the sole entry. In general a round begins
+with a common target state and a \(B\)-orbit \(O\) obstructing every
+retained entry.
+
+\paragraph{Trials and records.}
+In fixed target order try all injective extensions
+\(\tau'=(\tau,b,\sigma)\) of Note~178, Lemma~7.8, where \(b\) is a new
+point and \(\sigma\) consists of five new points in one part. If \(s=1\)
+and fewer than six points remain, append all remaining points instead.
+For each trial extend the table and then run the reading procedure
+\emph{separately} for every resulting source tuple \(\alpha'\).
+
+Let \(V\) be the subset of \(O\) read so far in this trial, initially
+empty, and write \(B(V)\) for the current group. If \(O\setminus V\) is
+one orbit, take it as the next batch \(U\). Otherwise take the union of
+all current orbits in it of size at most \(|O|/2\). Read the orbits in
+\(U\) successively, always taking the current orbit of the least unread
+point of \(U\). After a complete batch replace \(V\) by \(V\cup U\) and
+repeat until \(V=O\). Stop immediately at an obstruction \(O'\). If
+\(|O'|>|O|/2\), its batch must have started with just one orbit and none
+of that batch has been read.
+
+Color each tuple by the entire target record of the trial, including
+batch boundaries, successive orbits, canonical letters and the stopping
+condition. Exclude the source tuple, the representative and the source
+string from the record. Give absent tuples a common extra color. Changing
+the source by \(a\) moves each class by \(a\). If any class fails to be
+\(A_{\mathcal P}\)-invariant, choose the first such class in the fixed
+order of trials and records. Normality of \(A_{\mathcal P}\) gives
+\eqref{canon:equivariance}. We can test the present classes using
+generators. If they are all invariant, so is their complement.
+
+Suppose all classes are invariant. Each present class is a possible next
+table with common target data. An obstruction of size at most \(|O|/2\)
+already suffices for progress, even partway through a batch. In the
+remaining cases \(V\) is a union of complete batches and
+\(O'=O\setminus V\) is empty or a single large obstruction. Put
+\(B'=B(V)\), reserving \(B\) for the group at the start of the round.
+
+\paragraph{The alternating quotient.}
+For a six-point extension let \(Y_0\) consist of the elements of \(B\)
+fixing \(b\) and inducing an even permutation of the five entries of
+\(\sigma\). For each initial union \(V\) of complete batches let \(Y(V)\)
+be the subgroup of \(Y_0\) preserving each batch setwise and preserving
+its target letters. Then \(B(V)\) is the kernel of the action of \(Y(V)\)
+on \(\sigma\). This holds initially by the tuple stabilizer construction.
+If it holds at \(V\), then \(Y(V)\) permutes the \(B(V)\)-orbits in
+\(O\setminus V\), hence preserves the next whole batch \(U\). Inside
+\(B(V)\), stabilizing letters orbit by orbit is equivalent to stabilizing
+all letters on \(U\) at once. Indeed the first orbit is invariant, and
+after stabilizing its letters the next orbit is invariant, and so on.
+This proves the kernel assertion by induction.
+
+For the final \(Y=Y(V)\), the map
+\(\psi\colon Y\to\operatorname{Alt}(\sigma)\) is onto. To see this, take
+a tuple \(\alpha'\) in the class and a final map \(h\) sending it to
+\(\tau'\). For any even permutation \(\pi\) supported on \(\sigma\),
+\[
+ \beta'=(\tau'^\pi)^{h^{-1}}
+\]
+lies in the \(A_{\mathcal P}\)-orbit of \(\alpha'\) by normality. It has
+the same record, so take a corresponding final map \(h'\). The old
+prefixes agree, whence \(h^{-1}h'\in B\). It fixes \(b\) and acts as
+\(\pi^{-1}\) on \(\sigma\). Starting in \(Y_0\), it preserves each successive
+batch setwise by the preceding argument. Since \((x^h)^{h^{-1}h'}=x^{h'}\)
+and the two strings agree on that batch, it also preserves the letters.
+Thus \(h^{-1}h'\in Y\), as required.
+
+\paragraph{Testing progress.}
+Test whether
+\begin{equation}\label{canon:progress}
+ \psi\bigl(Y_{(O')}\bigr)=1.
+\end{equation}
+We can compute \(Y\) by attaching distinct batch colors to the target
+letters and using Note~178, Theorem~1.1, then use ordinary group
+operations. If \eqref{canon:progress} holds, surjectivity forces
+\(O'\ne\varnothing\). We have \(B'\triangleleft Y\le B\) with
+\(Y/B'\simeq A_5\), both groups transitive on \(O'\), and
+\(Y_{(O')}\le B'\).
+
+Recall that \(\lambda(B,O)\) in Note~178, Definition~6.1, is the maximum
+number of pairs \(H_i\ge N_i\) in a descending subgroup chain in \(B\)
+with \(N_i\triangleleft H_i\), \(H_i/N_i\simeq A_5\), and, for one fixed
+\(p\in O\), each \(N_i\) transitive on \(p^{H_i}\) and containing
+\((H_i)_{(p^{H_i})}\). Taking \(p\in O'\), we may prepend \((Y,B')\) to
+any such chain in \(B'\). Hence with \(\Lambda(B,O)=\log|O|+\lambda(B,O)\)
+we obtain
+\[
+ \Lambda(B',O')\le\Lambda(B,O)-1 .
+\]
+For a small obstruction the same drop follows from the size decrease
+and monotonicity of \(\lambda\) in Note~178, (6.3).
+
+\paragraph{Existence of a successful trial.}
+First suppose six points can be appended. Fix any old entry and a
+representative \(h_0\), and put \(z=x^{h_0}\). Since \(O\) is an
+obstruction, Note~178, Lemma~7.2, gives two possibly equal parts
+\(\Gamma_i,\Gamma_j\) and a \(3\)-cycle
+\(c\in\operatorname{Alt}(\Gamma_i\setminus\tau)\) such that no element
+of \(\varphi(\operatorname{Aut}_B^O(z))\) agrees with \(c\) on
+\(\Delta=\Gamma_i\cup\Gamma_j\). Choose \(\sigma\) in \(\Gamma_i\)
+containing the support of \(c\), and take \(b\) in \(\Gamma_j\). Follow
+the record of \((\tau')^{h_0^{-1}}\) in this trial. Its final
+representative is \(h=h_0l\) with \(l\in B_{(\tau')}\). As \(l\) fixes
+the six points and stabilizes both parts, conjugation preserves the
+same exclusion for \(x^h\).
+
+If neither \eqref{canon:equivariance} nor a small obstruction has been
+obtained, the associated \(Y\) maps onto \(\operatorname{Alt}(\sigma)\).
+Its induced group \(Y^\Delta\) contains the copy of this alternating
+group supported just on \(\sigma\). Indeed, after squaring an element of
+\(Y\), its permutations on the remaining unpinned points in each of the
+two parts are even. We may cancel them using
+\(\varphi(B')\ge A_{\tau'}\), and the squares generate \(A_5\).
+If \eqref{canon:progress} fails, the normal subgroup \(M=Y_{(O')}\)
+also maps onto \(A_5\), by simplicity. In \(Y^\Delta\), the commutators
+of \(M^\Delta\) with the copy supported on \(\sigma\) generate that
+copy, since \(A_5\) is perfect. They belong to \(M^\Delta\). Thus some
+element of \(M\) agrees with \(c\) on \(\Delta\). It preserves the letters
+of \(x^h\) on every completed batch and fixes \(O'\) pointwise, a
+contradiction.
+
+When \(s=1\) and fewer than six points remain, the obstruction implies
+that \(A_\tau\) is nontrivial. Since it is generated by \(3\)-cycles,
+choose such a cycle \(c\) outside
+\(\varphi(\operatorname{Aut}_B^O(x^{h_0}))\). Appending all remaining
+points makes \(A_{\tau'}=1\), so all of \(O\) can be read. For the same
+choice of source tuple the final \(h\) satisfies \(h_0^{-1}h\in B\cap K\).
+The cycle \(c\) is therefore still excluded for \(x^h\). If the record
+class were invariant, take a final map \(h'\) for the same-colored tuple
+\((\tau'^{c^{-1}})^{h^{-1}}\). Then \(h^{-1}h'\in B\) induces \(c\) on
+all of \(\Gamma\) and preserves \(x^h|_O\), again a contradiction. This
+last trial must yield \eqref{canon:equivariance}.
+
+Thus, whenever no relation has been returned, retain the entire first
+class in target order with a small obstruction or satisfying
+\eqref{canon:progress}. The representative \(h_0\) was used only to
+prove existence. By Note~178, Theorem~6.2, the initial potential is at
+most \(3\log n-1\). There are at most \(3\log n\) rounds and at most
+six new points per round. Before the last extension each part in the
+multipart case still has at least \(s+5\) unused points, as required by
+Lemma~7.2 of the note. There are at most \(k^6\) trials per round and
+\(k^{18\log n}\) tuples per trial, each requiring polynomially many
+orbit reads. Since \(k\ge8\) and \(2^k\le |A_{\mathcal P}|\le n!\),
+these counts give the asserted bounds.
+\end{proof}
+
+\subsection{A single canonical target coset}\label{canon:coset}
+
+Suppose \(P=\varphi(G)\), the relation satisfies
+\eqref{canon:equivariance}, and either \(s=1\) or
+\(k\ge(10t)^8\) with all parts of size at least \(k^{3/4}\).
+We construct an equivariant structure \(D(x)\) with stabilizer missing
+some element of \(A_{\mathcal P}\), and a canonical target \(D_*\) with
+nonempty transporter coset
+\begin{equation}\label{canon:target}
+ \{g\in G:D(x)^{\varphi(g)}=D_*\}=g_0B_*,
+ \qquad K\le B_*<G .
+\end{equation}
+Both \(D_*\) and \(B_*\) are unchanged under a change of source. We use
+at most one configuration canonization per part, on the class of
+configurations in Note~178, Definition~5.10, and at most one string
+canonization on \(2s\) points or their ordered pairs. The additional time
+is \(n^{O(\log n)}\).
+
+As in Note~178, Proposition~10.1, apply Weisfeiler--Leman refinement of
+dimension \(w=45t+\lceil c_0\log k\rceil\) to membership and \(R\) on
+\(\Gamma\sqcup\mathcal P\), with \(c_0\) from Theorem~8.1 of the note.
+Use ordered color encodings so that a change of source just moves the
+colors. By Section~5.4 of the note this takes \(k^{O(t+\log k)}\) time
+and the restriction to each part is a coherent configuration. A part is
+\(h\)-homogeneous if for each length at most \(h\) all injective tuples
+of that length in the part have the same color.
+
+\paragraph{A part fails to be \(40t\)-homogeneous.}
+For every such part let \(h<40t\) be its maximum degree of homogeneity.
+Keep its point colors for \(h=0\), its configuration through arity seven
+for \(1\le h\le5\), and the full configuration for \(h\ge6\). Mark the
+other parts as empty. The types and the actual colors retained form
+\(D\). At least one local structure fails to be invariant under the
+alternating group of its part. Indeed, with several parts the size
+assumption gives transitivity on injective \((h+1)\)-tuples. With one
+part the same argument works for \(h\le5\) since \(k\ge8\), and for
+\(h\ge6\) the retained colors determine \(R\).
+
+Compute a canonical copy of each local structure under the full
+symmetric group, together with all bijections to the copy. Sort point
+colors directly and use a configuration call in arity seven. For high
+arity, Note~178, Theorem~8.1, supplies a base of length less than \(w\),
+since \(w\ge h+c_0\log|\Gamma_i|\). A base is a tuple \(u\) for which
+the colors \(\chi(u,a)\) distinguish all points \(a\). Enumerate all
+tuples of length less than \(w\) and test this condition. Each base
+orders the points by these colors and yields a relabeled table. Take
+the least table and retain all bijections yielding it. This gives
+every transporter, since any two differ by a source automorphism, and
+the image of the first base under that automorphism or its inverse
+also occurs in the enumeration. The work is \(k^{O(w)}\).
+
+To enforce the restrictions of \(P\) on part permutations and signs,
+fix a numbering of every part and put
+\[
+ \mathcal D=\{(i,+),(i,-):1\le i\le s\}.
+\]
+A bijection from one part to another transports the two signs by
+multiplication by its sign in these numberings. The kernel of the
+resulting action is \(A_{\mathcal P}\). Write \(\bar P\) for the image
+of \(P\). Label \((i,\epsilon)\) by the part size, its canonical local
+copy including its type, and the truth value of the assertion that a
+bijection of sign \(\epsilon\) to that copy exists. This string is
+equivariant under \(\bar P\). Canonize it under \(\bar P\). In each
+target part place the indicated copy in reference order if a positive
+transporter exists, and apply a fixed transposition first otherwise.
+
+This target is attainable. After lifting any transporter for the small
+string to \(P\), the current and prescribed structures in each part
+have the same canonical copy and the same set of available signs.
+Composing one transporter with the inverse of one of the same sign
+gives an even correction. The corrections can be made independently
+by \(A_{\mathcal P}\).
+
+\paragraph{Every part is \(40t\)-homogeneous.}
+This is impossible for a single part because the colors determine
+\(R\). For several parts write \(a\sim b\) if no other point in the
+part of \(b\) has the same color over \(a\) as \(b\). By Note~178,
+Theorem~9.1, this is an equivalence relation whose restriction between
+any two parts is empty or a bijection. Some two distinct parts are
+linked, since otherwise \(A_{\mathcal P}\) would preserve all colors of
+\(t\)-tuples and hence \(R\). Thus \(D={\sim}\) breaks the required
+symmetry.
+
+Encode the signs of these bijections on \(\mathcal D^2\). A bijection
+of sign \(s_{ij}\) between parts \(i,j\) gives edges from
+\((i,\epsilon)\) to \((j,\epsilon s_{ij})\), and an empty restriction
+gives none. Canonize this binary string under \(\bar P\). In each
+connected family of parts choose the least target row as reference.
+Align the columns of every other row to it by the identity or a fixed
+transposition according to the indicated sign. The bijections compose
+consistently along paths by transitivity of the equivalence relation,
+so these alignments realize the entire target sign matrix. After
+lifting a transporter for the small string, fix each reference row and
+correct the other rows to the prescribed alignment. Equality of signs
+makes all corrections even. Again \(D_*\) is attainable in \(P\).
+
+\paragraph{Recovering all transporters.}
+In the first case match parts of equal type and local copy. The local
+transporters give one matching, and the stabilizer in \(S_{\mathcal P}\)
+is generated by automorphisms within rows and swaps of like rows
+transported through their common copy. In the second case match
+rectangular arrays of equal dimensions. The allowed operations are
+swaps of equal-sized arrays, row permutations within arrays and a
+common permutation of the columns of each array. Intersect the resulting
+transporter coset with \(P\) and take its inverse image in \(G\) to
+obtain \eqref{canon:target}. This intersection acts on \(k\) points,
+polynomial in \(n\). The group of the small string lies in
+\(S_2\wr S_s\) and has thickness at most \(\max(s,4)\). For one part
+one can simply try both signs. Equivariance of \(D\) gives exactly the
+change-of-source rule of Section~\ref{canon:choices}.
+
+\subsection{String canonization with configuration calls}\label{canon:strings}
+
+The thickness \(\theta(H)\) is the largest \(j\ge5\) such that \(A_j\)
+is a quotient of a subgroup of \(H\), or four if there is no such \(j\).
+By Note~178, (5.1), it cannot increase on taking subgroups or quotients,
+and for an extension it is at most the maximum of the thicknesses of
+the kernel and quotient.
+
+\begin{proposition}\label{canon:oracle}
+Suppose \(G\le\operatorname{Sym}(U)\times\operatorname{Sym}(Z)\) is of
+Young type, meaning that \(J=G\cap\operatorname{Sym}(Z)\) is a direct
+product of full symmetric groups on disjoint column sets. If
+\(|U||Z|\le n\), one can canonize a string on any invariant window of
+\(U\times Z\) in \(n^{O(\log n)}\) time apart from at most
+\(n^{O(\log n)}\) calls to canonize configurations, each on at most
+\(\theta(G^U)\) points. Here \(G^U\) denotes the induced row group.
+\end{proposition}
+
+\begin{proof}
+Use the chain of invariant partitions of target rows in Note~178,
+Algorithm~11.6, starting with the two trivial partitions. Give each
+subwindow its own copy restricted to its row projection. Process
+intransitive windows by the orbit rule of Section~\ref{canon:choices}.
+For a transitive window \(O\) write \(\bar O\) for its row projection.
+
+\paragraph{Single rows.}
+A singleton needs no work. On one row encode each \(J\)-orbit by the
+multiset of its letters. Canonize this ordinary string under the induced
+group on those orbits, a quotient of \(G^U\) of degree at most \(|Z|\).
+Lift a transporter and sort within each target orbit, which is possible
+independently by \(J\). This passes once from a matrix to the ordinary
+string algorithm, where \(|Z|=1\).
+
+\paragraph{Primitive actions.}
+For more than one row insert coarser invariant partitions with at least
+two blocks until the coarsest such partition has primitive block action.
+Let \(b\) be its number of blocks, \(P_0\) the induced group and \(K_0\)
+the kernel. Make these choices from the target group and chain. A
+Cameron action with parameters \((k,j,r)\) is the product action on
+\(r\) coordinates of \(j\)-subsets of a \(k\)-set, with group between
+\(A_k^r\) and \(S_k\wr S_r\), as in Note~178, Definition~5.4.
+
+If \(P_0\) is not a Cameron group with \(k\ge8\), descend to \(K_0\)
+and minimize over cosets. Otherwise use a deterministic identification
+from Note~178, Lemma~11.5. For \(r\ge2\) descend to the kernel of the
+coordinate action and insert the \(r-1\) partitions specified by
+agreement in the first \(i\) coordinates, \(1\le i<r\).
+
+For \(r=1\) we have a one-part giant representation with kernel \(K_0\)
+and \(k\le\theta(G^U)\). Apply Lemma~\ref{canon:pattern}. For each
+reduced call under \(L\), first descend to \(L\cap K_0\), of index at
+most two. If a relation is returned, construct \eqref{canon:target}
+and recurse \emph{once} on \(x^{g_0}\) throughout the current window
+under \(B_*\). The trial records can now be discarded. No separate
+full-window call is made for each tuple.
+
+These groups remain of Young type by Note~178, Lemma~11.3. Ordinary
+descents preserve \(J\), target stabilizers satisfy part~(b) of that
+lemma, and reduced groups satisfy part~(c). The pure column subgroup of
+\(L\cap K_0\) is the same as that of \(L\). Each descent on a window of
+more than one row strictly decreases the group. This proves termination,
+and the target rules give canonicity by induction.
+
+\paragraph{Counting nodes.}
+Fix a target position \(v\) and count the transitive windows containing
+it. A call split into orbits contributes at most one child at \(v\)
+because the target orbits processed are disjoint. If the inherited
+chain has \(l+1\) distinct partitions, give a node the potential
+\[
+ \log|\bar O|+\bigl(\log|\bar O|-l\bigr)\le2\log n .
+\]
+The estimates of Note~178, Lemma~11.7, apply unchanged to restrictions
+on the target. Both summands are nonnegative and nonincreasing. Ordinary
+primitive descent gives at most \(n^{8\log b}\) children by Corollary~5.6(a)
+of the note, with drop at least \(\log b\). Coordinate descent gives
+at most \(r!\le n^{r-1}\) children with drop at least \(r-1\). In a
+giant action the reduced calls after descent to the kernel give
+\(k^{O(\log n)}=n^{O(\log k)}\) children. Each row orbit lies in one
+block, so the projection shrinks by a factor at least \(b\ge k\).
+
+Only the single child from \eqref{canon:target} can have drop below one.
+A path of such children has at most \(1+\log|G|\) vertices by strict
+group descent. For every integer \(j\ge2\) the number of children with
+drop below \(j\) is at most \(n^{Cj}\) for an absolute \(C\). The tree
+bound of Note~178, Lemma~11.8, thus applies with \(D=n^{O(1)}\), giving
+\(n^{O(\log n)}\) nodes at each position. Summing over positions and
+allowing \(n^{O(\log n)}\) additional work per node gives the bound.
+First do this count for ordinary strings, then substitute that bound
+for the single-row calls in the matrix case.
+\end{proof}
+
+\subsection{Bounding the number of large calls}\label{canon:large}
+
+\begin{proposition}\label{canon:budget}
+For sufficiently large \(m\), let \(|D|,|Z|\le m\) and let the Young-type
+group \(G\le\operatorname{Sym}(D)\times\operatorname{Sym}(Z)\) act
+coordinatewise on \(D^7\times Z\). String canonization takes
+\(m^{O(\log m)}\) time apart from configuration calls, all on at most
+\(\theta(G^D)\) points. At most \(m^3\) calls use more than \(m^{3/4}\)
+points.
+\end{proposition}
+
+\begin{proof}
+Put \(U=D^7\) and \(n=m^8\), so \(G^U\simeq G^D\). If
+\(\theta(G^D)\le m^{3/4}\), Proposition~\ref{canon:oracle} suffices.
+Otherwise Note~178, Lemma~12.2, gives a giant representation factoring
+through \(G^D\) on \(k\le m\) points, with \(s<m^{1/4}\) parts of sizes in
+\((m^{3/4},\theta(G^D)]\) and \(\theta(K^D)\le m^{3/4}\). Take \(m\)
+large enough that \(m^{3/4}\ge(180\log n)^8\). This ensures all the size
+conditions of Sections~\ref{canon:read}--\ref{canon:coset}.
+
+Apply those constructions to the whole string. In a reduced call,
+\(\varphi(L)\) embeds in \(S_{\mathcal P}/A_{\mathcal P}\) and its
+kernel on the row group has thickness at most \(m^{3/4}\), so
+\(\theta(L^D)\le m^{3/4}\). The sign strings also use groups of
+thickness at most \(\max(s,4)\). Proposition~\ref{canon:oracle} thus
+solves both kinds of calls using only small configurations. Larger
+calls can arise only from the local seven-ary configurations, at most
+one per part. Whenever \eqref{canon:target} is obtained, replace the
+string by \(x^{g_0}\) and the group by \(B_*\), and repeat. Since
+\(J\le K\le B_*<G\), the group on \(D\) decreases strictly. There are
+at most \(\log(m!)\) such replacements, giving at most \(m^3\) large
+calls in total.
+\end{proof}
+
+\subsection{Canonizing configurations and closing the recursion}\label{canon:finish}
+
+\begin{proof}[Proof of Theorem~\ref{canon:main}]
+The configuration problem asks for a canonical copy of a seven-ary
+coherent configuration \(\chi\) on \(m\) points that is homogeneous but
+fails to be \(6\)-homogeneous, together with all bijections to that copy.
+Once the copy is known we obtain the bijections from Note~178,
+Theorem~1.1, on seven-tuples, recording at each tuple the colors of
+all its prefixes. Below a fixed absolute threshold enumerate all
+bijections.
+
+Let \(1\le h\le5\) be the maximum degree of homogeneity. Try every
+injective tuple \((u,v)\) of length \(h\), with \(v\) its last point,
+placing the tuple in order at the first \(h\) target positions. We
+construct a canonical result for this pointed input and take the least
+result over all tuples. Every isomorphism bijects the sets of tuples,
+so this suffices.
+
+As in the proof of Note~178, Theorem~12.1, the colors over \(u\) on
+\(V'=V\setminus u\) form a homogeneous configuration of arity at least
+three that fails to be \(2\)-homogeneous. Each off-diagonal pair color
+has constant and equal in- and out-degrees.
+
+\paragraph{All degrees are at most \(m/2\).}
+Order the point colors over \((u,v)\) and send their classes to fixed
+consecutive intervals. The remaining group is a product of symmetric
+groups on these classes and has thickness at most \(m/2\).
+
+\paragraph{One degree exceeds \(m/2\).}
+This color is unique and symmetric, since reversal preserves degree.
+The remaining off-diagonal colors form a regular graph \(X\) of degree
+\(1\le d_0<m/2-1\). Coherence gives a constant number of common
+neighbors for nonadjacent pairs. If this number is zero, \(X\) is a
+disjoint union of equal cliques. Put the clique containing \(v\) first,
+assign the rest to consecutive blocks and order the unpinned points
+arbitrarily within blocks. The target group permits permutations of
+the other cliques and permutations within cliques fixing the pinned
+positions. Both the number and the size of the cliques are at most
+\(m/2\), so this bounds the thickness too.
+
+If the common-neighbor count is positive, let \(D\) be the neighbors of
+\(v\) and \(Z=V'\setminus(D\cup\{v\})\). Every point of \(Z\) has a
+neighbor in \(D\), and every point of \(D\) already has \(v\) as a
+neighbor. Thus \(m/2<|Z|\le d_0(d_0-1)\), giving \(d_0\ge4\) for large
+\(m\). Place the two sets in prescribed target positions. Canonize their
+bipartite adjacency matrix under
+\(\operatorname{Sym}(D)\times\operatorname{Sym}(Z)\) by
+Proposition~\ref{canon:budget}, viewing it as a string on \(D^7\times Z\)
+depending only on the last row coordinate and the column. The calls
+use at most \(d_0\) points. Lift the transformation to the whole input
+and keep the target matrix stabilizer. Its action on \(D\) has thickness
+at most \(d_0\), and its pure column subgroup is a product of symmetric
+groups on classes of identical neighborhoods. A common neighbor of
+a class has degree only \(d_0\), so every class has size at most \(d_0\).
+The whole stabilizer has thickness at most \(m/2\).
+
+\paragraph{The full configuration.}
+In all cases the target group fixes the target tuple pointwise and
+preserves the structure just placed. Isomorphic pointed inputs now
+differ by an element of this group. Apply Proposition~\ref{canon:budget}
+to the full configuration with \(D\) the target copy of \(V\) and a
+singleton column set. Each tuple used the proposition at most twice.
+All configuration calls are on at most \(m/2\) points and at most
+\(2m^5m^3\le m^9\) calls exceed \(m^{3/4}\) points.
+
+For the maximum cost \(f(m)\) on at most \(m\) points this gives
+\[
+ f(m)\le m^9 f(m/2)+m^{C\log m}\bigl(1+f(m^{3/4})\bigr)
+\]
+for some absolute \(C\). Color compression keeps each subproblem's
+encoding polynomial in its own degree. Induct with the bound
+\(2^{A(\log m)^2}\) for sufficiently large \(A\). Relative to the target
+exponent the first term saves \((2A-9)\log m-A\) and the leading part
+of the second saves \((7A/16-C)(\log m)^2\). Adjusting constants for
+small inputs gives \(f(m)=m^{O(\log m)}\).
+
+Substitution into Proposition~\ref{canon:oracle} bounds both the number
+and cost of calls by \(n^{O(\log n)}\). Finally take \(U=[N]^2\), a
+singleton column set, and the diagonal action of the vertex symmetric
+group on the adjacency string. The output is an adjacency matrix of
+a relabeling of the original graph, identical for all isomorphic inputs.
+Taking \(n=N^2\) proves the graph assertion.
+\end{proof}
