@@ -1,0 +1,338 @@
+% ============================================================================
+% mathrsi_report.sty — Reusable MathRSI Technical Report Template (v2.0)
+% NeurIPS Times Typography + Rounded Brand Cards + Page-Breakable Theorem Cards
+% + Declarative Cover & Record-Wall Macros
+%
+% Package options:
+%   (default)     Global independent counters: Theorem 1, Lemma 1, Prop. 1, ...
+%   [sectionthm]  Section-numbered shared counters: Theorem 2.1, Lemma 2.2, ...
+%                 and section-numbered equations (2.1), (2.2), ...
+%
+% Compatible with pdfLaTeX (Overleaf default), XeLaTeX, and LuaLaTeX.
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathrsi_report}[2026/12/19 v2.0 Reusable MathRSI Technical Report Style]
+
+% ── Package Options ──────────────────────────────────────────────────────────
+\newif\if@mrsisectionthm
+\@mrsisectionthmfalse
+\DeclareOption{sectionthm}{\@mrsisectionthmtrue}
+\ProcessOptions\relax
+
+% ── Page Geometry (Body pages; cover & record-wall temporarily override) ────
+\RequirePackage[letterpaper, left=1.05in, right=1.05in, top=0.84in, bottom=0.82in, headheight=21pt, headsep=12pt]{geometry}
+
+% ── Encoding & Fonts (pdfLaTeX + XeLaTeX/LuaLaTeX safe) ─────────────────────
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{cite}
+  \RequirePackage{amsmath,amsthm}
+  \RequirePackage{newtxtext}
+  \RequirePackage{newtxmath}
+  \RequirePackage{mathrsfs}
+  \RequirePackage{microtype}
+\else
+  \RequirePackage{cite}
+  \RequirePackage{amsmath,amsthm}
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}
+  \RequirePackage{mathrsfs}
+  \RequirePackage{microtype}
+\fi
+
+% ── Figures, Tables, Lists, Colors, Cards, Headers, Links ────────────────────
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{url}
+\PassOptionsToPackage{table}{xcolor}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{tikz}
+\RequirePackage{framed}
+\RequirePackage{etoolbox}
+\RequirePackage{lastpage}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+
+% ── MathRSI Official Brand Palette ───────────────────────────────────────────
+\definecolor{mrsinavy}{RGB}{10,34,64}
+\definecolor{mrsiteal}{RGB}{0,118,114}
+\definecolor{mrsiamber}{RGB}{204,116,12}
+\definecolor{mrsicrim}{RGB}{180,35,45}
+\definecolor{mrsislate}{RGB}{82,96,112}
+\definecolor{bgnavy}{RGB}{242,246,251}
+\definecolor{mrsizebra}{RGB}{245,248,252}
+\definecolor{mrsicrimbg}{RGB}{253,234,237}
+\definecolor{bordergray}{RGB}{198,208,220}
+
+% ── Generic 9-Family Palette (no red tones; crimson stays exclusive to highlights) ──
+\definecolor{mrsifamA}{RGB}{15,52,96}     % Deep Navy
+\definecolor{mrsifamB}{RGB}{22,105,154}   % Ocean Blue
+\definecolor{mrsifamC}{RGB}{0,118,114}    % Dark Teal
+\definecolor{mrsifamD}{RGB}{63,78,140}    % Indigo
+\definecolor{mrsifamE}{RGB}{46,91,136}    % Slate Blue
+\definecolor{mrsifamF}{RGB}{28,110,140}   % Steel Teal
+\definecolor{mrsifamG}{RGB}{158,98,16}    % Bronze Amber
+\definecolor{mrsifamH}{RGB}{21,115,71}    % Forest Emerald
+\definecolor{mrsifamI}{RGB}{98,59,112}    % Deep Plum
+
+\RequirePackage[font=small,labelfont={bf,color=mrsinavy},labelsep=period]{caption}
+\RequirePackage[colorlinks=true,linkcolor=mrsinavy,citecolor=mrsiteal,urlcolor=mrsiteal]{hyperref}
+
+% ── Typography & Vertical Rhythm (10pt / 12.8pt single-column) ───────────────
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt{12.8}%
+  \abovedisplayskip      7.5\p@ \@plus 2\p@ \@minus 3.5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4.5\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt{11.2}%
+  \abovedisplayskip      5.5\p@ \@plus 1.5\p@ \@minus 2.5\p@
+  \abovedisplayshortskip \z@ \@plus 2\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 3.5\p@ \@plus 2\p@ \@minus 2\p@
+}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@viiipt{10.0}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\emergencystretch=1.8em
+\setlist{topsep=3pt, itemsep=2pt, parsep=0pt}
+
+% ── Section Heading Hierarchy ────────────────────────────────────────────────
+\titleformat{\section}
+  {\fontsize{12}{14.2}\selectfont\bfseries\boldmath\color{mrsinavy}}
+  {\thesection}{0.6em}{}[\vspace{2pt}{\color{mrsiteal!45}\titlerule[0.75pt]}]
+\titleformat{\subsection}
+  {\fontsize{10.8}{13.0}\selectfont\bfseries\boldmath\color{mrsinavy!92}}
+  {\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\fontsize{10}{12}\selectfont\bfseries\itshape\boldmath\color{mrsinavy!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{4.5pt}
+\titlespacing*{\subsection}{0pt}{9.5pt plus 2pt minus 1pt}{2.5pt}
+\titlespacing*{\subsubsection}{0pt}{7.5pt plus 2pt minus 1pt}{2pt}
+
+% ── Running Header (Dynamic Current Section) & n / N Footer ──────────────────
+\newcommand{\mrsirunningtitle}{MathRSI Math Result Report}
+\newcommand{\mrsibrandname}{MathRSI}
+\newcommand{\mrsilogopath}{figures/mathrsi_logo.png}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\markright{\mrsirunningtitle}
+\fancyhead[L]{%
+  \IfFileExists{\mrsilogopath}{\raisebox{-0.22\height}{\includegraphics[height=0.34cm]{\mrsilogopath}}\hspace{4pt}}{}%
+  \footnotesize\bfseries\color{mrsinavy}\mrsibrandname\ \normalfont\color{mrsislate}Math Result Report%
+}
+\fancyhead[R]{\footnotesize\color{mrsislate}\nouppercase{\rightmark}}
+\fancyfoot[C]{\footnotesize\color{mrsislate}\thepage\ /\ \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% Unnumbered backmatter helper that updates the running header cleanly
+\newcommand{\mrsibackmattersection}[1]{%
+  \section*{#1}%
+  \markright{#1}%
+}
+
+% ── Rounded Cards & Pill Badges (matching MathRSI vector figures) ────────────
+\newsavebox{\mrsicardbox}
+\newenvironment{mrsicard}[1][6.5pt]{%
+  \def\mrsicardpad{#1}%
+  \begin{lrbox}{\mrsicardbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\dimexpr#1\relax-1.2pt\relax}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\begin{tikzpicture}
+    \node[rounded corners=4pt, draw=bordergray, line width=0.6pt, fill=bgnavy, inner sep=\mrsicardpad] {\usebox{\mrsicardbox}};
+  \end{tikzpicture}\par
+}
+
+\newcommand{\mrsibadge}[1]{%
+  \tikz[baseline=(b.base)]\node[rounded corners=2.2pt, fill=bgnavy, draw=mrsiteal!30, line width=0.45pt, inner xsep=4.5pt, inner ysep=1.6pt] (b) {\scriptsize\bfseries\color{mrsiteal}\strut #1};%
+}
+
+% ── Page-Breakable Left-Accent Card for Main Theorems ────────────────────────
+\newenvironment{mrsithmbar}{%
+  \def\FrameCommand##1{%
+    {\color{mrsiteal}\vrule width 2.4pt}%
+    {\setlength{\fboxsep}{6pt}\colorbox{bgnavy}{##1}}%
+  }%
+  \setlength{\OuterFrameSep}{4pt}%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}%
+}{\endMakeFramed}
+
+\newtheoremstyle{mrsithmbox}%
+  {0pt}{0pt}{\itshape}{}{\bfseries\boldmath\color{mrsinavy}}{.}{0.55em}{}
+\newtheoremstyle{mrsithm}%
+  {5.5pt}{5.5pt}{\itshape}{}{\bfseries\boldmath\color{mrsinavy}}{.}{0.55em}{}
+\newtheoremstyle{mrsidef}%
+  {5.5pt}{5.5pt}{\normalfont}{}{\bfseries\boldmath\color{mrsinavy}}{.}{0.55em}{}
+\newtheoremstyle{mrsiremark}%
+  {5pt}{5pt}{\normalfont}{}{\itshape\boldmath\color{mrsinavy}}{.}{0.55em}{}
+
+\if@mrsisectionthm
+  \numberwithin{equation}{section}
+  \theoremstyle{mrsithmbox}
+  \newtheorem{theorem}{Theorem}[section]
+  \theoremstyle{mrsithm}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \theoremstyle{mrsidef}
+  \newtheorem{definition}[theorem]{Definition}
+  \theoremstyle{mrsiremark}
+  \newtheorem{remark}[theorem]{Remark}
+\else
+  \theoremstyle{mrsithmbox}
+  \newtheorem{theorem}{Theorem}
+  \theoremstyle{mrsithm}
+  \newtheorem{lemma}{Lemma}
+  \newtheorem{proposition}{Proposition}
+  \newtheorem{corollary}{Corollary}
+  \theoremstyle{mrsidef}
+  \newtheorem{definition}{Definition}
+  \theoremstyle{mrsiremark}
+  \newtheorem{remark}{Remark}
+\fi
+
+\BeforeBeginEnvironment{theorem}{\begin{mrsithmbar}}
+\AfterEndEnvironment{theorem}{\end{mrsithmbar}}
+
+% ── Declarative Cover Page Interface ─────────────────────────────────────────
+\newcommand{\@mrsibadgelabel}{MATH RESULT REPORT}
+\newcommand{\@mrsidate}{\today}
+\newcommand{\@mrsirepourl}{https://github.com/lisresearchgroup/math-rsi}
+\newcommand{\@mrsirepotext}{github.com/lisresearchgroup/math-rsi}
+\newcommand{\@mrsititle}{Report Title}
+\newcommand{\@mrsisubtitle}{}
+\newcommand{\@mrsiauthors}{Author Name}
+\newcommand{\@mrsiaffiliations}{}
+\newcommand{\@mrsikeywords}{}
+\newcommand{\@mrsiheropath}{}
+\newcommand{\@mrsiheroopts}{width=\linewidth}
+\newcommand{\@mrsiherolabel}{fig:hero_overview}
+\newcommand{\@mrsiherocap}{}
+
+\newcommand{\mrsibadgelabel}[1]{\renewcommand{\@mrsibadgelabel}{#1}}
+\newcommand{\mrsidate}[1]{\renewcommand{\@mrsidate}{#1}}
+\newcommand{\mrsirepo}[2]{\renewcommand{\@mrsirepourl}{#1}\renewcommand{\@mrsirepotext}{#2}}
+\newcommand{\mrsititle}[1]{\renewcommand{\@mrsititle}{#1}}
+\newcommand{\mrsisubtitle}[1]{\renewcommand{\@mrsisubtitle}{#1}}
+\newcommand{\mrsiauthors}[1]{\renewcommand{\@mrsiauthors}{#1}}
+\newcommand{\mrsiaffiliations}[1]{\renewcommand{\@mrsiaffiliations}{#1}}
+\newcommand{\mrsikeywords}[1]{\renewcommand{\@mrsikeywords}{#1}}
+\newcommand{\mrsipdfmeta}[2]{\hypersetup{pdftitle={#1}, pdfauthor={#2}}}
+\newcommand{\mrsiherofigure}[4][width=\linewidth]{%
+  \renewcommand{\@mrsiheroopts}{#1}%
+  \renewcommand{\@mrsiheropath}{#2}%
+  \renewcommand{\@mrsiherolabel}{#3}%
+  \renewcommand{\@mrsiherocap}{#4}%
+}
+
+\newenvironment{mrsicover}{%
+  \newgeometry{left=1.02in, right=1.02in, top=0.52in, bottom=0.48in}%
+  \thispagestyle{empty}%
+  \begingroup
+  \setlength{\parskip}{0pt}%
+  % Masthead
+  \noindent
+  \begin{minipage}[c]{0.55\linewidth}
+    \IfFileExists{\mrsilogopath}{\raisebox{-0.30\height}{\includegraphics[height=0.80cm]{\mrsilogopath}}\hspace{6pt}}{}%
+    {\fontsize{14}{16}\selectfont\bfseries\color{mrsinavy}\mrsibrandname}%
+    \hspace{6pt}%
+    \mrsibadge{\@mrsibadgelabel}%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.43\linewidth}
+    \raggedleft
+    {\footnotesize\color{mrsislate}\@mrsidate}\\[1pt]
+    {\footnotesize\href{\@mrsirepourl}{\texttt{\@mrsirepotext}}}%
+  \end{minipage}\par
+  \vspace{3pt}
+  \noindent{\color{mrsinavy}\rule{0.68\linewidth}{1.5pt}}{\color{mrsiteal}\rule{0.32\linewidth}{1.5pt}}\par
+  \vspace{6pt}
+  % Title, Optional Subtitle, Authors & Affiliations
+  {\raggedright
+    {\fontsize{16.4}{19.2}\selectfont\bfseries\boldmath\color{mrsinavy}\@mrsititle\par}%
+    \ifdefempty{\@mrsisubtitle}{}{%
+      \vspace{3pt}%
+      {\fontsize{11.0}{13.2}\selectfont\bfseries\boldmath\color{mrsiteal}\@mrsisubtitle\par}%
+    }%
+    \vspace{3.5pt}%
+    {\normalsize\color{black}\@mrsiauthors\par}%
+    \ifdefempty{\@mrsiaffiliations}{}{%
+      \vspace{2pt}%
+      {\small\color{mrsislate}\@mrsiaffiliations\par}%
+    }%
+  }%
+  % Optional Hero Overview Figure
+  \ifdefempty{\@mrsiheropath}{\vspace{8pt}}{%
+    \vspace{4.5pt}%
+    \noindent\begin{minipage}{\linewidth}
+      \centering
+      \expandafter\includegraphics\expandafter[\@mrsiheroopts]{\@mrsiheropath}
+      \vspace{-5pt}
+      \captionof{figure}{\@mrsiherocap}
+      \label{\@mrsiherolabel}
+    \end{minipage}\par
+    \vspace{4.5pt}%
+  }%
+  % Open Rounded Abstract Card (body of environment goes here)
+  \begin{mrsicard}[6pt]
+  {\fontsize{11.2}{12.8}\selectfont\bfseries\color{mrsinavy}Abstract}\\[2pt]
+  \fontsize{9.2}{11.15}\selectfont
+}{%
+  \end{mrsicard}%
+  \ifdefempty{\@mrsikeywords}{}{%
+    \vspace{3pt}%
+    \noindent{\small\textbf{\color{mrsinavy}Keywords:} \@mrsikeywords\par}%
+  }%
+  \endgroup
+  \clearpage
+  \restoregeometry
+}
+
+% ── Full-Page Visual Record Wall Environment ─────────────────────────────────
+\newenvironment{mrsirecordwall}[4]{%
+  \clearpage
+  \newgeometry{left=0.48in, right=0.48in, top=0.42in, bottom=0.40in}%
+  \thispagestyle{empty}%
+  \begingroup
+  \setlength{\parskip}{0pt}%
+  \noindent
+  \begin{minipage}[c]{0.44\linewidth}
+    \IfFileExists{\mrsilogopath}{\raisebox{-0.28\height}{\includegraphics[height=0.44cm]{\mrsilogopath}}\hspace{5pt}}{}%
+    {\fontsize{11}{13}\selectfont\bfseries\color{mrsinavy}\mrsibrandname}%
+    \hspace{5pt}%
+    \mrsibadge{#1}%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.55\linewidth}
+    \raggedleft
+    {\scriptsize\color{mrsislate}#2}%
+  \end{minipage}\par
+  \vspace{2.5pt}
+  \noindent{\color{mrsinavy}\rule{0.68\linewidth}{1.2pt}}{\color{mrsiteal}\rule{0.32\linewidth}{1.2pt}}\par
+  \vspace{3.5pt}
+  \noindent{\fontsize{12.8}{15.0}\selectfont\bfseries\boldmath\color{mrsinavy}#3}\\[1.5pt]
+  {\footnotesize\color{mrsislate}#4}\par
+  \vspace{4pt}
+}{%
+  \endgroup
+  \clearpage
+  \restoregeometry
+}
+
+\endinput

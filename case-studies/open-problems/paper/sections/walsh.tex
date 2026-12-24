@@ -1,0 +1,142 @@
+\section{An explicit separator for the Walsh--Hadamard matrix}\label{sec:walsh}
+\providecommand{\Cr}{\mathsf{Cr}}
+\providecommand{\SW}{\mathsf{SWAP}}
+\providecommand{\adj}{\operatorname{adj}}
+\providecommand{\sr}{\operatorname{sr}}
+\providecommand{\op}{\mathrm{op}}
+
+Problem~6.3 of Note~146 \cite{note146} asks for an explicit polynomial separating the Walsh--Hadamard matrix from sparse perturbations of low-rank matrices. We give a coefficient formula using polynomial expansion, exact linear algebra and coordinatewise rounding. Its running time is polynomial in the length of the dense coefficient table. The construction requires no encoding of machines. The proof of its bounds uses the crossing theorem of \cite{note146}, which relies on such an encoding.
+
+\begin{theorem}\label{walsh:main}
+Let $n\ge4000$ be even, $Q=2^n$, $m=Q^2$ and $H_{xy}=(-1)^{x\cdot y}$ for binary strings of length $n$. Put
+\[
+ d=3N,\quad D=\binom{m+d-1}{d},\quad
+ r=2^{\lceil\sqrt n/3\rceil},\qquad s=\lfloor m\,2^{-256}/3\rfloor .
+\]
+For every integer $N\ge m^4=2^{8n}$, formula \eqref{walsh:formula} gives a homogeneous polynomial $G$ of degree $d$ in the entries of a $Q$ by $Q$ matrix, with coefficients in $\Z[1/2]$. It satisfies
+\[
+ G(H)=1,\qquad \sup_{\max|M_{ij}|\le1}|G(M)|
+ \le64\sqrt D+1\le64^N .
+\]
+For complex matrices $L,E$ with $\operatorname{rank}L\le r$ and $|\operatorname{supp} E|\le s$, the polynomial $G(L+E+Y)$ has no terms of degree below $N/2$ in $Y$. The dense coefficient list can be computed in $D^{O(1)}$ bit operations.
+\end{theorem}
+
+\subsection{The coefficient formula}\label{walsh:part1}
+Order the monomials $M^\alpha$ of degree $d$ lexicographically. Let $b$ be the row with entries $H^\alpha$. Form a matrix with column $\alpha$ given by the coefficients of
+\[
+                         (UV+E+Y)^\alpha ,
+\]
+where the four matrices of indeterminates have sizes $Q\times r,r\times Q,Q\times Q,Q\times Q$, respectively. Keep precisely the rows indexed by $U^\lambda V^\mu E^\nu Y^\xi$ with $|\operatorname{supp}\nu|\le s$ and $2|\xi|<N$. Scan the rows in lexicographic order, retaining a row if it increases the rank. Call the resulting integer matrix $A$. For a coefficient column $c$, the vanishing condition is exactly $Ac=0$. Indeed every $L$ of rank at most $r$ factors as $UV$, and setting entries of $E$ outside a fixed support to zero preserves precisely the monomials supported there.
+
+Append $b$ to $A$ to form $C$. Compute an integer solution $w$ of
+\[
+                         Cw=2^{3nN}e_{\rm last}
+\]
+by the deterministic Smith algorithm of \cite{kannan}, breaking ties by the first index and setting free coordinates to zero. The existence of this solution is proved below. Thus $C$ has full row rank. Put
+\[
+ y=2^{-3nN}w,\qquad \Delta=\det(CC^{\mathsf T}),\qquad
+ J=\Delta I-C^{\mathsf T}\adj(CC^{\mathsf T})C.
+\]
+
+With $k=\lceil\log_2(D\Delta)\rceil$ and $[u]=\lfloor u+1/2\rfloor$ entrywise, take
+\begin{equation}\label{walsh:formula}
+ \boxed{\displaystyle c=y-2^{-k}J\left[2^k y/\Delta\right],
+   \qquad G(M)=\sum_{|\alpha|=d}c_\alpha M^\alpha.}
+\end{equation}
+The entries are dyadic and $Cc=Cy=e_{\rm last}$ since $CJ=0$. The matrix $J/\Delta$ is the orthogonal projector onto $\ker C$. Without rounding the formula gives $z=(I-J/\Delta)y$, the solution of $Cz=e_{\rm last}$ of minimum Euclidean norm. Moreover
+\[
+ \|c-z\|_1\le\sqrt D\,\|c-z\|_2
+ \le 2^{-k}D\Delta/2\le 1/2 .
+\]
+
+It remains to obtain an integral preimage at the indicated scale and a real solution of norm at most $64$. We construct them separately.
+
+\subsection{The crossing input}\label{walsh:part2}
+We specify the results used from \cite[Theorem 7.2 and Sections 8.1, 9.1]{note146}. All logarithms below are binary. Take its block parameter to be one. Write $\mathcal S$ for the real symmetric tensors in $(\R^{m\times m})^{\otimes N}$, viewed as matrices on the tensor power, and $\mathcal S_\Z$ for those with integral entries. The matrices recording each orbit of the $N$ tensor positions form an integral basis, so that
+\[
+ D_0=\dim\mathcal S\le(N+1)^{m^2}.
+\]
+Set $\Cr=\SW^{\otimes N}$, where $\SW$ exchanges the two $Q$-dimensional factors. In the geometry of \cite[Section 8.1]{note146} this is a crossing of length $L_0$, of operator norm one, with its four endpoints connected by a tree of length $L_1\le4.5$.
+
+Let $\mathcal L$ be spanned by all monomial coefficients in the indeterminates of
+\[
+ [u^j](X+uPP')^{\otimes N},\qquad
+ [u^j]\left(X+u\sum_{a=1}^{r^3}S_a\otimes T_a\right)^{\otimes N},
+ \qquad j>N/4 .
+\]
+Here $X$ is $m$ by $m$, $P$ has $m$ rows and $m2^{-256}$ columns, $P'$ has the transposed shape and $S_a,T_a$ are $Q$ by $Q$. Each coefficient is integral, has operator norm at most $(2m^2)^N$ by the coefficient bound of \cite[Section 8]{note146}, and has a network of length at most $L_0-6N$.
+
+For clarity, the last assertion includes a slight rounding of the Schmidt rank threshold in \cite[Lemma 8.2]{note146}. For $PP'$ the saving per selected factor is at least $2\cdot256-61$. For the second family put $\eta=\sqrt{60/n}$. The saving in the same network is at least
+\[
+  2n\big(\sqrt{16+4\eta^2}-4\big)-2\eta\log(r^3)
+ \ \ge\ 2\cdot0.499\cdot60-2\sqrt{60}-6\sqrt{60/n}>43 .
+\]
+The mask specifying the $j$ positions takes $N$ bits along a tree of length at most $4.5$. Every internal dimension is a power of two, so no rounding is needed and the saving exceeds $6N$. For the norm bound one may also evaluate on the unit polydisc in the variables and $u$. The summands together with $X$ give an operator of norm at most $2m^2$, since $r^3\le m$.
+
+We use the following form of the crossing theorem. Suppose a crossing of length $L$ is written as $\sum_{j<J_0}2^j(Y_j+E_j)$, with $j$ starting at zero, each $Y_j+E_j$ integral and each $Y_j$ a dyadic combination of the same $B$ integral networks of length at most $L-\lambda$. For operator norms, suppose $\sum_j\|Y_j\|\le\Gamma$, $\sum_j\|E_j\|\le\delta$, $\Gamma\ge1$, $0<\delta<1$ and $4\Gamma^\theta\delta^{1-\theta}\le1$ for a rational $0<\theta<1$. Then
+\begin{equation}\label{walsh:cross}
+                      \theta(\lambda-L_1\lceil\log B\rceil)< L_1+1 .
+\end{equation}
+
+\subsection{A small real solution}\label{walsh:part3}
+The operator-norm distance of $\Cr$ to $\mathcal L$ is at least $1/64$. Otherwise choose a closer element of the span, expand it in a basis of the displayed networks, and approximate its coefficients by dyadic rationals. This gives $\Cr=Y_0+E_0$ with $\|Y_0\|\le2$, $\|E_0\|\le1/32$. In \eqref{walsh:cross} take $J_0=1$, $\theta=1/2$, $\lambda=6N$, $\Gamma=2$, $\delta=1/32$, $B\le D_0$. The numerical condition holds with equality, while the conclusion fails since $\lceil\log D_0\rceil\le N/64$ by Section~\ref{walsh:part6}.
+
+By extending a functional from the line spanned by the class of $\Cr$ in $\mathcal S/\mathcal L$, there is a real linear functional $f$ annihilating $\mathcal L$ with $f(\Cr)=1$ and norm at most $64$ in the dual operator norm. Its complex linear extension has the same bound. Indeed one may multiply the argument by a unit scalar and take its real part, which does not increase the norm.
+
+
+\subsection{An integral solution by taking tensor powers}\label{walsh:part4}
+We claim that the class of $\Cr$ in the free abelian group
+\[
+                         \mathcal S_\Z/(\mathcal S_\Z\cap\mathcal L)
+\]
+is primitive. The quotient is torsion free by definition and the class is nonzero by Section~\ref{walsh:part3}. If it is divisible by an integer $a\ge2$, then $\Cr=aZ+U$ with $Z\in\mathcal S_\Z$ and $U\in\mathcal L\cap\mathcal S_\Z$.
+
+Take $t=40n$ and expand $(aZ+U)^{\otimes t}$. Terms with at least $t/2$ factors $aZ$ sum to a multiple of $A_0=a^{t/2}$ in the integral tensors. In the other terms replace $Z$ by $(\Cr-U)/a$. Hence
+\begin{equation}\label{walsh:amplify}
+ \Cr^{\otimes t}=A_0 Z'+U',\qquad A_0\ge 2^{20n},
+\end{equation}
+where $Z'$ is integral and $U'$ is in the real span $\mathcal L'$ of products of $t$ networks, each factor either $\Cr$ or one of a fixed basis of networks for $\mathcal L$, with at least $t/2$ factors from that basis.
+
+The product crossing has length $tL_0$ on the same four endpoints. Parallel use of the networks gives length at most $tL_0-3tN$ for each product in the spanning list. Its cardinality is at most $(D_0+1)^t$ and every norm is at most $(2m^2)^{tN}$. We need no symmetry between blocks.
+
+Write $X_*=\Cr^{\otimes t}$, $J_0=20n$, and choose a basis $G_1,\ldots,G_B$ of $\mathcal L'$ from the list. For $0<j<J_0$ take $k_j$ to be a nearest integer to $2^{-j}A_0$. Equation \eqref{walsh:amplify} gives
+\[
+ Z_j=k_j Z',\qquad V_j=-(k_j/A_0)U',\qquad
+          \|Z_j-2^{-j}X_*-V_j\|\le 2^{-20n}.
+\]
+At $j=0$ use $Z_0=X_*,V_0=0$ and at $j=J_0$ use $Z_{J_0}=V_{J_0}=0$. For each intermediate $j$, subtract the same integer combination of the $G_i$ from $Z_j,V_j$ so the coordinates of $V_j$ belong to $[0,1)$. This preserves integrality of $Z_j$ and the error bound.
+
+Now $Z_j-2Z_{j+1}$ is within $3\cdot2^{-20n}$ of $V_j-2V_{j+1}$. Approximate the latter by a dyadic combination $Y_j$ of the $G_i$ to accuracy $2^{-20n}$ in operator norm with coefficients in $[-2,1]$. Put $E_j=Z_j-2Z_{j+1}-Y_j$. Telescoping yields
+\[
+ X_*=\sum_{j<J_0}2^j(Y_j+E_j),\qquad
+ \sum_j\|E_j\|\le80n\,2^{-20n}\le2^{-19n},\qquad
+ \sum_j\|Y_j\|\le40nB(2m^2)^{tN}\le2^{5ntN}.
+\]
+The last inequality uses $\log B\le tN/64$ and $\log(40n)\le tN$. Apply \eqref{walsh:cross} with $\lambda=3tN$, $\Gamma=2^{5ntN}$, $\delta=2^{-19n}$ and $\theta=2/(tN)$. Indeed $4\Gamma^\theta\delta^{1-\theta}=2^{2+10n-19n+38n/(tN)}\le1$. By Section~\ref{walsh:part6}, $\lceil\log B\rceil\le tN/64$. The left side of \eqref{walsh:cross} is at least $6-9/64$ and the right side is at most $5.5$, a contradiction.
+
+Primitivity gives an integral linear functional on the quotient taking the class of $\Cr$ to one, by Bézout's identity in any integral basis. Extend to a real functional $f_{\Z}$ on $\mathcal S$. It annihilates $\mathcal L$ since the latter is spanned by integral tensors. No size estimate on this functional is needed.
+
+
+
+\subsection{From the crossing to the required matrix}\label{walsh:part5}
+View $M$ as the diagonal operator $D_M$ with entries $M_{xy}$. Put $K=Q^{-1/2}H$, $K_1=K\otimes I$ and $K_2=I\otimes K$. As in \cite[Lemma 9.1]{note146}, set
+\[
+ \Phi(M)=(K_2D_M K_2)(K_1D_M K_1)(K_2D_M K_2).
+\]
+One has $\Phi(H)=\SW$, since the two conjugations give the binary additions $(x,y)\mapsto(x,x+y)$ and $(x,y)\mapsto(x+y,y)$. For either functional $\varphi=f,f_\Z$ the polynomial $\varphi(\Phi(M)^{\otimes N})$ is homogeneous of degree $3N$ and equals one at $H$. Both satisfy the required vanishing. In fact $\Phi(L)$ has Schmidt rank at most $r^3$, since $D_L$ has Schmidt rank at most $r$ and conjugating by the local operators preserves this bound. Telescoping the three factors gives $\operatorname{rank}(\Phi(L+E)-\Phi(L))\le3s\le m2^{-256}$. By the definition of $\mathcal L$, the polynomial
+\[
+ \varphi\left((X+u\Phi(L)+v(\Phi(L+E)-\Phi(L)))^{\otimes N}\right)
+\]
+has degree at most $N/4$ in each of $u,v$ separately, for all $X$. At $u=v=1$ each term therefore has degree at least $N/2$ in $X$. Substitute $X=\Phi(L+E+Y)-\Phi(L+E)$, which has no constant term.
+
+For $\varphi=f_\Z$, multiplying the polynomial by $2^{3nN}$ gives integral coefficients. There are six factors $K_i$ per tensor copy, and after clearing denominators each coefficient tensor is integral and symmetric. This proves the assertion about $w$. For $\varphi=f$, the modulus on the unit polydisc is at most $64$ by unitarity. Its coefficient vector has Euclidean norm at most $64$ by orthogonality on the product of the unit circles. Thus $\|z\|_2\le64$ and $\|c\|_1\le64\sqrt D+1/2$. This completes the norm estimate.
+
+
+\subsection{Size of the formula}\label{walsh:part6}
+For $x=\log N\ge8n$ we have $m^2\le\sqrt N$ and
+\[
+ \max\{\lceil\log(D_0+1)\rceil,\log D\}\le\sqrt N(x+3)\le N/64.
+\]
+Indeed $D_0\le (N+1)^{m^2}$, $D\le(3N+1)^m$, and $(x+3)2^{-x/2}$ decreases in this range. Thus $64\sqrt D+1\le2^{7+N/128}\le64^N$.
+
+Each of the four groups of indeterminates has at most $m$ variables and total degree at most $d$. This bounds the number of rows by $\binom{m+d}{d}^4\le D^8$ since $1+d/m\le D$. Partial products have nonnegative integer coefficients at most $(r+2)^d$. Exact rank tests, determinants and the Smith form with multipliers \cite{kannan} take polynomial bit complexity in $D$. This is a dense construction. It gives no random access guarantee in $\operatorname{poly}(n,\log N)$ time.

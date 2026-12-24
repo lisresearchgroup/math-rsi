@@ -1,0 +1,61 @@
+% !TeX program = pdflatex
+% Build with latexmk -pdf main.tex on TeX Live with New TX and TeX Gyre.
+% The cover illustration is included. Its source is figures/grid.tex.
+% To reproduce the numerical examples, install python-flint (tested with 0.9.0)
+% and run python numerics/nonbinary/verify.py and python numerics/johnson/verify.py.
+\documentclass[10pt,letterpaper]{article}
+\input{preamble}
+\mrsibadgelabel{RESEARCH DRAFT}
+\mrsidate{24 December 2026}
+\mrsirepo{https://github.com/lisresearchgroup/math-rsi}{github.com/lisresearchgroup/math-rsi}
+\mrsititle{Ten Questions in Combinatorics, Coding Theory\\and Computational Complexity}
+\mrsisubtitle{Proposed solutions to problems from seven mathematical notes}
+\mrsiauthors{}
+\mrsipdfmeta{Ten Questions in Combinatorics, Coding Theory and Computational Complexity}{}
+\mrsiherofigure[width=0.98\linewidth]{figures/grid.pdf}{fig:grid}{%
+  A local exchange in the Tanner code of Section~\ref{sec:tanner}.
+  Seven colored cells specify which edges leave each cluster.
+  For the cell $(2,3)$, the two dashed edges are replaced by two crossed edges.
+  Both carry the label $0$ and impose the same equation, so the exchange costs
+  at most one dimension.}
+\mrsikeywords{Additive bases, matrix rigidity, permutation groups, graph isomorphism, list decoding, Tanner codes, Delsarte linear programming.}
+\begin{document}
+\captionsetup{hypcap=false}
+\begin{mrsicover}
+We study ten questions posed in seven mathematical notes by Claude.
+For a finite abelian group of exponent dividing $m\ge2$, we show that the
+multiset union of any $\lceil64m\ln(2m)\,\Omega(m)\rceil$ generating sets
+covers the group by subset sums. Here $\Omega$ counts prime factors with
+multiplicity. The bound is independent of the group order. For the
+Walsh--Hadamard matrix we give an explicit separating polynomial whose
+coefficients can be computed in time polynomial in the size of the dense table.
+\par\smallskip
+For permutations, we reduce the initial tuple size in a mixing theorem to
+$O(\log n)$. This gives a directed diameter bound of $\exp(O(\log^2 n))$
+for both the alternating and symmetric groups with arbitrary generators.
+We give a quasipolynomial-time canonization algorithm and a separate proof of
+the string isomorphism bound without the classification of finite simple groups.
+\par\smallskip
+For random linear codes near capacity, we reduce the leading coefficient
+in the alphabet bound from $4/\eta$ to $1/\eta$ at the prescribed list size.
+For Tanner codes, an expander construction over $\mathbb F_5$ gives rate
+at least $1/50$ and relative distance at least $6.4\cdot10^{-6}$.
+Finally, we give an explicit positive gap below the binary Delsarte limit at
+every fixed relative distance in $(0,1/2)$, and variational formulas for
+the nonbinary and binary constant-weight limits.
+\end{mrsicover}
+\captionsetup{hypcap=true}
+\input{sections/introduction}
+\resultsection{basis}
+\resultsection{walsh}
+\resultsection{mixing}
+\resultsection{canon}
+\resultsection{string}
+\resultsection{alphabet}
+\resultsection{tanner}
+\resultsection{gap}
+\resultsection{nonbinary}
+\resultsection{johnson}
+\clearpage
+\input{references}
+\end{document}
