@@ -1,0 +1,29 @@
+{
+  "paper": "mathrsi-181",
+  "version": "R7",
+  "author": "MathRSI Team",
+  "program": "MathRSI Research Program",
+  "website": "https://lisresearchgroup.github.io/math-rsi",
+  "files": [
+    {
+      "name": "MathRSI-181-LaTeX.zip",
+      "bytes": 416690,
+      "sha256": "4108152b10606c351b941e5d118fc247f3a35c140a4e5e7bf92ec5e4fa6d796d"
+    },
+    {
+      "name": "MathRSI-181-Lean.zip",
+      "bytes": 640574,
+      "sha256": "019c6fb190e938e603d4cbd6fe2b51bb53b426080d9cf9a31566362c25d3dee5"
+    },
+    {
+      "name": "MathRSI-181-R7.pdf",
+      "bytes": 529971,
+      "sha256": "c97d0a35e909b3f1bc19cc132f35524db6f807ca8baf4ba773ddb4503754fe6e"
+    },
+    {
+      "name": "MathRSI-181-review.zip",
+      "bytes": 1604779,
+      "sha256": "14c884fc50983846c33b11db18a7b15add2f0b0d5f97e76e16f824fdf205c85f"
+    }
+  ]
+}
