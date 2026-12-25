@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MathRSI · Anthropic 十篇密码学笔记上的新结果与突破</title>
+<title>MathRSI 在 Anthropic 十篇密码学笔记上的新结果与突破</title>
 <style>
 :root {
   --navy: #0a2240;
@@ -74,7 +74,7 @@ button { cursor: pointer; }
 .anth-accent { color: var(--rust); }
 .hero h1 { margin: 0 0 9px; font: 700 clamp(27px, 3.2vw, 39px)/1.2 var(--serif); letter-spacing: -0.015em; color: var(--navy); }
 .hero-sub { margin: 0 0 12px; font: 700 clamp(15.5px, 1.55vw, 18.5px)/1.42 var(--serif); color: var(--teal); }
-.byline { margin: 0 0 16px; font: 13.5px/1.5 var(--serif); color: var(--slate); }
+.byline { margin: 0; font: 13.5px/1.5 var(--serif); color: var(--slate); }
 .byline strong { color: var(--navy); }
 .lead-abstract { margin: 0; max-width: 920px; font: 15.5px/1.75 var(--serif); color: #1c314a; }
 
@@ -410,11 +410,10 @@ footer.page-foot { margin-top: 36px; padding-top: 14px; border-top: 1.5px solid 
   <div class="header-rule"></div>
 
   <section class="hero" id="top">
-    <p class="hero-en-kicker" id="hero-en-sub">New Results and Breakthroughs on Ten <span class="anth-accent" style="font-weight:700">Anthropic</span> Crypto Notes</p>
-    <h1 data-zh-html="&lt;span class='anth-accent'&gt;Anthropic&lt;/span&gt; 十篇密码学笔记上的新结果与突破" data-en-html="New Results and Breakthroughs on Ten &lt;span class='anth-accent'&gt;Anthropic&lt;/span&gt; Crypto Notes"><span class="anth-accent">Anthropic</span> 十篇密码学笔记上的新结果与突破</h1>
+    <p class="hero-en-kicker" id="hero-en-sub">MathRSI: New Results and Breakthroughs on Ten <span class="anth-accent" style="font-weight:700">Anthropic</span> Crypto Notes</p>
+    <h1 data-zh-html="MathRSI 在 &lt;span class='anth-accent'&gt;Anthropic&lt;/span&gt; 十篇密码学笔记上的新结果与突破" data-en-html="MathRSI: New Results and Breakthroughs on Ten &lt;span class='anth-accent'&gt;Anthropic&lt;/span&gt; Crypto Notes">MathRSI 在 <span class="anth-accent">Anthropic</span> 十篇密码学笔记上的新结果与突破</h1>
     <p class="hero-sub" data-zh="两项定量上下界突破 · 八篇笔记中十一个开放问题的完整构造与证明" data-en="Two quantitative bound breakthroughs and eleven open-problem constructions &amp; proofs across ten notes">两项定量上下界突破 · 八篇笔记中十一个开放问题的完整构造与证明</p>
     <p class="byline"><strong>MathRSI Team</strong> · MathRSI Research Program · <a href="https://lisresearchgroup.github.io/math-rsi" target="_blank" rel="noopener">lisresearchgroup.github.io/math-rsi</a> · <a class="anth-link" href="https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes" target="_blank" rel="noopener">anthropics/crypto-notes ↗</a></p>
-    <p class="lead-abstract" data-zh="本页汇总 MathRSI 在 Anthropic 密码学笔记集（anthropics/crypto-notes，共 221 篇）上的新结果与突破。十项工作按理论突破度与证明体量依次展开（01–10），每节均给出 Anthropic 原题链接、MathRSI 报告 PDF 与核心数学构造的交互式可视化：从三正则多重图等分割 R0–C19、超立方体切边 Stage 0–6 与 10⁻⁸ 判别式边界、有限型移位 Lean 4 实现与伴随图剥离，到 Delsarte 三问变分极限、无 CFSG 字符串同构分治树、置换混合短长环对换、扩张图 Tanner 码、仿射旗列表译码、合数模加法基滤链以及 Walsh–Hadamard 显式分离多项式的 Smith 标准型与二进构造。" data-en="This page presents MathRSI's new results and breakthroughs on ten Anthropic cryptography notes (anthropics/crypto-notes), arranged in order of mathematical weight (01–10). Each section pairs direct links to the Anthropic source note and MathRSI Report PDF with an interactive visualization grounded directly in the proof and code.">本页汇总 MathRSI 在 Anthropic 密码学笔记集（anthropics/crypto-notes，共 221 篇）上的新结果与突破。十项工作按理论突破度与证明体量依次展开（01–10），每节均给出 Anthropic 原题链接、MathRSI 报告 PDF 与核心数学构造的交互式可视化：从三正则多重图等分割 R0–C19、超立方体切边 Stage 0–6 与 10⁻⁸ 判别式边界、有限型移位 Lean 4 实现与伴随图剥离，到 Delsarte 三问变分极限、无 CFSG 字符串同构分治树、置换混合短长环对换、扩张图 Tanner 码、仿射旗列表译码、合数模加法基滤链以及 Walsh–Hadamard 显式分离多项式的 Smith 标准型与二进构造。</p>
   </section>
 
   <!-- Interactive Domain & Breakthrough Classification Bar -->
@@ -1039,8 +1038,8 @@ function setLang(l, sync = true) {
   lang = l === 'en' ? 'en' : 'zh';
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
   document.title = lang === 'en'
-    ? 'MathRSI · New Results and Breakthroughs on Ten Anthropic Crypto Notes'
-    : 'MathRSI · Anthropic 十篇密码学笔记上的新结果与突破';
+    ? 'MathRSI: New Results and Breakthroughs on Ten Anthropic Crypto Notes'
+    : 'MathRSI 在 Anthropic 十篇密码学笔记上的新结果与突破';
   $$('[data-setlang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setlang === lang)));
   $$('[data-zh][data-en]').forEach(n => n.textContent = n.getAttribute('data-' + lang));
   $$('[data-zh-html][data-en-html]').forEach(n => n.innerHTML = n.getAttribute('data-' + lang + '-html'));
