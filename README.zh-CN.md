@@ -26,6 +26,7 @@ MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Cl
 
 [2026 年 11 月数学成果](https://lisresearchgroup.github.io/math-rsi/november-2026-zh.html)
 
+- **Anthropic 十篇密码学笔记专题页 · 2026-12-25** — 中英双语交互专题页面汇总两项定量上下界突破（`#216` 三正则多重图等分割 `0.1202 → 0.117484844`，中继候选 `C19-B2b*` `0.117443145` 待复核；`#217` 超立方体切边较 Wang–Zhang `+75.24%`）及八篇笔记中十一个开放问题的构造与证明（`#181` 端到端 Lean 4.34.1、`#201` Delsarte 三问、`#178`、`#196`、`#203`、`#202`、`#213`、`#146`）。[交互专题页](https://lisresearchgroup.github.io/math-rsi/crypto-notes.html) · [#217 v4 报告（PDF）](papers/crypto-notes/reports/MathRSI-217-v4.pdf) · [#181 v8 报告（PDF）](papers/crypto-notes/reports/MathRSI-181-v8.pdf)
 - **三正则多重图等分割 · 2026-12-24** — R153 工作报告证明，对顶点数 $N\ge23{,}148{,}096$ 的任意三正则多重图，等分割宽度至多为 $0.117730590N$，上界系数较 $0.1202$ 降低 2.054%。[论文（PDF）](papers/mathrsi-216/MathRSI-216-R153.pdf) · [证明与复验包](papers/mathrsi-216/MathRSI-216-review.zip) · [LaTeX 源码](papers/mathrsi-216/MathRSI-216-LaTeX.zip) · [交互迭代图](https://lisresearchgroup.github.io/math-rsi/papers/mathrsi-216/rounds.html)
 - **Property B 技术报告 · 2026-12-21** — 《Hypergraph Two-Coloring: Improved Lower Bounds for Property B》正式报告汇集 5–12 元的八项下界改进与所有 $k\ge12$ 的 Lean 统一定理。加性增益至少为 $\lfloor 2^{k/2}/[8(1+\ln k)]\rfloor$，随 $k$ 指数增长但保持渐近主阶。[报告（PDF）](case-studies/property-b/paper/paper-propertyb-mathrsi.pdf) · [LaTeX 源码包](case-studies/property-b/paper/PropertyB_MathRSI_Report.zip)
 - **[v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1) · 2026-12-20** — Q₇ 极大匹配最小边数恰为 47；统一报告整理 Q₆/Q₇ 路径与圈延拓。[报告（PDF）](papers/ruskey-savage-q6-q7-20261220.pdf)
