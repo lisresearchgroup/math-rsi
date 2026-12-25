@@ -1831,3 +1831,15 @@ Object.assign(window.MATHRSI_ZH, {
   "LaTeX source ↗": "LaTeX 源码 ↗",
   "Interactive research rounds ↗": "交互迭代图 ↗"
 });
+
+/* Ten Anthropic crypto notes showcase */
+Object.assign(window.MATHRSI_ZH, {
+  "Anthropic Crypto Notes (10) ↗": "Anthropic 密码学笔记（10 篇）↗",
+  "Ten Anthropic cryptography notes: new bounds & open-problem solutions": "Anthropic 十篇密码学笔记：新上下界与开放问题解答",
+  "Showcase": "专题展板",
+  "Ten Anthropic crypto notes: two bound breakthroughs and eleven open-problem solutions": "Anthropic 十篇密码学笔记：两项定量突破与十一个开放问题解答",
+  "Interactive bilingual showcase covering cubic bisection (#216: 0.1202 → 0.117484844, relay candidate C19-B2b* 0.117443145 pending check), hypercube edge slicing (#217: +75.24% over Wang–Zhang), end-to-end Lean 4.34.1 shift conjugacy (#181), all three Delsarte LP limits (#201), CFSG-free string isomorphism (#178), permutation mixing (#196), Tanner codes (#203), list decoding (#202), additive bases (#213), and explicit Walsh–Hadamard separators (#146).": "中英双语交互专题页面，汇总三正则多重图等分割（#216：0.1202 → 0.117484844，中继候选 C19-B2b* 0.117443145 待复核）、超立方体切边（#217：较 Wang–Zhang +75.24%）、端到端 Lean 4.34.1 移位共轭实现（#181）、Delsarte 三问变分极限（#201）、无 CFSG 字符串同构（#178）、置换混合（#196）、Tanner 码（#203）、列表译码（#202）、加法基（#213）与显式 Walsh–Hadamard 分离多项式（#146）。",
+  "Interactive showcase ↗": "交互专题页 ↗",
+  "#217 report (PDF) ↗": "#217 报告（PDF）↗",
+  "#181 report (PDF) ↗": "#181 报告（PDF）↗"
+});
