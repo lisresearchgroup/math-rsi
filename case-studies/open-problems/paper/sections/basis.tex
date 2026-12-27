@@ -1,0 +1,89 @@
+\displayspacing
+\section{Additive bases for composite moduli}\label{sec:basis}
+Problem~3.2 of Note~213 \cite{note213} asks for a bound independent of dimension when the modulus $m$ has several prime factors. Earlier bounds for generating sets depend on the group order \cite{lev}. Choosing subsets separately in each projection can fail. To obtain $3$ from a single $1$ modulo $6$, one would have to take it modulo $2$ and omit it modulo $3$.
+
+Write groups additively and distinguish repeated elements by index. Let $\Omega(s)$ count prime factors with multiplicity, with $\Omega(1)=0$. Fix $m\ge2$ and set $C_m=64m\ln(2m)$.
+\begin{theorem}\label{basis:t}
+Let \(G\) be a finite abelian group with \(mG=0\). Suppose a finite family \((g_i)_{i\in E}\) in \(G\) satisfies
+\[
+        \big|\{i\in E:g_i\notin W\}\big|\ \ge\ C_m\,\Omega(|G/W|)
+                  \qquad\text{for every proper subgroup }W<G. \tag{\thesection.1}\label{basis:condition}
+\]
+Then every element of \(G\) is a sum of a subset of the family.
+\end{theorem}
+\textbf{Consequence for bases.}
+Take the multiset union of \(\lceil C_m\Omega(m)\rceil\) generating sets. If one of them has \(b\) terms outside \(W\), then \((\Z/m\Z)^b\) maps onto \(G/W\). Thus \(b\Omega(m)\ge\Omega(|G/W|)\). Summing gives \eqref{basis:condition}. This applies in particular to arbitrary bases of \((\Z/m\Z)^n\), with the same bound in every dimension \(n\).
+
+\subsection{Local coverage suffices}
+Write \(H_X=\langle g_i:i\in X\rangle\). We first reduce the theorem to a local statement.
+\begin{lemma}\label{basis:local}
+Let \(N=|E|\), suppose all \(g_i\ne0\), and set \(D=\Omega(|H_E|)>0\). If \(N\ge C_mD\), there is a nonempty \(J\subseteq E\) whose subset sums cover \(H_J\).
+\end{lemma}
+\begin{proof}[Proof of Theorem \ref{basis:t} from Lemma \ref{basis:local}]
+Induct on \(\Omega(|G|)\). For the trivial group use the empty sum. Discard zero terms. Condition \eqref{basis:condition} forces \(H_E=G\), and applying it to \(W=0\) gives the size bound in Lemma \ref{basis:local}. Obtain \(J\) as in the lemma, so \(H_J\ne0\).
+
+Project the remaining terms to \(G/H_J\). The inverse image of every proper subgroup contains all the terms of \(J\), so \eqref{basis:condition} holds in the quotient with its original constant. By induction the remaining terms can realize the target coset. Correct the difference using a subset of \(J\). The two index sets are disjoint.
+\end{proof}
+
+To prove local coverage we count the possible records of removing character supports.
+\subsection{A bound for deletion records}
+Assume all terms are nonzero. Start with \(J=E\). Choose any nontrivial complex character \(\chi\) of \(H_J\), remove all \(i\in J\) with \(\chi(g_i)\ne1\), and write \(b_i=\chi(g_i)\) at each removed index. Repeat until \(J\) is empty. Each step removes at least one index since the current terms generate \(H_J\). The record \(b\) keeps only the values, forgetting the order of removal.
+
+\begin{lemma}\label{basis:count}
+For \(D=\Omega(|H_E|)>0\), the number of complete records is at most
+\[
+                  m^D\binom{N+D}{D}^{\!2}\binom{N+2D}{D}. \tag{\thesection.2}\label{basis:records}
+\]
+\end{lemma}
+\begin{proof}\textbf{Step 1. A rank vector.}
+The function \(r(X)=\Omega(|H_X|)\) is monotone and submodular. Indeed, \(H_{X\cup Y}=H_X+H_Y\) and \(H_{X\cap Y}\subseteq H_X\cap H_Y\), so this follows from the subgroup order formula and additivity of \(\Omega\) on products.
+
+Fix a deletion process. Let \(w_i\) be the step at which \(i\) is removed. Since the character at this step is trivial on every later term,
+\[
+                         g_i\notin H_{\{j:w_j>w_i\}}. \tag{\thesection.3}\label{basis:rank}
+\]
+Order the indices by decreasing \(w_i\), breaking ties arbitrarily. Let \(x_i\) be the increase in \(r\) when \(i\) enters the prefix. Thus \(x_i\) are nonnegative integers of sum \(D\), and \(x(X)=\sum_{i\in X}x_i\le r(X)\). Indeed the increases can only grow if we omit all terms outside \(X\) in the ordering.
+
+Call \(X\) tight if \(x(X)=r(X)\). Prefixes are tight. By submodularity tight sets are closed under unions and intersections. Deleting zero coordinates of \(x\) from a tight set preserves tightness by monotonicity. Let \(S=\{j:x_j>0\}\), let \(T_i\) be the intersection of all tight sets containing \(i\), and put \(P_i=T_i\cap S\). All these sets are determined by \(x\) and the original family.
+
+Since \(\{j:w_j\ge w_i\}\) is tight, every element of \(T_i\) has weight at least \(w_i\). Also \(P_i\) is tight and \(r(P_i)=r(T_i)\), so \(H_{P_i}=H_{T_i}\) by inclusion and strict increase of \(\Omega\) under proper divisibility. By \eqref{basis:rank},
+\[
+       \min_{j\in P_i}w_j=w_i,\qquad M_i=\{j\in P_i:w_j=w_i\}\ne\varnothing . \tag{\thesection.4}\label{basis:ties}
+\]
+
+\textbf{Step 2. Encoding ties.}
+Fix \(x\). Select \(j_i\in M_i\) for each \(i\). On \(S\), join \(j_i\) to all other members of \(M_i\), retaining the row label \(i\) on each edge. Choose a spanning forest of this graph. Mark the entries \((i,j_i)\) and, for each forest edge \(j_i j\) labelled \(i\), also mark \((i,j)\). There are at most \(|S|-1\le D-1\) extra marks.
+
+Record only the row counts \(u_i\) and column counts \(v_j\), \(j\in S\). These determine the entire family of minimizers. Indeed, if weights \(w'\) and a second selection yield the same counts, then
+\[
+ \sum_{(i,j)\ {\rm marked\ first}}w'_j
+      =\sum_{j\in S}v_jw'_j=\sum_i u_i\min_{j\in P_i}w'_j .
+\]
+The last equality uses the second selection. Thus each first mark is also a minimizer in its row under \(w'\). Both ends of every first forest edge have equal \(w'\)-weight. The forest connects all members of each \(M_i\), and \(j_i\) is a minimizer under \(w'\). Hence \(M_i\subseteq M'_i\). Interchanging the two selections proves equality.
+
+The nonnegative vector \((u_i-1)\) has sum at most \(D\). The column counts have at most \(D\) coordinates and sum at most \(N+D\). The numbers of possibilities are therefore at most \(\binom{N+D}D\) and \(\binom{N+2D}D\), respectively.
+
+\textbf{Step 3. Counting characters.}
+Join each \(i\in E\) to all members of \(M_i\) on the full index set, ignoring loops. Each component \(B\) has a common weight \(w_B\). Define
+\[
+           U_B=B\cup\bigcup_{i\in B}P_i,\qquad V_B=U_B\setminus B .
+\]
+Both sets are determined by the family, \(x\), and the minimizers. Each \(\{i\}\cup P_i\) is obtained from \(T_i\) by removing zero coordinates, so \(U_B\) is tight. By \eqref{basis:ties}, \(V_B=U_B\cap\{j:w_j>w_B\}\), as all equal-weight candidates are joined to \(B\). Thus \(V_B\) too is tight, by intersection with a prefix.
+
+The character at the step removing \(B\) is defined on a group containing \(H_{U_B}\) and is trivial on \(H_{V_B}\). Its values on \(B\) come from a character of \(H_{U_B}/H_{V_B}\). The order of this quotient has \(r(U_B)-r(V_B)=x(B)\) prime factors with multiplicities, all dividing \(m\). It has at most \(m^{x(B)}\) characters. Multiplying over the partition into components gives at most \(m^D\) choices. There are at most \(\binom{N+D}D\) vectors \(x\). Combining this with Step 2 proves \eqref{basis:records}. \end{proof}
+
+\subsection{Local coverage by character orthogonality}
+\begin{proof}[Proof of Lemma~\ref{basis:local}]
+Choose \(z_i\) independently and uniformly among the \(m\)-th roots of unity different from 1. For a fixed record the probability that \(b_i\ne z_i\) everywhere is \((1-1/(m-1))^N\). By \eqref{basis:records} and the union bound, the probability that some record misses everywhere is at most
+\[
+         \left[m\{e(t+2)\}^3 e^{-t/(m-1)}\right]^D,\qquad t=N/D .
+\]
+The natural logarithm of the bracket decreases for \(t\ge64mL\), where \(L=\ln(2m)>1\). At \(t=64mL\) we have \(\ln(t+2)\le\ln(66mL)\le6L\), so the logarithm is at most \(22L-64L<0\).
+
+Fix assignments meeting every complete record. While possible, delete using a nontrivial character of the current subgroup that misses every remaining assignment. This cannot exhaust the indices. At termination \(J\ne\varnothing\), and every nontrivial character of \(H_J\) satisfies \(\chi(g_i)=z_i\) for some \(i\in J\). Evaluating at all characters and using orthogonality in \(\C[H_J]\) now gives
+\[
+  \prod_{i\in J}(1-z_i^{-1}X^{g_i})
+     =\frac{\prod_{i\in J}(1-z_i^{-1})}{|H_J|}
+       \sum_{h\in H_J}X^h .
+\]
+Each coefficient on the right is nonzero. The left side is supported on subset sums of this same family, proving the lemma. \end{proof}

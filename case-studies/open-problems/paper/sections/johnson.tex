@@ -1,0 +1,1533 @@
+\section{The Delsarte limit for binary constant-weight codes}\label{sec:johnson}
+
+Note~201, Section~5 \cite{note201} asks for the asymptotic value of
+Delsarte's linear program for codes of constant weight. We give a variational
+formula for every limiting binary weight fraction. The lower and upper
+bounds use two coordinate systems for the same dual polynomial.
+In the distance coordinate, a bound on a real interval controls the dual
+polynomial throughout the plane. In the spectral coordinate, the construction
+of dual polynomials requires positivity in a Jacobi basis whose parameter
+grows with the degree.
+
+\subsection{The variational formula}\label{johnson:formula}
+
+Write \(D(n,W,\delta)\) for the optimum of the distance-distribution
+program on the binary words of length \(n\) and weight \(W\), with minimum
+Hamming distance \(\lceil n\delta\rceil\). We identify a word with its
+support. Two supports \(S,T\) have Johnson distance \(i=W-|S\cap T|\)
+and Hamming distance \(2i\). We use natural logarithms and put
+\[
+ H(\omega)=-\omega\ln\omega-(1-\omega)\ln(1-\omega),
+\]
+with continuous endpoint values. Let \(0<\omega<1/2\) and \(d=1-2\omega\).
+On \(d^2<x<1\) define the measure
+\begin{equation}\label{johnson:measure}
+ d\nu_\omega(x)=\frac{1}{2\pi x}\sqrt{\frac{x-d^2}{1-x}}\,dx,
+ \qquad
+ b_\omega(z)=\int\ln|1-x+xz|\,d\nu_\omega(x),
+ \qquad h_\omega(z)=\omega\ln^+|z|.
+\end{equation}
+Here \(\ln^+r=\max(0,\ln r)\). For \(0\le R\le H(\omega)\), let
+\(V_{\omega,R}\) be the largest subharmonic function on \(\mathbb C\)
+below both \(h_\omega\) and \(R+b_\omega\). Define its left slope by
+\begin{equation}\label{johnson:slope}
+ s_\omega(R)=\lim_{u\uparrow0}\frac{V_{\omega,R}(e^u)}{u}.
+\end{equation}
+
+\begin{theorem}\label{johnson:limit}
+Suppose \(W_n/n\to\omega\) and \(\delta\ge0\) is fixed. For
+\(0<\omega<1/2\) and \(0<\delta<2\omega(1-\omega)\), there is a unique
+\(R_*=R_*(\omega,\delta)\in(0,H(\omega))\) with
+\(s_\omega(R_*)=\delta/2\), and
+\begin{equation}\label{johnson:rate}
+ \lim_{n\to\infty}\frac1n\log_2 D(n,W_n,\delta)=\frac{R_*}{\ln 2}.
+\end{equation}
+At \(\delta=0\) the limit is \(H(\omega)/\ln 2\), and for
+\(\delta\ge2\omega(1-\omega)\) it is zero. For \(1/2<\omega<1\) replace
+\(\omega\) by \(1-\omega\). At \(\omega=1/2\) the limit agrees with the
+Delsarte exponent of the full binary cube. At \(\omega=0,1\) it is zero.
+\end{theorem}
+
+For \(\omega=1/3\) and \(\delta=1/4\), the measure in
+\eqref{johnson:measure} is supported on \([1/9,1]\) and the target slope
+is \(1/8\). The calculation in Section~\ref{johnson:numerical} gives
+\begin{equation}\label{johnson:interval}
+ 0.268850108041429475110
+ <\lim_{n\to\infty}\frac1n\log_2 D(n,\lfloor n/3\rfloor,1/4)
+ <0.268850108041429475113 .
+\end{equation}
+The theorem determines the exponent of the linear program. Whether
+constant-weight codes attain this exponent is a separate question.
+
+\subsection{The finite program in two coordinates}\label{johnson:finite}
+
+Take \(0<W\le n/2\) and set \(P=n-2W\),
+\(v_i=\binom Wi\binom{n-W}i\), \(M=\binom nW\). Write
+\(J_k^{[P]}(s)=P_k^{(0,P)}(2s-1)\) for the shifted Jacobi polynomial,
+normalized by \(J_k^{[P]}(1)=1\). The normalized Johnson polynomials
+\(p_j(i)\) have generating functions
+\begin{equation}\label{johnson:generating}
+ \begin{aligned}
+ B_j(z)&=\sum_{i=0}^W v_i p_j(i)z^i
+  =(1-z)^j\sum_{l=0}^{W-j}\binom{W-j}{l}\binom{n-W-j}{l}z^l\\
+  &=(1-z)^W J_{W-j}^{[P]}\big(1/(1-z)\big).
+ \end{aligned}
+\end{equation}
+The last equality is the binomial expansion of the Jacobi polynomial.
+We take \(\binom ab=0\) for \(b<0\) or \(b>a\).
+
+The primal program maximizes \(\sum_i A_i\) subject to \(A_0=1\),
+\(A_i\ge0\), \(A_i=0\) if \(0<2i<n\delta\), and
+\(\sum_i A_i p_j(i)\ge0\) for every \(0\le j\le W\).
+By linear programming duality, \(D(n,W,\delta)\) is the minimum of
+\(f(0)=\sum_j a_j\) subject to
+\begin{equation}\label{johnson:dual}
+ f(i)=\sum_{j=0}^W a_jp_j(i),\qquad
+ a_0=1,\quad a_j\ge0,\qquad
+ f(i)\le0\quad(1\le i\le W,\ 2i\ge n\delta).
+\end{equation}
+For \(G(z)=M^{-1}\sum_i v_i f(i)z^i\) we have \(G(1)=a_0\),
+\(MG(0)=f(0)\), and
+\begin{equation}\label{johnson:transform}
+ s^W G(1-1/s)=M^{-1}\sum_{j=0}^W a_j J_{W-j}^{[P]}(s).
+\end{equation}
+Thus a dual solution can be built by arranging nonpositive coefficients at
+the prescribed large distances in \(G\), nonnegative Jacobi coefficients
+in \eqref{johnson:transform}, and finally dividing by \(G(1)>0\).
+
+\paragraph{The spectral interpretation.}
+To verify \eqref{johnson:generating}, choose \(j\) disjoint pairs
+\((x_l,y_l)\) of ground-set elements and put
+\[
+ u(S)=\prod_{l=1}^j
+ \big(\mathbf 1_{x_l\in S}-\mathbf 1_{y_l\in S}\big),
+ \qquad K(z)_{S,T}=z^{W-|S\cap T|}.
+\]
+If \(S\) contains both or neither member of any pair, interchanging the
+two members cancels the sum defining \((K(z)u)(S)\). Otherwise each pair
+contributes \(1-z\) after the sign \(u(S)\) is taken out. The remaining
+positions contribute the binomial sum in \eqref{johnson:generating}.
+Hence \(K(z)u=B_j(z)u\). These eigenvalue polynomials have distinct
+orders of vanishing \(j\) at \(1\). Choose real \(z\) for which their
+values are pairwise distinct. The powers \(I,K(z),\ldots,K(z)^W\) are
+linearly independent and span the \((W+1)\)-dimensional space of matrices
+invariant under simultaneous permutations of the ground set. This gives
+all the common eigenspaces. The \(j\)-th eigenvalue of the matrix with
+entries \(f(W-|S\cap T|)\) is \(\sum_i v_i f(i)p_j(i)\).
+
+If the projection onto the \(j\)-th eigenspace has rank \(m_j\), its
+entries at distance \(i\) are \(m_jp_j(i)/M\), as one sees by taking
+the trace of its product with the distance-\(i\) matrix. Orthogonality
+of the projections gives orthogonality of the \(p_j\) with weights
+\(v_i\). In particular, nonnegativity of the coefficients \(a_j\) is
+equivalent to positive semidefiniteness of the radial kernel.
+
+\paragraph{Comparison of layers.}
+Restriction to an isometrically embedded layer preserves positive
+semidefiniteness. Conversely, extend a normalized dual kernel on a layer
+of size \(M'\) by zero to a larger layer or cube of size \(M\), and
+average over isometries of the larger space. The group acts transitively
+on ordered pairs at each distance, so the result is radial and positive
+semidefinite. The sign constraints persist. Its diagonal entry is
+\((M'/M)f(0)\), while its constant coordinate, the mean of all matrix
+entries, is \((M'/M)^2\). Normalizing gives
+\begin{equation}\label{johnson:embedding}
+ D_{\rm big}\le (M/M')D_{\rm small}
+\end{equation}
+at the same absolute distance threshold in both spaces.
+
+\subsection{The obstacles and the slope}\label{johnson:obstacles}
+
+Abbreviate \(b=b_\omega\) and \(h=h_\omega\). The logarithmic potential
+of \(\nu_\omega\) and its complex derivative are
+\begin{equation}\label{johnson:cauchy}
+ B(s)=\int\ln|s-x|\,d\nu_\omega(x),\qquad
+ 2\partial_s B(s)=\frac{-d+\sqrt{(s-d^2)/(s-1)}}{2s}.
+\end{equation}
+The square root tends to \(1\) at infinity. The expression on the right
+has a removable singularity at \(0\), and integrating its jump around the
+cut \([d^2,1]\) gives the Cauchy transform of \eqref{johnson:measure}.
+The first two coefficients at infinity give mass \(\omega\) and first
+moment \(\omega(1-\omega)\). It follows that
+\(b(1)=0\), \(b'(1)=\omega(1-\omega)\), and \(b\le h\).
+Up to an additive constant, \(b\) is the logarithmic potential of the
+image of \(\nu_\omega\) under \(x\mapsto1-1/x\), supported on
+\(I_\omega=[1-1/d^2,0]\). In the coordinate \(s=1/(1-z)\) we have
+\(b(z)=B(s)+\omega\ln|1-z|\). Taking the real part of
+\eqref{johnson:cauchy} on the cut gives
+\begin{equation}\label{johnson:cut}
+ b(-y)=-H(\omega)+\tfrac12\ln(1+y)\qquad(-y\in I_\omega).
+\end{equation}
+The constant follows from \(B(1)=-H(\omega)\). We derive this identity
+below, together with a normalization for varying Jacobi parameters.
+
+\paragraph{Normalization of the potential.}
+Fix \(p>0\) and allow \(q\ge0\) to vary. Put
+\[
+ N_q=p+2q,\qquad d_q=p/N_q,\qquad
+ \Lambda(q)=N_q\ln N_q-q\ln q-(p+q)\ln(p+q)=N_q H(q/N_q).
+\]
+Let \(B_q\) denote \(N_q\) times the potential in
+\eqref{johnson:cauchy} for weight fraction \(q/N_q\), and set \(B_0=0\).
+With a prime denoting \(2\partial_s\) for potentials we have
+\begin{equation}\label{johnson:scaled}
+ B_q'(s)=\frac{-p+N_q\sqrt{(s-d_q^2)/(s-1)}}{2s},
+ \qquad B_q(s)-q\ln|s|\longrightarrow0\quad(s\to\infty).
+\end{equation}
+For \(q>0\) and \(s\notin[0,1]\),
+\[
+ \partial_q B_q'(s)=\frac1{\sqrt{(s-1)(s-d_q^2)}},
+ \qquad \Lambda'(q)=\ln\frac4{1-d_q^2},
+\]
+where the root is asymptotic to \(s\) at infinity. Subtracting \(q/s\)
+from \(B_q'\) makes the tail of the integral from infinity locally
+uniformly integrable in \(q\), also after differentiation. The constant
+at infinity therefore gives, for \(G_q=B_q+\Lambda(q)\),
+\[
+ \partial_q G_q(s)=
+ \ln\left|\frac{2s-1-d_q^2+2\sqrt{(s-1)(s-d_q^2)}}{1-d_q^2}\right|\ge0 .
+\]
+Indeed, the quantity inside the modulus is the root of
+\(u+u^{-1}=2(2s-1-d_q^2)/(1-d_q^2)\) of modulus greater than one.
+This logarithm is the Green function of the complement of \([d_q^2,1]\).
+At a fixed point outside \([0,1]\), \(G_q\to0\) as \(q\downarrow0\)
+because the mass tends to zero. Integrating in \(q\) and using continuity
+of the potentials gives \(0\le G_q\le G_w\) for \(0\le q\le w\).
+For \(1<s\le2\), the derivative is bounded by \(C+|\ln q|\) for
+\(0<q\le w\), and tends to zero as \(s\downarrow1\) for every \(q>0\).
+Dominated convergence gives
+\begin{equation}\label{johnson:normalization}
+ G_w(1)=0,\qquad B_w(1)=-\Lambda(w).
+\end{equation}
+Taking \(p=1-2\omega,\ w=\omega\) proves the normalization in
+\eqref{johnson:cut}.
+
+\paragraph{The subharmonic envelope.}
+Equation~\eqref{johnson:cut} gives \(h\le H(\omega)+b\) on \(I_\omega\).
+The same bound holds everywhere by the maximum principle applied to
+\(h-b\) off \(I_\omega\). Its singularity at infinity is removable since
+both functions grow as \(\omega\ln|z|+O(1)\). The same argument shows
+that the constraint \(V\le R+b\) need only be checked on \(I_\omega\)
+for subharmonic candidates below \(h\).
+
+The obstacles are uniformly continuous. This follows for \(b\) by
+truncating the logarithmic kernel, since an interval of length \(l\)
+has mass \(O(\sqrt l)\), and at infinity by subtracting
+\(\omega\ln|z|\). Translating any admissible minorant and subtracting
+the common modulus of continuity shows that their supremum inherits
+that modulus. It is therefore continuous and subharmonic by the
+submean inequality. The envelope is harmonic where both constraints
+are strict, by harmonic replacement in small disks. At a point of
+contact with a locally harmonic obstacle the maximum principle gives
+local equality with that obstacle.
+
+Both obstacles are invariant under conjugation, and on each circle
+centered at zero they are nonincreasing in the angle from \(0\) to
+\(\pi\). For \(b\) this follows from its representation by a measure on
+the negative real axis. The envelope has the same symmetry and
+monotonicity. Reflect in any line through zero and, on the side
+containing the positive ray, replace the envelope by its maximum with
+the reflected function. The two values agree on the line, so the result
+is still a subharmonic minorant. Maximality gives the comparison, and
+bisecting an arbitrary pair of angles proves the assertion.
+
+We have \(V_{\omega,0}=b,\ V_{\omega,H(\omega)}=h\), and
+\(V_{\omega,R}(1)=0\). The maximum on a circle occurs on the positive
+ray, so the three-circles inequality for subharmonic functions makes
+\(u\mapsto V_{\omega,R}(e^u)\) convex. In particular,
+\begin{equation}\label{johnson:secant}
+ s_\omega(R)=\sup_{0<r<1}\frac{V_{\omega,R}(r)}{\ln r}.
+\end{equation}
+The envelope is nondecreasing, concave and \(1\)-Lipschitz in \(R\),
+by comparison, convex combination of minorants, and translation by
+constants. Thus \eqref{johnson:secant} makes \(s_\omega\) lower
+semicontinuous, convex and nonincreasing. Its endpoint values are
+\(\omega(1-\omega)\) and \(0\). Convexity and lower semicontinuity
+give continuity also at the endpoints. For \(R<H(\omega)\),
+\(V_{\omega,R}(0)\le R-H(\omega)<0\), so a secant has positive slope.
+A convex nonincreasing function ending at zero is strictly decreasing
+where it is positive. This proves existence and uniqueness of \(R_*\).
+
+\subsection{A lower bound from the negative real interval}\label{johnson:lower}
+
+The absolute-mass normalization in this argument is related to
+Salmon's potential-theoretic lower bound \cite[Sections~2 and~3]{salmon}.
+For the Johnson scheme we need only the following estimate on one ray,
+uniform in the spectral index,
+\begin{equation}\label{johnson:tensor}
+ |B_j(-y)|\le(1+y)^{n/2}\qquad (y\ge0,\ 0\le j\le W).
+\end{equation}
+Indeed, let
+\[
+ U=(1+y)^{-1/2}\begin{pmatrix}1&-\sqrt y\\ \sqrt y&1\end{pmatrix}.
+\]
+In the \((n-2j)\)-fold tensor product take the unit vector proportional
+to the sum of all standard basis vectors of weight \(W-j\). Its inner
+product with its image under \(U^{\otimes(n-2j)}\) is
+\[
+ (1+y)^{-(n-2j)/2}\sum_l
+ \binom{W-j}l\binom{n-W-j}l(-y)^l .
+\]
+Orthogonality bounds the absolute value by one. Multiplication by
+\((1+y)^{n/2}\) and \eqref{johnson:generating} give \eqref{johnson:tensor}.
+
+Fix \(0\le R<R_*\), write \(\omega_n=W_n/n\to\omega\), and suppose
+that along an infinite subsequence a feasible \(f\) in
+\eqref{johnson:dual} satisfies \(f(0)\le e^{nR}\). Set
+\[
+ L=M^{-1}\sum_i v_i|f(i)|\ge G(1)=1,\qquad
+ v(z)=\frac1n\ln\frac{|G(z)|}{L}.
+\]
+Then \(v\le h_{\omega_n}\). By \eqref{johnson:generating},
+\eqref{johnson:tensor} and \(\sum_j a_j=f(0)\), on \(I_{\omega_n}\)
+we have
+\[
+ v(-y)\le R-\frac1n\ln M+\tfrac12\ln(1+y)
+       =R+b_{\omega_n}(-y)+o(1).
+\]
+Here we used Stirling's formula and \eqref{johnson:cut}. The maximum
+principle off the interval now gives \(v\le V_{\omega_n,R}+o(1)\).
+
+For clarity, the envelopes vary continuously with \((\omega,R)\) in
+the interior weight range. Divide both obstacles by \(\omega\) and
+subtract \(\ln^+|z|\) to compare their values uniformly up to infinity.
+On compact subintervals of \(0<\omega<1/2\), the densities in
+\eqref{johnson:measure} are bounded by \(C/\sqrt{1-x}\), and their
+supports stay away from zero. Truncating the logarithm from below yields
+uniform convergence of the truncated integrals on compact sets. The
+discarded integrals tend uniformly to zero by the \(O(\sqrt l)\) mass
+bound for intervals of length \(l\). Near infinity use the kernel
+\(\ln|x+(1-x)/z|\). The normalized obstacles thus vary uniformly, and
+comparison by constant translates gives the same conclusion for the
+normalized envelopes.
+
+Since \(s_\omega(R)>\delta/2\), equation~\eqref{johnson:secant} gives
+\(0<r<1\) with \(V_{\omega,R}(r)<(\delta/2)\ln r\). Using the maximum
+on \(|z|=r\) in Cauchy's coefficient estimate gives
+\[
+ M^{-1}\sum_{2i<n\delta} v_i |f(i)|
+ \le (n+1)L\exp\!\left(n\left[V_{\omega,R}(r)
+                  -(\delta/2)\ln r+o(1)\right]\right)=o(L).
+\]
+Yet the positive coefficients of \(G\) have total mass \((L+1)/2\),
+and \eqref{johnson:dual} places all of them in this range. This
+contradiction proves the lower bound for every \(R<R_*\). Letting
+\(R\uparrow R_*\) gives \(\liminf_n n^{-1}\ln D(n,W_n,\delta)\ge R_*\).
+
+\subsection{The upper bound at rational weight fractions}\label{johnson:upper}
+
+Fix \(\omega=w/N\) with \(N=p+2w\) and \(p,w\) positive integers.
+Take \(W=\lfloor n\omega\rfloor\) and \(R_*<R<H(\omega)\), so that
+\(s_\omega(R)<\delta/2\). We use two results proved below.
+Lemma~\ref{johnson:approximation} approximates the envelope by a
+polynomial with a strict angular inequality in each coordinate.
+Proposition~\ref{johnson:positivity} converts the second inequality into
+positivity of the Jacobi coefficients of high powers. We first explain
+how these results fit the distance and spectral constraints.
+
+Apply Lemma~\ref{johnson:approximation} at level \(L=NR\), with
+potentials and slopes scaled by \(N\). For every sufficiently small
+\(\epsilon>0\) it gives \(m\ge1\) and a real polynomial \(H_0\) of
+degree \(mw\), positive on \([0,\infty)\), such that for some \(\kappa>0\)
+\begin{equation}\label{johnson:ordinary}
+ \ln\frac{|H_0(re^{i\theta})|}{H_0(r)}
+ \le-\kappa\frac{r}{(1+r)^2}(1-\cos\theta)\qquad(r>0).
+\end{equation}
+The polynomial \(Q(s)=s^{mw}H_0(1-1/s)\) is positive on \([1,\infty)\)
+and satisfies \eqref{johnson:angular} with parameters \(mp,mw\). Moreover,
+\begin{equation}\label{johnson:block}
+ \frac{H_0'(1)}{mN H_0(1)}<\frac\delta2,\qquad
+ \frac1{mN}\ln\frac{H_0(0)}{H_0(1)}
+ \le V_{\omega,R}(0)+\epsilon\le R-H(\omega)+\epsilon .
+\end{equation}
+Write \(n=amN+b_0\), \(0\le b_0<mN\), and
+\(\ell=\lfloor b_0\omega\rfloor\). Thus \(W=amw+\ell\) and
+\(P=amp+b_0-2\ell\). Define
+\begin{equation}\label{johnson:truncate}
+ G_n(z)=H_0(z)^a(1+z)^\ell,\qquad
+ \widehat G_n(z)=\frac\delta2G_n(z)-\frac znG_n'(z).
+\end{equation}
+
+\paragraph{Signs in the distance coordinate.}
+All coefficients of \(H_0^a\) are positive for large \(a\). To see this,
+write \(k=mw\), \(\alpha(r)=rH_0'(r)/H_0(r)\) and
+\(\mathcal D=r\partial_r\). Differentiating \eqref{johnson:ordinary}
+twice at angle zero gives
+\(\mathcal D\alpha(r)\ge\kappa r/(1+r)^2\). Thus \(\alpha\) increases
+strictly from \(0\) to \(k\), and \(H_0'(0)>0\). The reciprocal
+polynomial satisfies the same angular inequality. If nonpositive
+coefficients occurred along an infinite subsequence, we could reverse
+the polynomial and pass to a subsequence with indices \(j\le ak/2\).
+For bounded \(j\), take \(j\) fixed. After division by \(H_0(0)^a\)
+the coefficient is a polynomial in \(a\) with leading term
+\(a^j(H_0'(0)/H_0(0))^j/j!>0\).
+
+Otherwise \(j\to\infty\). Choose \(r\) by \(\alpha(r)=j/a\). Then
+\(r\) is bounded, \(\alpha(r)\asymp\mathcal D\alpha(r)\asymp r\),
+and \(ar\to\infty\). Uniformly on a fixed small angular interval,
+\[
+ \ln\frac{H_0(re^{i\theta})}{H_0(r)}
+ =i\alpha(r)\theta-\tfrac12\mathcal D\alpha(r)\theta^2
+   +O(r|\theta|^3).
+\]
+The relevant compact interval of radii is free of zeros, and the third
+angular derivative contains a factor \(r\). In Cauchy's integral set
+\(x=\theta\sqrt{a\mathcal D\alpha(r)}\).
+Equation~\eqref{johnson:ordinary} gives an integrable majorant
+\(e^{-c x^2}\), so the coefficient is
+\[
+ [z^j]H_0(z)^a
+ =\frac{H_0(r)^a r^{-j}}{\sqrt{2\pi a\mathcal D\alpha(r)}}(1+o(1))>0.
+\]
+This contradiction proves the claim. Consequently \(G_n\) has positive
+coefficients, and \(\widehat G_n\) has nonpositive coefficients whenever
+\(2i\ge n\delta\).
+
+\paragraph{Signs in the spectral coordinate.}
+Write \(S_0(s)=(2s-1)^\ell\) and
+\(f_n(s)=s^WG_n(1-1/s)=Q(s)^a S_0(s)\). The change of variable in
+\eqref{johnson:truncate} gives
+\begin{equation}\label{johnson:derivative}
+ s^W\widehat G_n(1-1/s)=\tfrac\delta2 f_n(s)
+   -\tfrac{s-1}n\big(s f_n'(s)-Wf_n(s)\big)=Q(s)^{a-1}S_a(s),
+\end{equation}
+where \(\deg S_a\le mw+\ell\). For each fixed residue \(b_0\), the product
+rule gives coefficientwise convergence of \(S_a\) to
+\[
+ S_0(s)Q(s)\left(\frac\delta2
+             -\frac{zH_0'(z)}{mN H_0(z)}\right),\qquad z=1-1/s .
+\]
+Indeed \((s-1)(sQ'/Q-mw)=zH_0'/H_0\). More generally, for a fixed
+factor \(S_0\) of degree \(\ell\) positive on \([1,\infty)\), a block
+of degree \(w\), \(n=a(p+2w)+b+2\ell\), and a cutoff \(\beta\) in place
+of \(\delta/2\), the same calculation gives the limiting factor
+\[
+ S_0(s)Q(s)\left(\beta-
+       \frac{(s-1)(sQ'(s)/Q(s)-w)}{p+2w}\right).
+\]
+If the associated distance polynomial \(H(z)=s^{-w}Q(s)\) satisfies
+\(H(r)=\max_{|z|=r}|H(z)|>0\) for \(0<r<1\), its logarithmic radial
+slope is nondecreasing by convexity in \(\ln r\). Thus \(H(1)>0\) and
+\(H'(1)/((p+2w)H(1))<\beta\) suffice for the parenthesis to be bounded
+away from zero on \([1,\infty]\). The limit has full degree \(w+\ell\),
+so Proposition~\ref{johnson:positivity} applies to the power \(a-1\)
+with residual parameters \(p+b,w+\ell\) whenever the block satisfies
+\eqref{johnson:angular}.
+
+For our block this strict bound follows from monotonicity of \(\alpha\)
+and \eqref{johnson:block}. The limit is positive on \([1,\infty)\)
+with positive leading coefficient in degree \(mw+\ell\).
+Apply Proposition~\ref{johnson:positivity} with power \(a-1\) and
+residual parameters \(mp+b_0-2\ell,mw+\ell\). All Jacobi coefficients
+in \eqref{johnson:derivative} with parameter \(P\) are strictly positive
+for large \(a\). There are only finitely many residues \(b_0\), so this
+holds for all sufficiently large \(n\).
+
+Finally,
+\[
+ \frac{\widehat G_n(1)}{G_n(1)}
+ \longrightarrow\frac\delta2-\frac{H_0'(1)}{mN H_0(1)}>0.
+\]
+Thus \(\widehat G_n/\widehat G_n(1)\) gives a feasible dual polynomial
+by \eqref{johnson:transform}, with objective
+\(M(\delta/2)G_n(0)/\widehat G_n(1)\). In particular,
+\[
+ \limsup_n\frac1n\ln D(n,W,\delta)
+ \le H(\omega)+\frac1{mN}\ln\frac{H_0(0)}{H_0(1)}
+ \le R+\epsilon .
+\]
+Let \(\epsilon\downarrow0\) and then \(R\downarrow R_*\).
+
+\subsection{Continuity, arbitrary weight sequences and boundary cases}
+\label{johnson:boundary}
+
+\paragraph{A local formula for the slope.}
+Fix \(0<\omega<1/2,\ 0<R<H(\omega)\) and write \(V=V_{\omega,R}\).
+Set
+\[
+ t=R/H(\omega),\quad
+ \lambda=(1-t)\omega(1-\omega)+t\omega/2,\quad
+ a=\min(1/4,R/4,t\omega/24),\qquad \rho=a/4 .
+\]
+For \(|x|,|y|\le a\) put \(z=e^{x+iy}\). Each modulus in
+\eqref{johnson:measure} is at least its value at \(e^x\) times
+\(\cos(y/2)\). Since \(\ln\cos(y/2)\ge-y^2\) here and
+\(b_\omega(e^x)\) is convex in \(x\), we obtain
+\(b_\omega(z)\ge\omega(1-\omega)x-y^2\). Hence
+\(R+b_\omega>h_\omega\) in the square and
+\[
+ V(z)\ge(1-t)b_\omega(z)+t h_\omega(z)
+       \ge\lambda x+(t\omega/2)|x|-y^2 .
+\]
+The function \(f(x,y)=\lambda x+8x^2-8(|y|-a/2)_+^2\) is subharmonic.
+Since \(9a\le t\omega/2\le\min(\lambda,\omega-\lambda)\), it lies below
+\(h_\omega(e^{x+iy})\) throughout the square and below \(V(e^{x+iy})\)
+on its boundary. Pasting the maximum of \(V\) and \(f\) inside the
+square shows that \(V(e^{iy})=0\) for \(|y|\le a/2\).
+On the left half-disk \(x<0,\ |x+iy|<a/2\), the envelope in logarithmic
+coordinates is harmonic and extends by odd reflection across the
+diameter. Differentiating the Poisson formula at the center yields
+\begin{equation}\label{johnson:poisson}
+ s_\omega(R)=\frac{2}{\pi\rho}\int_{\pi/2}^{3\pi/2}
+ V_{\omega,R}\big(\exp(\rho e^{i\theta})\big)\cos\theta\,d\theta .
+\end{equation}
+A common sufficiently small \(a\) and \(\rho=a/4\) work in a neighborhood
+of each interior parameter pair. The continuity proved in
+Section~\ref{johnson:lower} now gives joint continuity of the slope
+there. Strict monotonicity in \(R\) gives continuity of \(R_*(\omega,\delta)\)
+at interior pairs.
+
+\paragraph{Passage to arbitrary layers.}
+If \(W_n/n\to\omega\), choose small \(\tau>0\) and a rational \(r\)
+sufficiently close to \(\omega\) that
+\[
+ (1-\tau)r<\omega,\qquad (1-\tau)(1-r)<1-\omega,\qquad
+ \delta<2r(1-r).
+\]
+Let \(n'=\lfloor(1-\tau)n\rfloor\) and \(W'=\lfloor rn'\rfloor\).
+For large \(n\) the smaller layer embeds by fixing \(W_n-W'\) ones and
+\(n-W_n-(n'-W')\) zeros. Since \(n\delta\ge n'\delta\),
+\eqref{johnson:embedding}, monotonicity in distance and
+Section~\ref{johnson:upper} give
+\[
+ \limsup_n\frac1n\ln D(n,W_n,\delta)
+ \le H(\omega)-(1-\tau)H(r)+(1-\tau)R_*(r,\delta).
+\]
+Letting \(\tau\downarrow0,\ r\to\omega\) proves \eqref{johnson:rate}.
+
+At \(\delta=0\) the full layer and the normalized diagonal dual kernel
+give \(D=M\). For \(\delta\ge2\omega(1-\omega)\), approach the critical
+distance from below. The corresponding roots tend to zero, and \(D\ge1\).
+For \(\omega>1/2\) complementation is an isometry, and for \(\omega=0,1\)
+use \(1\le D\le M\).
+
+If \(W_n/n\to1/2\), then \(M=\exp(n\ln2-o(n))\). Denote the full-cube
+optimum by \(D_{\rm bin}\). Equation~\eqref{johnson:embedding} gives
+\(D_{\rm bin}\le(2^n/M)D(n,W_n,\delta)\). A normalized full-cube dual
+kernel is the all-ones kernel plus a positive semidefinite kernel, since
+each normalized Krawtchouk kernel averages outer products of parity
+characters of a fixed weight. Its restriction to the layer has mean at
+least one. Renormalizing gives \(D(n,W_n,\delta)\le D_{\rm bin}\).
+The exponents agree, and the full-cube limit for \(0<\delta<1/2\) is
+given by \cite[Theorem~1.1]{note201}. At \(\delta\ge1/2\) it is zero by
+monotonicity and the left limit at \(1/2\). This treats the middle layer
+without setting \(p=0\) in the Jacobi argument and completes the proof
+of Theorem~\ref{johnson:limit}, subject to the two results below.
+
+\subsection{Evaluating the formula at interior parameters}\label{johnson:evaluation}
+
+The variational formula admits an approximation with explicit error
+bounds that uses no block lengths. Set \(g=\min(h_\omega,R+b_\omega)\)
+and \(V=V_{\omega,R}\). A global modulus of continuity for \(g\) and
+\(V\) is \(C_\omega l^{1/4}\), where \(C_\omega=8(\omega+2/d^2)\).
+In fact, let \(\mu\) be the image of \(\nu_\omega\) under \(x\mapsto1-1/x\).
+This map has derivative at least one, so a disk of radius \(r\) has
+mass at most \(2\sqrt r/d^2\). Integration over level sets gives
+\[
+ \int|z-u|^{-1/4}\,d\mu(u)
+ \le\omega+\tfrac14\int_0^1r^{-5/4}(2\sqrt r/d^2)\,dr
+ =\omega+2/d^2 .
+\]
+If \(|z-z'|=l\), then \(\ln(1+t)\le4t^{1/4}\) bounds the absolute
+difference of the two logarithmic kernels by
+\(4l^{1/4}(|z-u|^{-1/4}+|z'-u|^{-1/4})\). For the first obstacle use
+\(|\ln^+|z|-\ln^+|z'||\le\ln(1+l)\). The translation argument of
+Section~\ref{johnson:obstacles} transfers the modulus to \(V\).
+
+Starting with \(g_0=g\), fix \(0<l_0<1\) and iterate
+\[
+ g_{j+1}(z)=\min\left(g(z),\frac1{2\pi}\int_0^{2\pi}
+                       g_j(z+l_0e^{i\theta})\,d\theta\right).
+\]
+All iterates have the same modulus. Writing \(H=H(\omega)\), we claim
+that for \(|z|\le1,\ B>1,\ J\ge1\),
+\begin{equation}\label{johnson:walk}
+ 0\le g_J(z)-V(z)\le 2 C_\omega l_0^{1/4}
+       +H\left(\frac{H}{\omega\ln B}+\frac{(B+l_0)^2}{Jl_0^2}\right).
+\end{equation}
+The lower bound is the submean inequality. For the upper bound start a
+planar walk \(Z_j\) at \(z\) with steps of length \(l_0\) and independent
+uniform directions. Stop at the first time \(T\) when the distance to
+the contact set \(\{g=V\}\) is at most \(l_0\), the modulus is at least
+\(B\), or \(J\) steps have elapsed. The recursion gives
+\(g_J(z)\le\mathbb E g(Z_T)\). At each continuation the entire step disk
+lies in the harmonic region, so \(\mathbb E V(Z_T)=V(z)\). Near the
+contact set the discrepancy is at most \(2 C_\omega l_0^{1/4}\).
+Everywhere it is at most \(H\). Since \(V(z)\le0\) and
+\(V\ge h_\omega-H\), the probability of exiting the disk of radius
+\(B\) is at most \(H/(\omega\ln B)\). Finally,
+\[
+ l_0^2\mathbb E T=\mathbb E|Z_T|^2-|z|^2\le(B+l_0)^2 .
+\]
+The probability of reaching \(J\) steps is at most \(\mathbb E T/J\),
+which proves \eqref{johnson:walk}.
+
+Choose successively a small step, a large radius and a large number of
+steps. Quadrature at \(K\) equally spaced angles costs at most
+\(C_\omega(2\pi l_0/K)^{1/4}\) in each iteration. The recursion is
+nonexpansive in the uniform norm, so the accumulated angular error is
+at most \(J\) times this bound. A uniform envelope error \(e\) contributes
+at most \(4e/(\pi\rho)\) to \eqref{johnson:poisson}, in addition to the
+outer quadrature error. To evaluate \(b_\omega\), truncate
+\(\ln|z-u|\) from below at \(\ln l\). The error is at most
+\(\int_0^l(2\sqrt r/d^2)\,dr/r=4\sqrt l/d^2\).
+The substitution \(x=d^2+(1-d^2)\sin^2\theta\) removes the density
+singularity, leaving ordinary quadrature for the truncated kernel and
+\(\ln x\). The same modulus and the bounded smooth factors control the
+outer integral in \eqref{johnson:poisson}. Refine a rational grid in
+\(R\) and the error bounds at its points simultaneously. Retaining
+points whose certified slopes lie strictly on opposite sides of the
+target brackets the root to arbitrary accuracy by continuity and strict
+monotonicity.
+
+\subsection{Positive powers in a varying Jacobi basis}\label{johnson:jacobi}
+
+Let \(p,w\) be positive integers and \(Q\) a real polynomial of degree
+\(w\), positive on \([1,\infty)\). For \(0<u<1\) set
+\[
+ v=u(1-u),\qquad A_u(t)=1-u+ut,\qquad
+ s_u(t)=1+v(t+t^{-1}-2),\qquad F_u(t)=A_u(t)^p t^wQ(s_u(t)).
+\]
+The last expression is a polynomial. Assume that for some \(c>0\),
+all \(0<u<1,\ 0<r\le1,\ |\theta|\le\pi\) satisfy
+\begin{equation}\label{johnson:angular}
+ \ln\frac{|F_u(re^{i\theta})|}{F_u(r)}
+ \le -c(1-\cos\theta)\frac{vr}{(v+r)^2}.
+\end{equation}
+It suffices to check \(u\le1/2\). The two choices \(u,1-u\) have the
+same \(s_u\), and \(A_u(r)\ge A_{1-u}(r)\) when \(u\le1/2\). Thus the
+larger normalized squared modulus is the one at \(u\), since
+\[
+ \frac{|A_u(re^{i\theta})|^2}{A_u(r)^2}
+ =1-\frac{2vr(1-\cos\theta)}{A_u(r)^2}.
+\]
+
+\begin{proposition}\label{johnson:positivity}
+Assume \eqref{johnson:angular}. Fix nonnegative integers \(b,\ell\).
+Suppose real polynomials \(S_a\) of degree at most \(\ell\) converge
+coefficientwise to a polynomial \(S\) of degree \(\ell\) that is positive
+on \([1,\infty)\). For all sufficiently large integers \(a\), every
+coefficient in the expansion
+\[
+ Q(s)^a S_a(s)=\sum_{k=0}^{aw+\ell}c_{a,k}J_k^{[ap+b]}(s)
+\]
+is strictly positive.
+\end{proposition}
+
+Taking \(b=\ell=0,\ S_a=1\) gives the result for pure powers. A useful
+way to make a weak circular maximum strict is to mix the logarithmic
+potential with a small positive proportion of the reference factor
+\begin{equation}\label{johnson:reference}
+ H_*(z)=1+\eta_*z,\qquad Q_*(s)=(1+\eta_*)s-\eta_*,
+ \qquad 0<\eta_*<1.
+\end{equation}
+Indeed \(tQ_*(s_u(t))=d_*+(1-2d_*)t+d_*t^2\) with
+\(d_*=(1+\eta_*)v\), so the middle coefficient is at least
+\((1-\eta_*)/2\). In the difference of squared moduli keep just the
+cross term between the constant and linear coefficients, and use
+\(d_*+(1-2d_*)r+d_*r^2\le C(v+r)\). This gives the strict margin in
+\eqref{johnson:angular}. The factor \(A_u^p\) also has its circular
+maximum on the positive ray. The same two-term calculation for \(H_*\)
+gives \eqref{johnson:ordinary}.
+
+\begin{proof}[Proof of Proposition~\ref{johnson:positivity}]
+We start with an exact coefficient identity. For \(\deg f\le W\) and
+an integer \(B\ge0\), write \(f=\sum_k c_kJ_k^{[B]}\). Then
+\begin{equation}\label{johnson:coeff}
+ \frac{c_k}{2k+B+1}=[t^{W-k}](1-t)
+                \int_0^1 A_u(t)^B t^W f(s_u(t))\,du .
+\end{equation}
+Indeed, the Rodrigues formula and the squared norm give
+\[
+ \frac{c_k}{2k+B+1}
+ =\int_0^1s^B J_k^{[B]}(s)f(s)\,ds
+ =\int_0^1s^{B+k}(1-s)^k\frac{f^{(k)}(s)}{k!}\,ds
+ =[t^{W-k}]\int_0^1s^Bt^Wf\big(s+s(1-s)/t\big)\,ds .
+\]
+Split the last integral at \(t\), initially with \(0<t<1\). On \([0,t]\)
+the substitution \(s=tx\) gives a factor \(t^{B+W+1}\), which cannot
+affect the chosen coefficient. On \([t,1]\) set \(s=1-u+ut\).
+The Jacobian gives the factor \(1-t\) in \eqref{johnson:coeff}. Both
+expressions are polynomials in \(t\).
+
+Now put \(W=aw+\ell\). It suffices to prove that for large \(a\),
+simultaneously for every \(0<u<1\) and \(0\le j\le W\),
+\begin{equation}\label{johnson:difference}
+ [t^j](1-t)F_u(t)^a A_u(t)^b t^\ell S_a(s_u(t))>0.
+\end{equation}
+Integrating with \(j=W-k\) then gives the proposition. Suppose instead
+that a nonpositive coefficient occurs along a sequence \(a\to\infty\),
+allowing \(u,j\) to vary. The leading coefficients of \(Q,S_a\) give
+positivity at \(j=0\), so assume \(j>0\).
+
+\paragraph{The saddle point and its scale.}
+Set
+\[
+ L_u(t)=t s_u(t)=v+(1-2v)t+vt^2,\qquad
+ T_u(t)=F_u(t)^a A_u(t)^b L_u(t)^\ell,\qquad \mathcal D=r\partial_r.
+\]
+Twice differentiating \eqref{johnson:angular} at \(\theta=0\) gives
+\(\mathcal D^2\ln F_u(r)\ge cvr/(v+r)^2\).
+The logarithmic second derivatives of \(A_u,L_u\) are nonnegative
+by their nonnegative coefficients. Hence \(\mathcal D\ln T_u(r)\)
+increases strictly from zero to \(W+(ap+b)u\) on \(0<r\le1\).
+There is a unique \(r\) satisfying
+\begin{equation}\label{johnson:saddle}
+ \mathcal D\ln T_u(r)=j .
+\end{equation}
+This radius is bounded above by a constant \(r_*<1\) independent of
+\(a,u,j\). In fact, since \(\mathcal D s_u(r)=-v(1-r^2)/r\),
+\[
+ \begin{aligned}
+ \mathcal D\ln T_u(r)-W
+ &=(ap+b)\frac{ur}{A_u(r)}
+   -\frac{v(1-r^2)}r
+    \left(a\frac{Q'(s_u(r))}{Q(s_u(r))}+\frac{\ell}{s_u(r)}\right)\\
+ &\ge au\left(pr-C(1-r^2)/r\right),
+ \qquad C=\sup_{s\ge1}|Q'(s)/Q(s)|+\ell .
+ \end{aligned}
+\]
+Here \(A_u(r)\le1,\ v\le u,\ s_u(r)\ge1,\ \ell\le a\ell\).
+The lower bound is positive for \(r\) sufficiently close to \(1\),
+whereas \(j\le W\).
+
+Write
+\[
+ \lambda=v/r,\qquad E=\lambda/(1+\lambda)^2,\qquad X=ur/A_u(r).
+\]
+Since \(A_u(r)\ge\max(v,r)\), we have
+\(X(1-X)=vr/A_u(r)^2\le4E\). On a fixed small interval
+\(|\theta|\le\theta_0\) we claim that
+\begin{equation}\label{johnson:angular-derivatives}
+ |\partial_\theta^m\ln F_u(re^{i\theta})|\le C E
+ \qquad(m=2,3),
+\end{equation}
+and likewise for \(A_u,L_u\). The constants may depend on the fixed
+polynomials. For \(A_u\) the ratio to its radial value is
+\(1-X+Xe^{i\theta}\), whose second and third logarithmic derivatives are
+\(O(X(1-X))\). For the other factor, compactify \(\lambda\) by using
+\(\lambda/(1+\lambda)\) in
+\[
+ (1+\lambda)^{-w}Q\big(1+\lambda e^{-i\theta}(1-re^{i\theta})^2\big).
+\]
+At zero angle this has a uniform positive lower bound since
+\(r\le r_*<1\) and the leading coefficient is positive. Hence a logarithm
+exists on a fixed small angular interval. As \(\lambda\to0\) its second
+and third angular derivatives are \(O(\lambda)\). As \(\lambda\to\infty\),
+use \(r\le1/(4\lambda)\). The expression tends to a positive constant
+times \(e^{-iw\theta}\), so the corresponding logarithmic derivatives
+are \(O(1/\lambda+r)\). These bounds follow from smoothness in the
+compactified variables. Taking \(Q(s)=s\) gives the assertion for \(L_u\).
+In particular,
+\begin{equation}\label{johnson:variance}
+ \sigma^2=\mathcal D^2\ln T_u(r)\asymp aE .
+\end{equation}
+
+\paragraph{The regime \(aE\to\infty\).}
+Divide the Cauchy integral for \eqref{johnson:difference} by
+\(T_u(r)r^{-j}\). On the small angular interval its integrand is
+\[
+ \frac{T_u(re^{i\theta})}{T_u(r)}e^{-ij\theta}
+ (1-re^{i\theta})\frac{S_a(s_u(re^{i\theta}))}{s_u(re^{i\theta})^\ell}.
+\]
+At angle zero the last two factors have product bounded uniformly
+away from zero. Their first angular derivative is uniformly bounded
+on the small interval by the same compactification. On the full circle
+we can avoid dividing by \(s_u^\ell\) by using
+\[
+ |S_a(s_u(re^{i\theta}))|\le C(1+\lambda)^\ell\le C' s_u(r)^\ell .
+\]
+Equation~\eqref{johnson:angular} therefore bounds the integrand by
+\(C\exp[-caE(1-\cos\theta)]\) in modulus. By
+\eqref{johnson:saddle}--\eqref{johnson:variance}, the logarithm of
+the product of the first two factors is
+\(-\sigma^2\theta^2/2+O(aE|\theta|^3)\).
+Setting \(x=\sigma\theta\) and applying dominated convergence gives
+the normalized coefficient
+\[
+ \frac{(1-r)S_a(s_u(r))/s_u(r)^\ell+o(1)}{\sqrt{2\pi}\,\sigma}>0.
+\]
+Thus any counterexample sequence has a subsequence with \(aE\) bounded.
+Only the two ends of the range of \(\lambda\) remain.
+
+\paragraph{The regime \(\lambda\to\infty,\ a/\lambda=O(1)\).}
+We have \(X=u^2/(\lambda+u^2)\le u^2/\lambda\). In the expansion at
+infinity the first logarithmic derivative of \(Q(s_u)\) cancels that
+of \(t^w\) to leading order, giving
+\(\mathcal D\ln F_u(r)=O(1/\lambda)\). The same bound holds for
+\(A_u,L_u\), so \eqref{johnson:saddle} gives \(j=O(1)\).
+Take \(j\) fixed along a subsequence. Substitute \(t=vz\) and remove
+positive real factors. The base polynomial becomes
+\[
+ Q_u(z)=(1+u^2 z)^p z^w Q\big(1+(1-vz)^2/z\big).
+\]
+Its constant term is the leading coefficient of \(Q\), and all its
+coefficients are uniformly bounded for \(0\le u\le1\).
+Putting \(r=v|z|\) in \eqref{johnson:angular} and letting \(|z|\downarrow0\)
+gives \(Q_u'(0)/Q_u(0)\ge c\). The remaining factor
+\[
+ B_{a,u}(z)=(1-vz)(1+u^2z)^b z^\ell S_a\big(1+(1-vz)^2/z\big)
+\]
+has uniformly bounded coefficients and a uniformly positive constant
+term. After division by \(Q_u(0)^a\), the coefficient of \(z^j\) is
+\[
+ B_{a,u}(0)\binom aj\big(Q_u'(0)/Q_u(0)\big)^j+O(a^{j-1})>0 .
+\]
+
+\paragraph{The regime \(\lambda\to0,\ a\lambda=O(1)\).}
+Now \(v=r\lambda\to0\), so \(u\) can accumulate only at zero or one.
+If \(u\to1\), then \(X\to1\) and
+\(\mathcal D\ln F_u(r)\to w+p\), contradicting \(j\le W\).
+Thus \(u\to0,\ au=O(1)\). Since \(\mathcal D\ln F_u(r)=w+O(\lambda)\),
+equation~\eqref{johnson:saddle} gives \(k=W-j=O(1)\). Pass to a
+subsequence with \(k\ge0\) fixed and \(au\to\tau\in[0,\infty)\).
+
+Let \(\alpha=Q'(1)/Q(1)\). First let \(u\downarrow0\) with
+\(r=v/\lambda\) in \eqref{johnson:angular} to obtain the angular
+inequality for \(Q(1+\lambda e^{-i\theta})\). Then let
+\(\lambda\downarrow0\) to obtain \(\alpha\ge c>0\).
+Dividing \eqref{johnson:difference} by \(Q(1)^a\) gives the Laurent
+coefficient
+\begin{equation}\label{johnson:laurent}
+ [t^{-k}](1-t)A_u(t)^{ap+b}
+ \left(\frac{Q(s_u(t))}{Q(1)}\right)^a S_a(s_u(t)).
+\end{equation}
+For \(\tau>0\) the Laurent polynomial converges uniformly on the unit
+circle to
+\[
+ (1-t)S(1)e^{-\tau(p+2\alpha)}
+ \exp\big(\tau(p+\alpha)t+\tau\alpha/t\big).
+\]
+Set \(x=2\tau\sqrt{\alpha(p+\alpha)}\) and
+\(q=\sqrt{\alpha/(p+\alpha)}<1\). Dividing the limiting coefficient
+by \(S(1)e^{-\tau(p+2\alpha)}q^k>0\) leaves
+\(I_k(x)-qI_{k+1}(x)>0\), where
+\[
+ I_k(x)=\sum_{m\ge0}\frac{(x/2)^{2m+k}}{m!(m+k)!}
+ =\frac{(x/2)^k}{\sqrt\pi\,\Gamma(k+1/2)}
+    \int_{-1}^1 e^{xy}(1-y^2)^{k-1/2}\,dy .
+\]
+The integral follows by expanding the exponential and using the beta
+integral. The series gives \(I_{k+1}=I_k'-kI_k/x\), so
+\(I_{k+1}/I_k\) is the mean of \(y\) under the positive weight in the
+integral, strictly less than one.
+
+For \(\tau=0\), put \(t=auz,\ |z|=1\). Then
+\(a(s_u(t)-1)\to1/z\) and \(A_u(t)^{ap+b}\to1\) uniformly.
+After division by \((au)^k\), the coefficient in \eqref{johnson:laurent}
+tends to
+\[
+ [z^{-k}]S(1)e^{\alpha/z}=S(1)\alpha^k/k!>0 .
+\]
+This rules out the last possible counterexample and proves
+\eqref{johnson:difference}.
+\end{proof}
+
+\subsection{Polynomial approximation in both coordinates}
+\label{johnson:approximation-section}
+
+Fix positive integers \(p,w\), set \(N=p+2w,\ d=p/N\), and use
+\(B_w\) from \eqref{johnson:scaled}. Its measure on \([d^2,1]\) has
+density \(N\sqrt{(x-d^2)/(1-x)}/(2\pi x)\) and total mass \(w\).
+Throughout this subsection we use the scaled obstacles
+\[
+ b(z)=B_w(1/(1-z))+w\ln|1-z|=N b_{w/N}(z),\qquad
+ h(z)=w\ln^+|z|.
+\]
+Thus \(b(1)=0\). For \(L>0\) let \(V\) be the largest subharmonic
+minorant of \(\min(h,L+b)\), and put
+\(\sigma=\lim_{x\uparrow0}V(e^x)/x\).
+For \(0<L\le\Lambda(w)\) these are \(N V_{w/N,L/N}\) and
+\(N s_{w/N}(L/N)\). For higher levels \(V=h\).
+
+\begin{lemma}\label{johnson:approximation}
+For every \(\epsilon>0\) there is an integer \(m\ge1\) and a real
+polynomial \(H\) of degree \(mw\), strictly positive on \([0,\infty)\),
+with the following properties. It satisfies \eqref{johnson:ordinary}
+for some \(\kappa>0\), and \(Q(s)=s^{mw}H(1-1/s)\) is positive on
+\([1,\infty)\) and satisfies \eqref{johnson:angular} for parameters
+\(mp,mw\). Moreover,
+\begin{equation}\label{johnson:target}
+ \left|\frac1m\ln\frac{H(0)}{H(1)}-V(0)\right|<\epsilon,\qquad
+ \left|\frac{H'(1)}{mH(1)}-\sigma\right|<\epsilon .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first move the supports of the two obstacles away from the points
+where values and derivatives will be evaluated. An angular comparison
+for the resulting envelope will allow us to replace its measure by
+finitely many zeros.
+
+\paragraph{Moving the two obstacles.}
+For \(0<\rho,\eta<1\) let
+\[
+ h_\rho(z)=w\ln^+|\rho z|,\qquad b_\eta(z)=b(1-\eta+\eta z),
+\]
+and let \(U\) be the largest subharmonic minorant of
+\(\min(h_\rho,L+b_\eta)\). As \(\rho,\eta\uparrow1\) the obstacles
+converge uniformly, using the coordinate at infinity after subtraction
+of \(w\ln|z|\). Hence \(U\to V\) uniformly. By the envelope argument in
+Section~\ref{johnson:obstacles}, \(U\) is continuous and harmonic off
+the contact set and wherever it touches a harmonic obstacle.
+Its Riesz measure is therefore supported on the circle \(|z|=1/\rho\)
+and a compact interval strictly on the negative real axis.
+The growth \(U=w\ln|z|+O(1)\) follows by comparison with a constant
+translate of \(h_\rho\) from below. Consequently the measure has mass
+\(w\) and \(U\) is its logarithmic potential plus a constant. Indeed the
+circle mean gives the total mass, and subtracting the potential leaves
+a bounded entire harmonic function. These assertions hold for \(V\)
+as well, allowing the real interval to end at zero. Both \(U\) and \(V\)
+are invariant under conjugation and nonincreasing with angle on each
+upper semicircle, by the reflection argument already given.
+
+In the \(s\)-coordinate put \(U_s(s)=w\ln|s|+U(1-1/s)\), extended at
+zero. Its two obstacles become
+\[
+ H_\rho(s)=w\max(\ln|s|,\ln\rho+\ln|s-1|),\qquad
+ L+B_\eta(s),\qquad B_\eta(s)=w\ln\eta+B_w(s/\eta).
+\]
+The Riesz support in this coordinate is compact and disjoint from
+\([1,\infty]\). For every \(0<u<1\) we will show that
+\begin{equation}\label{johnson:pullback}
+ \mathcal U(t)=p\ln|A_u(t)|+w\ln|t|+U_s(s_u(t))
+\end{equation}
+has its maximum on each circle at the positive real point. The zero
+of \(A_u\) is negative, and at \(t=0\) the term \(w\ln|t|\) cancels
+the growth at infinity.
+
+\paragraph{Comparison of the pulled-back obstacles.}
+For \(0\le\theta\le\phi\le\pi\) with \(\theta+\phi\le\pi\), we claim
+that each obstacle in \eqref{johnson:pullback} takes at least as large
+a value at angle \(\theta\) as at angle \(\phi\) on the same circle.
+For the first obstacle it suffices to compare \(H_\rho\).
+Write \(C=v(r+r^{-1}),\ x=\cos\theta,\ y=\cos\phi\), so that
+\(x\ge0,\ -x\le y\le x\). Then
+\[
+ \begin{aligned}
+ |s_u(re^{i\theta})|^2
+   &=(1-2v+Cx)^2+(C^2-4v^2)(1-x^2),\\
+ |s_u(re^{i\phi})-1|&=C-2vy .
+ \end{aligned}
+\]
+The first expression is nondecreasing in \(x\in[-1,1]\) because
+\(C\ge2v,\ v\le1/4\). Subtracting \((C+2vx)^2\) from it gives
+\((1-4v)(1+2Cx)\ge0\) for \(x\ge0\). Thus the modulus of \(s_u\)
+at the smaller angle dominates both \(|s_u|\) and \(\rho|s_u-1|\)
+at the larger angle.
+
+The second obstacle is in fact nonincreasing on the entire upper
+semicircle. For \(|t|<1,\ \Im t>0\), the point \(s=s_u(t)\) lies in
+the lower half-plane. The negative angular derivative of the obstacle
+is the harmonic function
+\[
+ Y(t)=\Im\left(\frac{pu t}{A_u(t)}+w+v(t-t^{-1})B_\eta'(s)\right),
+ \qquad B_\eta'(s)=\frac{-p+N\sqrt{(s-\eta d^2)/(s-\eta)}}{2s}.
+\]
+On the positive diameter \(Y=0\). On the negative diameter
+\(v(t-t^{-1})>0\), and the lower boundary value of \(B_\eta'\) has
+nonnegative imaginary part since it is the Cauchy transform of a
+positive measure. On the upper unit semicircle \(s\ge0\) is real,
+\(|A_u(t)|^2=s\), and at regular points
+\[
+ Y(e^{i\theta})=2v\sin\theta
+       \left(\frac p{2s}+\Re B_\eta'(s)\right)\ge0 .
+\]
+The square root has positive real boundary value off the cut and
+purely imaginary boundary value on it.
+
+We check the boundary lower limits at the exceptional points. The
+expansion at infinity gives \(Y(t)\to0\) as \(t\to0\). At \(s=0\)
+the singularity of \(B_\eta'\) is removable and
+\(\Im(ut/A_u(t))=v\Im t/|A_u(t)|^2\ge0\).
+At \(s=\eta d^2\) the derivative has a finite boundary value. At
+\(s=\eta\) its singular term is a positive multiple of
+\((s-\eta)^{-1/2}\), with both real and imaginary parts nonnegative
+on approach from below. The factor \(v(t-t^{-1})\) tends to a positive
+real number at a preimage in the open negative diameter and to a positive
+imaginary number at a preimage on the open upper semicircle.
+Replacing that factor in the singular term by its limit costs
+\(O(|s-\eta|^{1/2})\) in either case. The regular terms have the boundary
+values given by the semicircle formula or by reality on the diameter.
+At a preimage \(t=-1\) we have \(s-\eta=v(t+1)^2/t\), whence
+\[
+ \frac{v(t-t^{-1})}{\sqrt{s-\eta}}\longrightarrow 2i\sqrt v
+\]
+from the upper half of the disk. Thus every boundary lower limit is
+nonnegative, and the minimum principle gives \(Y\ge0\). For \(r>1\)
+use \(s_u(t)=s_{1-u}(1/t)\), \(A_u(t)=t A_{1-u}(1/t)\) and conjugation
+symmetry.
+
+\paragraph{Comparison for the envelope after pullback.}
+Let \(P(t)=w\ln|t|+U_s(s_u(t))\), with the continuous extension at zero.
+It is the largest subharmonic minorant of the two pulled-back obstacles
+with \(p\ln|A_u|\) omitted. Indeed, if \(W(t)\) is any such minorant, then
+\[
+ s\longmapsto\max_{s_u(t)=s}\{W(t)-w\ln|t|\}
+\]
+is subharmonic off the branch values and locally bounded above at those
+values. Its subharmonic extension agrees with the displayed maximum
+by upper semicontinuity and the submean inequality. It is bounded above
+by \(U_s(s)\), proving maximality of \(P\). The corresponding statement
+for the change from \(z\) to \(s\) follows directly by substitution and
+removal of the bounded singularities.
+
+First compare \(\mathcal U\) with its reflection in the imaginary axis
+on the right half-plane. There \(p\ln|A_u|\) is harmonic. Take the
+maximum of \(\mathcal U\) and its reflection on that half-plane, subtract
+\(p\ln|A_u|\) there, and paste the result to \(P\) elsewhere. The obstacle
+comparison permits this operation, so maximality gives the desired
+inequality on the right. Next fix \(0<\psi<\pi/2\) and reflect about
+\(\arg t=\psi\) in the sector
+\[
+ \psi-\pi/2<\arg t<\psi .
+\]
+On the lower edge the required comparison follows from the right
+half-plane inequality and conjugation symmetry. On the upper edge the
+two values agree. The absolute angle of a point in this sector and its
+reflected angle obey the hypotheses of the obstacle comparison. The
+same pasting argument therefore applies. In particular, reflecting the
+positive ray to angle \(2\psi\) proves the circular maximum assertion
+in \eqref{johnson:pullback}, including the endpoints by continuity
+away from the zero of \(A_u\). It also gives angular monotonicity in
+the first quadrant.
+
+\paragraph{Convergence to the left slope.}
+Put \(\zeta=\rho z,\ \widetilde U(\zeta)=U(\zeta/\rho)\), and
+\[
+ D(\zeta)=b(1-\eta+\eta\zeta/\rho)-b(1-\eta+\eta/\rho).
+\]
+This is a potential of mass \(w\) on the negative real axis with
+\(D(1)=0\). The triangle inequality for each negative root gives
+\(D\le h\). The difference \(h-D\) is uniformly bounded, and the second
+obstacle is \(D+L+o(1)\). Thus for \(\rho,\eta\) sufficiently close to
+one, a fixed \(0<\gamma<1\) gives
+\[
+ (1-\gamma)D+\gamma h\le\widetilde U\le h .
+\]
+The same comparison holds at \(\rho=\eta=1\). The functions \(D\)
+are uniformly smooth near one and \(D(e^x)\) is convex. Write
+\(\lambda=(1-\gamma)D'(1)+\gamma w/2\). Then
+\(\gamma w/2\le\lambda\le w-\gamma w/2\), and on a fixed small square
+\(|x|,|y|\le a_0\) we have
+\[
+ \widetilde U(e^{x+iy})\ge\lambda x+(\gamma w/2)|x|-K y^2 .
+\]
+Choose \(a_0\) small enough that \(9Ka_0\le\gamma w/2\) and the second
+obstacle lies strictly above the first throughout the square. As in
+Section~\ref{johnson:boundary}, the subharmonic function
+\[
+ \lambda x+8Kx^2-8K(|y|-a_0/2)_+^2
+\]
+lies below the first obstacle and is bounded by \(\widetilde U\) on
+the boundary. Pasting the maximum gives
+\(\widetilde U(e^{iy})=0\) for \(|y|\le a_0/2\). On both half-disks
+the logarithmic-coordinate function is harmonic and admits odd
+reflection across the diameter. Since \(\widetilde U\to V\) uniformly
+here, the reflected functions on the left and their first derivatives
+converge uniformly on smaller disks. Hence \(U(1)\to0\) and
+\[
+ \left.\frac d{dx}U(e^x)\right|_{x=0}
+ =\left.\frac d{dx}\widetilde U(e^x)\right|_{x=\ln\rho}
+ \longrightarrow\sigma .
+\]
+The evaluation point \(\ln\rho<0\) selects the left derivative.
+
+\paragraph{Removing a short arc.}
+Fix \(\rho,\eta<1\) sufficiently close to one. Introduce a small rational
+proportion \(\xi>0\) of the reference potential by considering
+\[
+ (1-\xi)U(z)+\xi w\ln|1+\eta_*z|,\qquad 0<\eta_*<1 .
+\]
+The calculation following \eqref{johnson:reference} and the preceding
+circular comparisons give strict angular margins in both coordinates.
+In \eqref{johnson:pullback} split \(p\ln|A_u|\) between the two potentials
+in the same proportions.
+
+Before discretizing, we move the measure on \(|z|=1/\rho\) away from
+the positive ray. The harmonic reflections on the two sides of the
+circle give a smooth even density on a small arc about that ray.
+In the angular parameter the density is the outer minus the inner
+logarithmic radial derivative, divided by \(2\pi\). It is nonincreasing
+at small positive angles. Indeed, the value on the arc is zero, and
+angular monotonicity of \(U\) makes the outer derivative nonincreasing
+and the inner derivative nondecreasing. Remove the measure on a shorter
+symmetric central arc, then rescale the remaining measure to mass \(w\)
+and the additive constant by the same factor. Call the resulting
+potential \(U^\circ\). The removed potential has its circular minimum
+on the positive ray. To see this, write its even decreasing density as
+a positive superposition of indicators of centered intervals and use
+that \(\ln|r-e^{i\theta}/\rho|\) is even and nondecreasing on \([0,\pi]\).
+Thus the removal preserves the circular maximum in the \(z\)-coordinate.
+
+We check that the change in the other angular inequality is uniformly
+small. For \(f=U_s^\circ-U_s\) we have \(f=o(1)\) on the whole sphere
+and \(\|f\|_{C^2}=o(1)\) in a fixed neighborhood of \([1,\infty]\),
+using the coordinates \(s\) and \(1/s\). In fact the original support,
+with \(\rho,\eta\) now fixed, stays away from this ray. The kernel
+of the removed measure is smooth there with bounded derivatives.
+Uniform convergence elsewhere follows from bounded density on the
+short arc, since the integral of the negative part of the logarithmic
+kernel over an arc of length \(l\) is uniformly \(O(l(1+|\ln l|))\).
+At infinity the logarithmic growth cancels by equality of masses.
+We obtain
+\begin{equation}\label{johnson:perturbation}
+ f(s_u(re^{i\theta}))-f(s_u(r))
+ \le o(1)\frac{vr}{(v+r)^2}(1-\cos\theta),\qquad 0<r\le1 .
+\end{equation}
+For the uniformity near the endpoints, put \(C=v(r+r^{-1})\),
+\(s_0=s_u(r)\) and \(s=s_u(re^{i\theta})\). Then
+\(C/(1+C)^2\asymp vr/(v+r)^2\) and
+\[
+ \Re(s-s_0)=-C(1-\cos\theta),\qquad |\Im s|\le C|\sin\theta| .
+\]
+For bounded \(C\) and points near the ray, symmetry makes the first
+derivative in the imaginary direction vanish on the ray. Taylor's
+formula gives \eqref{johnson:perturbation}. If \(s\) leaves the
+neighborhood, \(C(1-\cos\theta)\) is bounded below by a positive
+constant and uniform convergence suffices. For large \(C\) we have
+\(|s|,s_0\asymp C\). The identity
+\[
+ \frac1s-\frac1{s_0}=-\frac{s-s_0}{s_0^2}
+                   +\frac{(s-s_0)^2}{s s_0^2}
+\]
+bounds the real difference by \(O((1-\cos\theta)/C)\) and the
+imaginary part by \(O(|\sin\theta|/C)\). The same Taylor estimate
+in the coordinate at infinity proves \eqref{johnson:perturbation}.
+A sufficiently short arc therefore leaves part of the strict margin
+from the reference potential. With \(\rho<1\) fixed, removal also
+changes the values and derivative in \eqref{johnson:target} by
+arbitrarily little.
+
+\paragraph{Discretization.}
+Approximate the measure of \(U^\circ\) weakly by equal-weight atoms on
+its support, invariant under conjugation. Choose \(m\) a sufficiently
+large common multiple so that the nonreference part has
+\(m(1-\xi)w\) atoms of mass \(1/m\) in the normalized potential, with
+conjugate pairs whenever needed. Use the factor
+\((1+\eta_*z)^{m\xi w}\) for the reference part. The remaining support
+avoids the nonnegative ray in the \(z\)-coordinate and \([1,\infty]\)
+in the \(s\)-coordinate. Thus in fixed neighborhoods of the respective
+rays the potentials converge in \(C^2\), up to additive constants.
+On the remaining compact sets they approximate the limiting potential
+uniformly from above in the sense of a uniform upper error \(o(1)\).
+Indeed truncate the logarithmic kernel from below, apply weak convergence,
+and then remove the truncation using continuity of the limiting potential
+and Dini's theorem.
+
+The proof of \eqref{johnson:perturbation} still applies, since away from
+the ray it uses only an upper bound and convergence on the ray.
+In the \(z\)-coordinate, the same second-order estimate in \(z\) for
+\(r\le1\) and \(1/z\) for \(r\ge1\) bounds the angular error by
+\(o(1)r(1-\cos\theta)/(1+r)^2\). The product of the linear factors
+therefore retains strict margins in both coordinates. Choose its overall
+sign so that \(H(0)>0\). It has no nonnegative real roots, is positive
+on that ray, and has positive leading coefficient. The leading coefficient
+of \(Q\) is \(H(1)>0\). Taking in order the displacements of the obstacles,
+the mixing proportion and the arc length sufficiently small, and finally
+\(m\) sufficiently large, gives \eqref{johnson:target}.
+\end{proof}
+
+\subsection{The finite Jacobi basis and the limiting potential}
+\label{johnson:finite-potential}
+
+We record a direct check that the scaled potential just used has the
+normalization of the finite spectral basis. Retain \(p,w>0\) and
+\(b=N b_{w/N}\), \(N=p+2w\). By \eqref{johnson:normalization},
+\(b(0)=-\Lambda(w)\). On \([d^2,1]\) both \(w\ln|s|\) and \(w\ln|s-1|\)
+are nonpositive, whereas \(G_w\ge0\). At infinity the difference between
+\(G_w\) and either function tends to \(\Lambda(w)>0\).
+The minimum principle therefore also gives \(h\le\Lambda(w)+b\).
+
+Let \(a\to\infty\) and suppose nonnegative integers \(P_a,W_a\) satisfy
+\(P_a/a\to p,\ W_a/a\to w\). Uniformly on every fixed compact set,
+\begin{equation}\label{johnson:basis-estimate}
+ \frac1a\ln\max_{0\le k\le W_a}
+ \left|(1-z)^{W_a}J_k^{[P_a]}(1/(1-z))\right|
+ \le\Lambda(w)+b(z)+o(1).
+\end{equation}
+To prove this, take any sequence with \(k/a\to q\). The \(k\) zeros
+of \(J_k^{[P_a]}\) lie in \((0,1)\), and its leading coefficient is
+\(\binom{P_a+2k}{k}\), with logarithm divided by \(a\) tending to
+\(\Lambda(q)\). Assign mass \(1/a\) to each zero and take a weak
+subsequential limit with Cauchy transform \(C\). Off \([0,1]\), the
+normalized logarithmic derivatives and their derivatives converge
+locally uniformly. The shifted Jacobi equation
+\[
+ s(1-s)J''+[P_a+1-(P_a+2)s]J'+k(k+P_a+1)J=0
+\]
+then implies
+\[
+ s(1-s)C^2+p(1-s)C+q(q+p)=0,\qquad C(s)\sim q/s
+ \quad(s\to\infty).
+\]
+For \(q=0\) the limiting measure is zero. Otherwise the specified root
+is exactly \(B_q'\) in \eqref{johnson:scaled}, proving uniqueness of the
+weak limit. The resulting upper bound in the \(s\)-coordinate is
+\(G_q\le G_w\). Truncating the logarithm from below permits evaluation
+points that approach the cut as \(a\) varies.
+
+To include \(z=1\), write the contribution of the factors beyond the
+leading coefficient as
+\[
+ \frac{W_a-k}{a}\ln|1-z|
+ +\frac1a\sum_{x:\,J_k^{[P_a]}(x)=0}\ln|1-(1-z)x|.
+\]
+As \(z\to1\) the first term is nonpositive and the second tends uniformly
+to zero. Elsewhere the preceding potential bound applies. Compactness
+now yields \eqref{johnson:basis-estimate} uniformly in \(k\).
+Near infinity subtract \((W_a/a)\ln|z|\) on the left and \(w\ln|z|\)
+from \(b\) on the right, using the factors \(1/z-1\) and
+\(x+(1-x)/z\) to get the same uniform upper bound.
+
+In particular, for \(n/a\to N,\ W_a=\lfloor nw/N\rfloor,\ P_a=n-2W_a\)
+we have \(a^{-1}\ln\binom n{W_a}\to\Lambda(w)\). If the dual objective
+is at most \(e^{aL}\), \eqref{johnson:basis-estimate} bounds the
+normalized logarithm of the distance polynomial by \(L+b+o(1)\).
+The real scaling \(a=W_a/w\) makes the degree bound exactly \(aw\),
+so comparison with the whole-plane envelope uses the same logarithmic
+growth at infinity.
+
+\subsection{A certified interval at weight fraction one third}
+\label{johnson:numerical}
+
+We prove \eqref{johnson:interval} using two comparison functions.
+Here \(p=w=1,\ N=3,\ \Lambda=3\ln3-2\ln2\). Write \(h(z)=\ln^+|z|\),
+\(b=3b_{1/3}\), and let \(V_L\) be the largest subharmonic minorant of
+\(\min(h,L+b)\). Denote the left slope of \(V_L(e^x)\) at \(x=0\)
+by \(s(L)\). With \(L=3R\) we have \(s(L)=3s_{1/3}(R)\), so
+\(s(L_*)=3/8\) and the desired exponent is \(L_* /(3\ln2)\).
+
+It suffices to check the first obstacle on the unit circle and the
+second on \([-8,0]\), where \eqref{johnson:cut} gives
+\[
+ b(1-1/s)=-\Lambda-\tfrac32\ln s,\qquad 1/9\le s\le1 .
+\]
+Indeed, the obstacles are harmonic off the respective sets, and
+comparison extends by the maximum principle for candidates with the
+same logarithmic growth at infinity. We use \(V_L(1)=0\) and the
+monotonicity of \(s(L)\) proved in Section~\ref{johnson:obstacles}.
+
+\paragraph{Two measures and their potential.}
+Fix the rational numbers
+\[
+ \begin{gathered}
+ A=1.56559496993138032988360690644,\qquad
+ a=0.1639705736934295799409161884,\\
+ c=(1+a)/2,\qquad d=(1-a)/2 .
+ \end{gathered}
+\]
+In this calculation \(c,d\) are the center and half-length of the
+interval \([a,1]\). On \([C-D,C+D]\) write
+\(d\omega_{C,D}(y)=dy/(\pi\sqrt{D^2-(y-C)^2})\).
+Using Chebyshev polynomials \(T_j\) of the first kind, take
+\[
+ \begin{aligned}
+ d\mu(y)&=f(y/A)\,d\omega_{0,A}(y),&
+ f(u)&=\sum_{k=0}^{n} f_kT_{2k}(u),& f(1)&=0,\\
+ d\nu(t)&=g((t-c)/d)\,d\omega_{c,d}(t),&
+ g(u)&=\sum_{k=0}^{l} g_kT_k(u),& g(-1)&=0 .
+ \end{aligned}
+\]
+Here \(n,l\) are truncation orders. Below we construct nonnegative
+densities with \(f_0+g_0=1,\ 0<f_0<0.3\). Set
+\[
+ \begin{aligned}
+ U(z)&=C_0+\int\ln|(1-iy)z-(1+iy)|\,d\mu(y)
+                 +\int\ln|tz+1-t|\,d\nu(t),\\
+ C_0&=-\int\ln|2y|\,d\mu(y).
+ \end{aligned}
+\]
+The potential is continuous and subharmonic, with \(U(1)=0\) and
+\(U(z)=\ln|z|+O(1)\) at infinity. Its Riesz measure is supported on the arc
+\(z(x)=(1+ix)/(1-ix),\ |x|\le A\), and the segment \(1-1/s,\ a\le s\le1\).
+The measure of a disk of radius \(r\) is \(O(\sqrt r)\), which gives
+continuity even at the endpoints. The potential is harmonic off the
+union of the arc and segment. Put \(L=\Lambda+U(0)\)
+and form the two traces
+\[
+ \begin{aligned}
+ F(x)&=U(z(x))\\
+ &=C_0+\int\ln|2(x-y)|\,d\mu(y)
+       +\int\ln|1+i(2t-1)x|\,d\nu(t)-\tfrac12\ln(1+x^2),\\
+ J(s)&=U(1-1/s)-L+\Lambda+\tfrac32\ln s\\
+ &=C_0-L+\Lambda+\int\ln|s-t|\,d\nu(t)
+       +\int\ln|1+i(2s-1)y|\,d\mu(y)+\tfrac12\ln s .
+ \end{aligned}
+\]
+We have \(F(0)=J(1)=0\). The estimates to be proved are
+\begin{equation}\label{johnson:traces}
+ \begin{aligned}
+ |F(x)|&\le D_f(x/A)^2 &&(|x|\le A),\\
+ F(x)&\le3D_f &&(A<|x|\le\infty),\\
+ |J(s)|&\le2D_g &&(a\le s\le1),\\
+ J(s)&\le3D_g &&(1/9\le s<a),
+ \end{aligned}
+ \qquad
+ \begin{aligned}
+ D_f&<3.5\cdot10^{-23},\\
+ D_g&<1.7\cdot10^{-27}.
+ \end{aligned}
+\end{equation}
+
+\paragraph{From the traces to a two-sided comparison.}
+Let \(\eta=10^{-21}\), \(P(z)=\ln|(3+z)/4|\), and define
+\[
+ W_\pm=(1\pm\eta)U\mp\eta P,\qquad
+ L_\pm=(1\pm\eta)L\mp3\eta .
+\]
+The computed \(L\) satisfies \(0<L_+<L_-<\Lambda\). On the unit circle,
+\[
+ -P(z(x))=\tfrac12\ln\frac{1+x^2}{1+x^2/4}
+ \ge\frac{3x^2}{8(1+x^2)}
+ \ge\tfrac14\min\{(x/A)^2,1\},
+\]
+using \(A^2>2\). On \([-8,0]\), \(P-b\le\ln(5/4)+\Lambda<5/2\) and
+\[
+ W_\pm-(L_\pm+b)=(1\pm\eta)J\pm\eta(3+b-P).
+\]
+Since \(3(1+\eta)D_f<\eta/4\) and \(3(1+\eta)D_g<\eta/2\),
+\eqref{johnson:traces} shows that \(W_-\le0\) on the entire circle
+and \(W_-\le L_-+b\) on all of \([-8,0]\). Subharmonicity and the
+maximum principle give \(W_-\le V_{L_-}\).
+
+On the other hand, \(W_+\ge0\) on the supporting arc and
+\(W_+\ge L_++b\) on the supporting segment. The logarithmic singularity
+of \(P\) at \(-3\) corresponds to \(s=1/4\), inside that segment, where
+\(W_+\to+\infty\). Thus \(V_{L_+}-W_+\) is subharmonic off the two
+supports, has nonpositive boundary upper limits, and has a removable
+singularity at infinity. It follows that \(V_{L_+}\le W_+\).
+This comparison requires no prior determination of the contact set
+of the true envelope.
+
+Write \(\sigma=U'(1-)\). All four functions in the comparisons vanish
+at \(1\). Dividing by \(\ln r<0\) and passing to \(r\uparrow1\) reverses
+the inequalities. The slope calculation below yields
+\begin{equation}\label{johnson:comparison}
+ s(L_-)\le(1-\eta)\sigma+\eta/4<3/8
+       <(1+\eta)\sigma-\eta/4\le s(L_+).
+\end{equation}
+Consequently \(L_+<L_*<L_-\).
+
+\paragraph{Control of the traces by cosine coefficients.}
+For \(I=[C-D,C+D]\) and \(\zeta\notin I\) define
+\[
+ S_I(\zeta)=(\zeta-C)\sqrt{1-D^2/(\zeta-C)^2},\qquad
+ \lambda_I(\zeta)=\frac{D}{\zeta-C+S_I(\zeta)},\qquad
+ B_{I,\zeta}(x)=\Re\frac{S_I(\zeta)}{\zeta-x}.
+\]
+The square root tends to \(1\) at infinity. Set
+\(\lambda_I(\infty)=0,\ B_{I,\infty}=1\). Subscripts \(f,g\) stand
+for the intervals \([-A,A]\) and \([a,1]\). Put
+\[
+ \begin{aligned}
+ p(t)&=i/(2t-1),\qquad q(y)=1/2+i/(2y),\\
+ H_f(x)&=B_{f,i}(x)-\int B_{f,p(t)}(x)\,d\nu(t),\\
+ H_g(s)&=\tfrac32-\tfrac12 B_{g,0}(s)-\int B_{g,q(y)}(s)\,d\mu(y).
+ \end{aligned}
+\]
+At a zero denominator in \(p,q\) use the value at infinity. By the
+geometric series the Chebyshev coefficients of \(B_{I,\zeta}\) on \(I\)
+are \(1\) in degree zero and \(2\Re(\lambda_I(\zeta)^j)\) in degree
+\(j\ge1\). Thus the constant terms of \(H_f,H_g\) are \(f_0,g_0\),
+respectively, and \(H_f\) has no odd terms. Extend the finite coefficient
+lists by zeros and put
+\begin{equation}\label{johnson:residuals}
+ \begin{aligned}
+ e_k&=f_k-2\Re\left(\lambda_f(i)^{2k}
+                    -\int\lambda_f(p(t))^{2k}\,d\nu(t)\right),\\
+ h_k&=g_k+\lambda_g(0)^k+2\Re\int\lambda_g(q(y))^k\,d\mu(y),\\
+ D_f&=\sum_{k\ge1} k|e_k|,\qquad D_g=\sum_{k\ge1}|h_k| .
+ \end{aligned}
+\end{equation}
+
+\paragraph{Inside the supporting intervals.}
+On \(I\), the function \(\ln|x-\zeta|\) differs from the logarithmic
+potential of \(B_{I,\zeta}\,d\omega_{C,D}\) by a constant. This follows
+on substituting \(x=C+D\cos\theta\) and expanding the logarithm, using
+\[
+ \int\ln|x-t|\,T_j((t-C)/D)\,d\omega_{C,D}(t)
+ =-T_j((x-C)/D)/j\qquad(j\ge1).
+\]
+Thus, up to additive constants, the two traces are
+\[
+ F(x)=-\sum_{k\ge1}\frac{e_k}{2k}T_{2k}(x/A)+\mathrm{const.},
+ \qquad J(s)=-\sum_{k\ge1}\frac{h_k}{k}T_k((s-c)/d)+\mathrm{const.}
+\]
+Use \(F(0)=J(1)=0\) and
+\(|T_{2k}(u)-T_{2k}(0)|\le2k^2u^2\), the latter obtained by putting
+\(u=\sin\theta\) and using \(|\sin k\theta|\le k|\sin\theta|\).
+This proves the two interior bounds in \eqref{johnson:traces}.
+
+\paragraph{Outside the supporting intervals.}
+For real \(x\) outside \(I\) the geometric series and partial fractions
+give, respectively,
+\[
+ \begin{aligned}
+ \int\frac{T_j((t-C)/D)}{x-t}\,d\omega_{C,D}(t)
+     &=\frac{\lambda_I(x)^j}{S_I(x)},\\
+ \int\frac{B_{I,\zeta}(t)}{x-t}\,d\omega_{C,D}(t)
+     &=\Re\frac1{x-\zeta}+\frac{B_{I,\zeta}(x)}{S_I(x)} .
+ \end{aligned}
+\]
+Differentiating the traces for \(u>0\) gives
+\begin{equation}\label{johnson:outside}
+ \begin{aligned}
+ \frac d{du} F(A\cosh u)&=H_f(A\cosh u)+\sum_{k\ge1}e_k e^{-2ku},\\
+ \frac d{du} J(c-d\cosh u)&=H_g(c-d\cosh u)+\sum_{k\ge1}h_k(-1)^k e^{-ku}.
+ \end{aligned}
+\end{equation}
+The second identity is needed only for \(s\ge1/9\).
+The endpoint conditions give \(H_f(A)=-\sum e_k\) and
+\(H_g(a)=-\sum h_k(-1)^k\).
+
+For \(x\ge A\) put \(K(x)=(1+A^2)/(1+x^2)\). If \(|v|\le1\), then
+\[
+ B_{f,i/v}(x)=\frac{\sqrt{1+A^2v^2}}{1+x^2v^2}
+       \ge K(x)B_{f,i/v}(A)
+\]
+with equality at \(v=1\). Consequently \(H_f(x)\le K(x)H_f(A)\).
+Integrating the first identity in \eqref{johnson:outside} from zero
+bounds the increase by
+\[
+ \sum_{k\ge1}|e_k|\left(\frac1{2k}
+             +\int_0^\infty K(A\cosh u)\,du\right)
+ \le\sum_{k\ge1}|e_k|\left(\frac1{2k}+1+A^{-2}\right)<2D_f .
+\]
+Evenness covers the negative ray, and continuity covers \(z=-1\).
+
+On \(1/9\le s\le a\) the function \(H_g(s)\) is increasing.
+Indeed \(B_{g,0}(s)=\sqrt a/s\). For \(q=q(y)\) we have
+\(|q-s|\ge1/2-a>0.335,\ |q-a|\le|q-s|,\ |q-1|\le1.5|q-s|\).
+It follows that \(|B'_{g,q}(s)|\le\sqrt{1.5}/0.335<4\), and
+\(H_g'(s)\ge\sqrt a/(2s^2)-4f_0>0\).
+In the second identity of \eqref{johnson:outside} use
+\(H_g(s)\le H_g(a)\). The resulting upper bound is at most \(D_g\),
+since each residual is multiplied by \((-1)^k(e^{-ku}-1)\).
+The required range of \(u\) has length less than one because
+\((c-1/9)/d<\cosh 1\). Together with the interior bounds this gives
+both exterior bounds in \eqref{johnson:traces}.
+
+\paragraph{Construction of the densities.}
+Take \(n=48,\ l=90,\ M=144\). Replace each integral against
+\(d\omega_{C,D}\) in \eqref{johnson:residuals} by the equal-weight
+average at
+\[
+ C+D\cos\frac{(2j+1)\pi}{2M},\qquad 0\le j<M.
+\]
+Eliminate the constant terms by \(f(1)=g(-1)=0\) and solve the
+\(138\)-dimensional linear system
+\[
+ e_k^{\rm quad}=0\quad(1\le k\le n),\qquad
+ h_k^{\rm quad}=0\quad(2\le k\le l),\qquad f_0+g_0=1 .
+\]
+Compute the omitted \(h_1^{\rm quad}\) directly. The endpoints \(A,a\)
+can be selected by a two-variable Newton iteration on
+\(\sigma-3/8,h_1^{\rm quad}\). The bounds here use only the fixed
+rational values above.
+
+\paragraph{Positivity of the two measures.}
+Take \(v_k=f_k\) and \(v_k=(-1)^kg_k\) in turn. In each case
+\(\sum v_k=0\), and the cosine expansion of
+\((1-\cos k\theta)/(1-\cos\theta)\) gives
+\[
+ \sum_k v_kT_k(x)=(1-x)\sum_j q_jT_j(x),\qquad
+ q_j=-(1+\mathbf 1_{j>0})\sum_{k>j}(k-j)v_k .
+\]
+Interval arithmetic verifies for both coefficient sequences that
+\[
+ q_2>0,\qquad q_0-q_2-q_1^2/(8q_2)>\sum_{j\ge3}|q_j| .
+\]
+Completing the square in the first three terms shows that the quotient
+is positive throughout \([-1,1]\). Substituting \(x=T_2(u)\) and
+\(x=-u\), respectively, proves \(f,g\ge0\). The solution also satisfies
+\(0<f_0<0.3\).
+
+\paragraph{Quadrature error.}
+Let \(\rho=1.3,\ v=(z+z^{-1})/2\). On
+\(\rho^{-1}\le|z|\le\rho\) we have \(|v|<1.035,\ |\Im v|<0.266\).
+The computed coefficients satisfy
+\[
+ \sum_k|f_k|\rho^{2k}<2,\qquad \sum_k|g_k|\rho^k<2 .
+\]
+The two functions \(\lambda\) occurring in the integrals in
+\eqref{johnson:residuals} are analytic and of modulus less than one in
+this annulus. They take the form \(r/(1+\sqrt{1-r^2})\) with, respectively,
+\[
+ r=-iA(a+2dv),\qquad r=\frac{2dy}{i-ay},\quad y=Av .
+\]
+For the first, \(|\Re r|<0.36\). For the second, \(|y|<1.63\) and
+\(|\Im y|<0.42\) give
+\[
+ |\Re r|\le
+ \frac{0.84(0.42+0.165\cdot1.63^2)}{(1-0.165\cdot0.42)^2}<1 .
+\]
+Thus the root has positive real part, and
+\[
+ \left|\frac{r}{1+\sqrt{1-r^2}}\right|^2
+ =\left|\frac{1-\sqrt{1-r^2}}{1+\sqrt{1-r^2}}\right|<1 .
+\]
+Before taking real parts, each analytic integrand is bounded by two
+in modulus and its Laurent coefficients by \(2\rho^{-|j|}\).
+Invariance under \(z\mapsto1/z\) makes the quadrature equivalent to
+averaging over \(2M\) midpoints on the full circle. Only modes divisible
+by \(2M\) survive. Hence the error of each integral is at most
+\(E=4/(\rho^{2M}-1)\).
+
+\paragraph{Tail bounds.}
+On the real integration intervals,
+\[
+ |\lambda_f(p(t))|^2\le|\lambda_f(i)|^2<0.31,\qquad
+ |\lambda_g(0)|=\frac{1-\sqrt a}{1+\sqrt a}<1/2 .
+\]
+Also \(|\Im((q(y)-c)/d)|=1/((1-a)|y|)>3/4\), so
+\(|\lambda_g(q(y))|<1/2\). Indeed, if \(1/2\le|\lambda|<1\), the
+absolute imaginary part of \((\lambda+\lambda^{-1})/2\) is at most
+\(3/4\). With \(r_0=0.31\), summing the quadrature errors and geometric
+tails gives
+\begin{equation}\label{johnson:tail-bounds}
+ \begin{aligned}
+ D_f&\le E n(n+1)+4r_0^{n+1}\frac{n+1-r_0 n}{(1-r_0)^2},\\
+ D_g&\le 2El+|h_1^{\rm quad}|+2^{1-l}.
+ \end{aligned}
+\end{equation}
+The interval upper bounds are below \(3.5\cdot10^{-23}\) and
+\(1.7\cdot10^{-27}\), respectively, completing \eqref{johnson:traces}.
+
+\paragraph{The level and the left slope.}
+The cosine expansion at \(U(0)\) and differentiation from the left
+at \(1\) give
+\[
+ \begin{aligned}
+ L={}&\Lambda+f_0\ln\frac{1+\sqrt{1+A^2}}{2A}
+       +\sum_{k=1}^{n}\frac{f_k}{2k}
+           \big((-1)^k-\lambda_f(i)^{2k}\big)
+       +g_0\ln(d/2)-\sum_{k=1}^{l}g_k/k,\\
+ \sigma={}&f_0/2-\frac{f(0)}{2A}+cg_0+dg_1/2 .
+ \end{aligned}
+\]
+For the slope, the real segment contributes \(\int t\,d\nu(t)\).
+For the arc, write \(z=r\uparrow1\) and \(x=i(1-r)/(1+r)\).
+Then
+\[
+ \ln|(1-iy)r-(1+iy)|=\ln(1+r)+\ln|x-y| .
+\]
+The integral of the derivative of the last term with respect to
+\(\Im x\) tends to \(f(0)/A\) by the Poisson kernel limit at zero.
+Since \(d(\Im x)/dr\to-1/2\), this gives the stated arc contribution.
+
+The accompanying program \path{numerics/johnson/verify.py} uses Arb
+interval arithmetic in \texttt{python-flint} version~0.9.0 at \(192\)
+bits of precision. It solves the system above and verifies positivity,
+the weighted coefficient bounds, \eqref{johnson:tail-bounds}, and
+the strict inequalities in \eqref{johnson:comparison}. The resulting
+enclosures are
+\[
+ \begin{aligned}
+ \sigma-3/8&=(-3.096143219\pm0.000000001)\cdot10^{-30},\\
+ L_+/(3\ln2)&=0.268850108041429475110192258\ \pm 5\cdot10^{-28},\\
+ L_-/(3\ln2)&=0.268850108041429475112539947\ \pm 5\cdot10^{-28}.
+ \end{aligned}
+\]
+Rounding these comparisons outwards and using
+\(L_+<L_*<L_-\) proves \eqref{johnson:interval}.

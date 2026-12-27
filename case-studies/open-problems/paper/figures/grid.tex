@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{navy}{HTML}{0A2240}
+\definecolor{teal}{HTML}{007672}
+\definecolor{amber}{HTML}{A24E05}
+\definecolor{muted}{HTML}{506579}
+\definecolor{rulegray}{HTML}{B7CAD5}
+\definecolor{light}{HTML}{F1F6F9}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,text=navy,
+  every node/.style={inner sep=0pt},
+  head/.style={font=\sffamily\bfseries\small,anchor=west},
+  lab/.style={font=\small,text=muted},
+  point/.style={circle,draw=navy,fill=white,line width=1.2pt,minimum size=7pt}]
+\path[use as bounding box] (0,0) rectangle (444,202);
+\draw[rulegray] (187,8)--(187,194);
+\node[head] at (4,12) {A\quad A five-symbol grid};
+\node[head] at (205,12) {B\quad One exchange between clusters};
+\begin{scope}[shift={(35,47)}]
+  \fill[light] (0,0) rectangle (120,120);
+  \foreach \i/\j in {0/0,0/1,1/0,1/1,2/2,3/2}
+    \fill[teal] (24*\j,24*\i) rectangle +(24,24);
+  \fill[amber] (72,48) rectangle +(24,24);
+  \foreach \i in {0,...,5}{
+    \draw[rulegray!70,line width=.4pt] (24*\i,0)--(24*\i,120);
+    \draw[rulegray!70,line width=.4pt] (0,24*\i)--(120,24*\i);}
+  \foreach \i in {0,...,4}{
+    \node[lab] at (12+24*\i,-10) {$\i$};
+    \node[lab] at (-11,12+24*\i) {$\i$};
+    \foreach \j in {0,...,4}{
+      \pgfmathtruncatemacro{\val}{mod(\i+\j,5)}
+      \pgfmathtruncatemacro{\sel}{(\i<2 && \j<2) || (\i==2 && \j==2) || (\i==2 && \j==3) || (\i==3 && \j==2)}
+      \ifnum\sel=1
+        \node[white] at (12+24*\j,12+24*\i) {$\mathbf{\val}$};
+      \else
+        \node[navy] at (12+24*\j,12+24*\i) {$\val$};
+      \fi}}
+  \node[lab] at (-12,-10) {$x\backslash y$};
+\end{scope}
+\node[lab] at (88,187) {Labels $x+y$ in $\mathbb F_5$};
+\foreach \a/\b in {i/65,j/143}{
+  \draw[fill=light,draw=rulegray!70,rounded corners=6pt] (214,\b-19) rectangle (434,\b+19);
+  \draw[muted,dashed,line width=.8pt] (264,\b)--(384,\b);
+  \node[anchor=east] at (253,\b) {$L_{\a}(2)$};
+  \node[anchor=west] at (395,\b) {$R_{\a}(3)$};}
+\draw[amber,line width=1.7pt] (264,65)--(384,143);
+\draw[amber,line width=1.7pt,preaction={draw=white,line width=5.2pt}] (264,143)--(384,65);
+\foreach \x in {264,384}\foreach \y in {65,143}\node[point] at (\x,\y) {};
+\node[lab] at (324,34) {Cell $(2,3)$ has label $0$};
+\node[anchor=east,amber,font=\small] at (296,104) {$0$};
+\node[anchor=west,amber,font=\small] at (352,104) {$0$};
+\node[text=teal] at (324,186) {$F_i(2,3)=F_j(2,3)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,916 @@
+\displayspacing
+\section{The Delsarte limit for nonbinary Hamming spaces}\label{sec:nonbinary}
+
+Note~201, Section~5 \cite{note201}, asks for the asymptotic value of
+Delsarte's linear program over larger alphabets. We express this value as
+the solution of a planar obstacle problem independent of the block length.
+The lower bound adapts the absolute-mass normalization of
+Salmon \cite[Sections~2--3]{salmon}. For the upper bound we construct
+dual polynomials from the same subharmonic envelope. The result concerns
+the distance-distribution linear program. It makes no assertion that
+codes attain its limiting rate.
+
+\subsection{A variational formula and the finite dual}
+
+Fix an integer \(q\ge3\), put \(m=q-1\), and let \(D_q(n,\delta)\) be the
+Delsarte optimum at length \(n\) and minimum distance
+\(\lceil n\delta\rceil\). We use natural logarithms except where the base
+is indicated. For \(0\le R\le\ln q\) set
+\begin{equation}\label{nonbinary:obstacle}
+ \begin{aligned}
+ h(z)&=\log^+|z|,\qquad
+ b(z)=\ln\frac{\max\{|1+mz|,|1-z|\}}q,\\
+ V_R(z)&=\sup\{v(z)\mid v\text{ is subharmonic on }\mathbb C,\ v\le\min(h,R+b)\}.
+ \end{aligned}
+\end{equation}
+Here \(h(0)=0\). The quantity that determines the rate is the left slope
+\begin{equation}\label{nonbinary:slope}
+ s(R)=\lim_{x\uparrow0}\frac{V_R(e^x)}x.
+\end{equation}
+
+\begin{theorem}\label{nonbinary:main}
+For \(0<\delta<m/q\) there is a unique \(R_\delta\in(0,\ln q)\)
+with \(s(R_\delta)=\delta\), and
+\[
+ \lim_{n\to\infty}\frac1n\log_q D_q(n,\delta)=\frac{R_\delta}{\ln q}.
+\]
+The limit is \(1\) at \(\delta=0\) and \(0\) for \(m/q\le\delta\le1\).
+For \(q=3\) and \(\delta=1/3\) it satisfies
+\begin{equation}\label{nonbinary:interval}
+ 0.381073750406677719945
+ < \frac{R_{1/3}}{\ln3} <
+ 0.381073750406677719947 .
+\end{equation}
+\end{theorem}
+
+We first establish the formula, then give an evaluation procedure with
+error bounds in Section~\ref{nonbinary:evaluate}. A separate comparison
+argument in Section~\ref{nonbinary:ternary} proves
+\eqref{nonbinary:interval}.
+
+Write \(v_i=\binom ni m^i\), \(\pi_i=q^{-n}v_i\), and let \(K_j(i)\) be
+the coefficient of \(t^j\) in \((1+mt)^{n-i}(1-t)^i\).
+Expansion gives \(p_j(i)=p_i(j)\) for \(p_j(i)=K_j(i)/v_j\).
+On polynomials of degree at most \(n\) define
+\begin{equation}\label{nonbinary:transform}
+ T_nH(t)=(1+mt)^nH(\tau(t)),\qquad
+ \tau(t)=\frac{1-t}{1+mt},\qquad
+ T=\begin{pmatrix}1&m\\1&-1\end{pmatrix}.
+\end{equation}
+Since \(T^2=qI\), we have \(T_n^2=q^nI\).
+
+The primal program maximizes \(\sum_{i=0}^n A_i\) subject to
+\(A_0=1\), \(A_i\ge0\), \(A_i=0\) for \(0<i<n\delta\), and
+\(\sum_i A_i K_j(i)\ge0\) for every \(j\). Finite-dimensional linear
+programming duality gives the equivalent minimum of \(f(0)\) under
+\begin{equation}\label{nonbinary:dual}
+ \begin{gathered}
+ f(i)=\sum_{j=0}^n a_jp_j(i),\qquad a_0=1,\quad a_j\ge0,\\
+ f(i)\le0\qquad (1\le i\le n,\ i\ge\lceil n\delta\rceil).
+ \end{gathered}
+\end{equation}
+The vector concentrated at \(i=0\) is primal feasible, and
+\(f=q^n\mathbf1_{\{0\}}\) is dual feasible. For
+\(H(z)=\sum_i\pi_i f(i)z^i\), the identity \(p_i(j)=p_j(i)\) gives
+\(H=q^{-n}T_nF\) with \(F(t)=\sum_j a_jt^j\). Thus
+\[
+ F=T_nH,\qquad H(1)=a_0,\qquad q^nH(0)=F(1)=f(0).
+\]
+
+\subsection{The envelope and its angular maxima}\label{nonbinary:angularsection}
+
+Write \(V=V_R\). The function \(b\) is subharmonic and satisfies
+\(h-\ln q\le b\le h\), so \(b\le V\le h\). Indeed
+\(\max(|1+mz|,|1-z|)\ge\max(1,|z|)\), by taking the appropriate linear
+combinations of \(1+mz\) and \(1-z\). The obstacle is globally
+\(m\)-Lipschitz. Translating any admissible minorant by \(w\) and
+subtracting \(m|w|\) produces another minorant. Hence \(V\) is Lipschitz
+and the submean inequality shows that it is subharmonic.
+
+Harmonic replacement on small disks shows that \(V\) is harmonic off
+the contact set. Wherever the obstacle is locally the minimum of two
+harmonic functions, contact with either forces local equality with that
+function by the maximum principle. Consequently the Riesz measure of
+\(V\) is supported on the two circles
+\begin{equation}\label{nonbinary:circles}
+ C_1=\{|z|=1\},\qquad
+ C_2=\{|1+mz|=|1-z|\}=\{2\Re z=-(m-1)|z|^2\}.
+\end{equation}
+Both are bounded. Outside a large disk \(V-\ln|z|\) is bounded and
+harmonic, with a removable singularity at infinity. The total flux of
+\(V\) is therefore \(2\pi\). Subtracting its logarithmic potential leaves
+a bounded entire harmonic function, so
+\begin{equation}\label{nonbinary:riesz}
+ V(z)=c+\int\ln|z-u|\,d\mu(u),\qquad
+ \mu=\frac{\Delta V}{2\pi},\qquad \mu(\mathbb C)=1 .
+\end{equation}
+Both \(V\) and \(\mu\) are invariant under conjugation.
+
+The change of variables in \eqref{nonbinary:transform} exchanges the
+obstacles and gives
+\begin{equation}\label{nonbinary:swap}
+ V_R(\tau(t))+\ln|1+mt|-R=V_{\ln q-R}(t).
+\end{equation}
+In fact the left side is a subharmonic minorant of the transformed
+obstacle, with a removable singularity at the pole. Applying the same
+argument in reverse proves equality. For \(Z=(X,Y)^{\mathsf T}\ne0\) put
+\(\mathcal V_R(Z)=\ln|X|+V_R(Y/X)\), using the continuous extension at
+\(X=0\) given by \eqref{nonbinary:riesz}. Then
+\(\mathcal V_R(TZ)=R+\mathcal V_{\ln q-R}(Z)\).
+
+\begin{lemma}\label{nonbinary:angular}
+For every \(r>0\), \(V(r)=\max_{|z|=r} V(z)\). Moreover
+\(\theta\mapsto V(re^{i\theta})\) is nonincreasing on \([0,\pi/2]\).
+\end{lemma}
+\begin{proof}
+For positive integers \(p\) approximate the obstacle by
+\[
+ h_p=\frac{\ln(1+|z|^{2p})}{2p},\qquad
+ b_p=\frac{\ln(|1+mz|^{2p}+|1-z|^{2p})}{2p}-\ln q,\qquad
+ g=-\frac1p\ln(e^{-ph_p}+e^{-p(R+b_p)}).
+\]
+The uniform error is \(O(1/p)\), so the corresponding envelopes \(U_p\)
+converge uniformly to \(V\).
+
+For fixed \(p\), the smooth function \(g\) has bounded Hessian and
+\(g(1/z)+\ln|z|\) extends smoothly across zero. To see that
+\(U_p\in C^{1,1}_{\mathrm{loc}}\), observe that
+\[
+ \tfrac12\big(U_p(z+w)+U_p(z-w)\big)-C|w|^2
+\]
+is an admissible minorant for a constant \(C\) supplied by the Hessian
+bound. This bounds the centered second differences from above.
+Mollification now gives a uniform upper bound on both eigenvalues of
+the Hessian, and the nonnegative trace bounds them below. Passing to
+the limit gives the claimed regularity. Inversion with the addition of
+\(\ln|z|\) carries the envelope to the envelope of the inverted obstacle,
+which also has bounded Hessian. Thus \(\partial_\theta U_p\) tends to
+zero at both zero and infinity.
+
+For \(\Re z\ge0\) we have \(g(z)\ge g(-\bar z)\). Indeed, for \(a\ge0\)
+the difference
+\[
+ (1+a^2|z|^2+2a\Re z)^p-(1+a^2|z|^2-2a\Re z)^p
+\]
+is nondecreasing in \(a\) by expansion, and we compare \(a=m\) with
+\(a=1\). The same reflection inequality holds for \(U_p\), since on the
+right half-plane we may replace it by its maximum with the reflection,
+pasting along the imaginary axis where the two agree. In particular
+\(\partial_\theta U_p\le0\) on the positive imaginary axis, while it
+vanishes on the positive real axis by conjugation symmetry.
+
+In the first quadrant \(m|1+mz|^{2p-2}\ge|1-z|^{2p-2}\), whence
+\(\partial_\theta g\le0\). At a contact point \(U_p\) and \(g\) have the
+same gradient. Elsewhere \(\partial_\theta U_p\) is harmonic. The
+maximum principle gives \(\partial_\theta U_p\le0\) throughout this
+quadrant. Reflection and conjugation give the maximum on the full
+circle, and uniform convergence proves the lemma.
+\end{proof}
+
+The circular maximum of a subharmonic function is convex in the
+logarithm of the radius. Hence \(x\mapsto V_R(e^x)\) is convex, with
+slopes in \([0,1]\) by its growth at the two ends. We have \(V_R(1)=0\)
+and, by \eqref{nonbinary:swap}, \(V_R(0)=R-\ln q\). In particular
+\eqref{nonbinary:slope} exists and
+\begin{equation}\label{nonbinary:secant}
+ s(R)=\sup_{0<r<1}V_R(r)/\ln r .
+\end{equation}
+Convex combinations of minorants show that \(V_R(z)\) is concave in
+\(R\). It is also nondecreasing and \(1\)-Lipschitz in \(R\). Since the
+denominator in \eqref{nonbinary:secant} is negative, \(s\) is convex
+and nonincreasing. The endpoints \(V_0=b\) and \(V_{\ln q}=h\) give
+\(s(0)=m/q\) and \(s(\ln q)=0\). The supremum formula gives lower
+semicontinuity at zero, and convexity gives left continuity at \(\ln q\).
+Thus \(s\) is continuous. A horizontal interval at positive height
+would contradict convexity and the final value zero. This proves the
+existence and uniqueness of \(R_\delta\).
+
+\subsection{A derivative bound on the negative real axis}
+
+\begin{lemma}\label{nonbinary:negative}
+With the derivative taken along the real axis,
+\[
+ (-t)V_R'(-t)\le s(R)\qquad (0<t\le1/m).
+\]
+\end{lemma}
+\begin{proof}
+This interval of negative arguments misses both circles in
+\eqref{nonbinary:circles}. Put \(g(\theta)=-V_R(e^{i\theta})\ge0\) and
+let \(\mu_{\mathrm{in}}\) be the restriction of \(\mu\) to the open unit
+disk. The Poisson--Jensen formula for \(|z|<1\) is
+\[
+ -V_R(z)=\int_{-\pi}^{\pi}g(\theta)
+ \frac{1-|z|^2}{|e^{i\theta}-z|^2}\frac{d\theta}{2\pi}
+ +\int_{|u|<1}\ln\left|\frac{1-\bar u z}{z-u}\right|\,d\mu_{\mathrm{in}}(u).
+\]
+Both kernels are nonnegative. Set \(z=r\), divide by \(1-r\), and let
+\(r\uparrow1\). Fatou's lemma gives
+\begin{equation}\label{nonbinary:fatou}
+ s(R)\ge
+ \int_{-\pi}^{\pi}\frac{g(\theta)}{1-\cos\theta}\frac{d\theta}{2\pi}
+ +\int_{|u|<1}\frac{1-|u|^2}{|1-u|^2}\,d\mu_{\mathrm{in}}(u).
+\end{equation}
+At \(z=-t\) we may differentiate under the integrals by separation
+from the circles. We compare the two contributions to \(zV_R'(z)\)
+with their respective bounds in \eqref{nonbinary:fatou}.
+
+For the Poisson kernel, writing \(c=\cos\theta\), it suffices to show
+\[
+ \frac{2t(2t+(1+t^2)c)}{(1+2tc+t^2)^2}\le\frac1{1-c}.
+\]
+Clearing denominators gives the difference
+\((1+t)^2(2t(c+1/2)^2+(1-t)^2-t/2)\ge0\), since \(t\le1/2\).
+For the Green kernel write \(w=|u|^2\), \(x=\Re u\). On the support of
+\(\mu_{\mathrm{in}}\) we have \(2x=-(m-1)w\). Canceling \(1-w\), the
+desired comparison becomes
+\[
+ \Re\frac{-t}{(-t-u)(1+t\bar u)}
+ =\frac{t(t+tw+(1+t^2)x)}{(t^2+2tx+w)(1+2tx+t^2w)}
+ \le\frac1{1-2x+w}.
+\]
+This time the difference after clearing denominators is
+\[
+ \frac{w(1+t)^2}{2}
+ \big((m-1)(m-2)tw+2t^2-(m+3)t+2\big)\ge0.
+\]
+Indeed the quadratic in \(t\) decreases on \([0,1/m]\) to
+\((m-1)(m-2)/m^2\). This proves the bound.
+\end{proof}
+
+\subsection{The lower bound}\label{nonbinary:lower}
+
+Fix \(0\le R<R_\delta\). Suppose \eqref{nonbinary:dual} admits a
+solution with \(f(0)\le e^{nR}\), and put \(M=\sum_i\pi_i|f(i)|\ge1\).
+The coefficients of \(H\) give \(|H(z)|\le M e^{nh(z)}\).
+Since \(H=q^{-n}T_nF\) and \(F\) has nonnegative coefficients summing
+to \(f(0)\), we also have \(|H(z)|\le f(0)e^{nb(z)}\). Thus
+\[
+ \frac1n\ln\frac{|H(z)|}M\le\min(h(z),R+b(z)).
+\]
+The left side is subharmonic, hence at most \(V_R(z)\). Since
+\(s(R)>\delta\), \eqref{nonbinary:secant} furnishes \(0<r<1\) with
+\(V_R(r)<\delta\ln r\). Lemma~\ref{nonbinary:angular} and Cauchy's
+coefficient estimate now imply
+\[
+ \sum_{i<n\delta}\pi_i|f(i)|
+ \le(n+1)M\exp\big(n(V_R(r)-\delta\ln r)\big)=o(M).
+\]
+Yet \(H(1)=1\), so the positive coefficients have total mass
+\((M+1)/2\), all in this range. The contradiction for large \(n\)
+proves \(\liminf_n n^{-1}\ln D_q(n,\delta)\ge R_\delta\).
+
+\subsection{Simultaneous approximation in the two coordinates}
+
+For a real polynomial \(J\) of degree \(k\), we will require positive
+constant and leading coefficients, \(J(r)>0\) for \(r>0\), and an
+angular estimate with some \(\kappa>0\),
+\begin{equation}\label{nonbinary:strict}
+ \ln|J(re^{i\theta})|-\ln J(r)
+ \le-\kappa\,\frac{r}{(1+r)^2}(1-\cos\theta)\qquad (r>0).
+\end{equation}
+We include the positivity requirements when referring to
+\eqref{nonbinary:strict} and interpret the logarithm at a zero as
+\(-\infty\).
+
+\begin{lemma}\label{nonbinary:approx}
+Given \(0<R<\ln q\), \(0<\eta<1/m\), and \(\epsilon>0\), there are
+\(k\ge1\) and a real polynomial \(P\) such that \(P\) and \(Q=T_kP\)
+both have degree \(k\) and satisfy \eqref{nonbinary:strict}. Moreover,
+\begin{align}
+ \left|\frac{P'(1)}{kP(1)}-s(R)\right|&<\epsilon,\qquad
+ \left|\ln q+\frac1k\ln\frac{P(0)}{P(1)}-R\right|<\epsilon,
+ \label{nonbinary:approxvalue}\\
+ \sup_{-1/m\le z\le-\eta}
+ \left|\frac{zP'(z)}{kP(z)}-zV_R'(z)\right|&<\epsilon .
+ \label{nonbinary:approxder}
+\end{align}
+\end{lemma}
+\begin{proof}
+We first make the angular inequality strict, then separate the
+support of the Riesz measure from the two positive rays. This allows
+us to approximate the measure by atoms without losing control of
+the derivatives on the rays.
+
+\paragraph{Strict angular inequalities.}
+For \(0<c_0<1\) set
+\[
+ D=\operatorname{diag}(1,c_0),\qquad A=TDTD/q,\qquad
+ B=TAT/q=DTDT/q .
+\]
+The entries of both \(A\) and \(B\) are strictly positive, and \(AT=TB\).
+By \eqref{nonbinary:swap},
+\[
+ W(Z)=\mathcal V_R(AZ),\qquad W(TZ)=R+\mathcal V_{\ln q-R}(BZ).
+\]
+Write \(Z_z=(1,z)^{\mathsf T}\) and
+\(\rho_A(z)=(AZ_z)_2/(AZ_z)_1\), with analogous notation for other
+matrices. Then \(\rho_A(1)=\tau(c_0\tau(c_0))<1\) tends to \(1\) from
+the left as \(c_0\uparrow1\). Since \(A\to I\) and \(V_R\) is harmonic
+on the positive real axis away from \(1\), convexity in the log radius
+gives
+\begin{equation}\label{nonbinary:matrixlimit}
+ \left.\frac d{dr}W(Z_r)\right|_{r=1}\longrightarrow s(R),\qquad
+ \ln q+W(Z_0)-W(Z_1)\longrightarrow R .
+\end{equation}
+
+For use after restricting the measure, consider a continuous potential
+\(U(z)=c_*+\int\ln|z-u|\,d\nu(u)\) of a compactly supported positive
+measure of mass \(M>0\). If \(U(r)\) is the circular maximum, then
+\(U(e^x)\) is convex with slopes in \([0,M]\). It follows that
+\(\mathcal U(X,Y)=M\ln|X|+U(Y/X)\) is nondecreasing in each nonnegative
+real coordinate and that
+\(\mathcal U(X,Y)\le\mathcal U(|X|,|Y|)\). For either row \((a,b_0)\)
+of a strictly positive matrix \(A\),
+\[
+ \frac{|a+b_0re^{i\theta}|^2}{(a+b_0r)^2}
+ =1-\frac{2ab_0r(1-\cos\theta)}{(a+b_0r)^2}.
+\]
+Factoring out a common contraction from the two rows gives a constant
+\(\lambda_A>0\) depending only on \(A\) such that, for \(z=re^{i\theta}\),
+\begin{equation}\label{nonbinary:matrix}
+ \mathcal U(AZ_z)-\mathcal U(AZ_r)
+ \le-M\lambda_A\frac r{(1+r)^2}(1-\cos\theta).
+\end{equation}
+The same proof works for \(B\). Lemma~\ref{nonbinary:angular} therefore
+gives strict inequalities for both \(W(Z_z)\) and \(W(TZ_z)\).
+Fix \(c_0\) sufficiently close to \(1\) to make the two errors in
+\eqref{nonbinary:matrixlimit} less than \(\epsilon/3\).
+
+\paragraph{Removing two short arcs.}
+Near \(1\) the obstacle \(R+b\) lies strictly above \(h\). Here \(\mu\)
+can charge only points of the unit circle where \(V_R=0\). By
+Lemma~\ref{nonbinary:angular}, locally these points form a symmetric
+arc or just the point \(1\). In the latter case continuity of the
+potential excludes an atom, so there is no mass nearby. In the former,
+the harmonic functions on the two sides of the arc have zero boundary
+values and each extends by harmonic reflection across its interior.
+Thus on a smaller arc the angular density is smooth and equals
+\[
+ w(\theta)=\frac1{2\pi}
+ \left(\left.\partial_r V_R(re^{i\theta})\right|_{r=1+}
+       -\left.\partial_r V_R(re^{i\theta})\right|_{r=1-}\right).
+\]
+It is even and nonincreasing for small positive \(\theta\).
+Indeed, the boundary value is zero, so angular monotonicity makes
+the outer derivative nonincreasing and the inner derivative
+nondecreasing.
+
+Deleting the restriction to a small arc \(|\theta|\le u_0\) preserves
+the circular maximum on the positive axis. The deleted potential has
+its circular \emph{minimum} there. To see this, express its even,
+decreasing density as a positive superposition of indicators of
+centered intervals. The even kernel \(\ln|r-e^{i\theta}|\) increases on
+\([0,\pi]\), so its integral over any interval of fixed length on the
+circle is smallest for the centered interval. At \(r=1\) one can first
+truncate the logarithmic singularity.
+
+Apply the same argument to \(V_{\ln q-R}\). In the original coordinates
+the second deletion lies on \(C_2\) near zero. Indeed \(T\) carries
+\(Y-uX\) to \((1-u)X-(1+mu)Y\), so the transformed measure is
+\(\tau_*\mu\). The pole \(-1/m\) lies on neither circle. Denote the
+disjoint restrictions of the original measure by \(\mu_1,\mu_2\) and
+their masses by \(\ell_1,\ell_2\).
+
+For \(W(Z_z)\), deletion of \(\mu_1\) alone preserves
+\eqref{nonbinary:matrix} with \(M=1-\ell_1\). We show that deleting
+\(\mu_2\) changes the angular difference by
+\(o(1)r(1-\cos\theta)/(1+r)^2\) as its arc shrinks. Use the charts
+\((1,z)\) for \(|z|\le1\) and \((\zeta,1)\) for \(|\zeta|\le1\), with
+\(\zeta=1/z\). The homogeneous scaling term cancels on each circle,
+and \(r/(1+r)^2\) is invariant under inversion. In both charts
+\(\|AZ\|\) is bounded below. The potential removed is uniformly
+\(o(1)\) there. In fact if the first coordinate is small, the linear
+factor stays away from zero. Otherwise the only possible singularity
+is that of \(\ln|w-u|\) on a short arc with bounded density. The length
+within distance \(t\) of any point is \(O(t)\), so the integral of
+the negative part over an arc of length \(l\) is
+\(O(l(1+|\ln l|))\).
+
+On the nonnegative real segments in the two charts, the image ratio
+under \(A\) lies in a compact subset of \((0,\infty)\), away from the
+second arc. The removed potential therefore has \(C^2\) norm \(o(1)\)
+on a fixed convex neighborhood of each segment. Conjugation symmetry
+makes the first derivative in the imaginary direction vanish on the
+real axis. For \(r\le1\), the difference between its values at
+\(re^{i\theta}\) and \(r\) in this neighborhood is at most
+\[
+ o(1)\big(r(1-\cos\theta)+r^2\sin^2\theta\big)
+\]
+in absolute value. Outside the neighborhood \(r(1-\cos\theta)\)
+is bounded below, so uniform smallness suffices. Thus
+\eqref{nonbinary:matrix} retains a strictly positive constant. For
+\(W(TZ_z)\) reverse the order of deletion, first removing the image of
+\(\mu_2\) near \(1\), then the image of \(\mu_1\) near zero, away from
+the positive segments under \(B\). Additive constants from the change
+of coordinates cancel in angular differences.
+
+Set \(M=1-\ell_1-\ell_2\) and divide the remaining homogeneous potential
+by \(M\), using \(\nu=(\mu-\mu_1-\mu_2)/M\) and the constant \(c/M\)
+from \eqref{nonbinary:riesz}. The angular bounds persist. Both values
+in \eqref{nonbinary:matrixlimit} change by \(o(1)\), including the
+derivative since \(0<\rho_A(1)<1\) is fixed away from the shrinking arcs.
+Choose the arcs small enough that the additional errors are less than
+\(\epsilon/3\). The support of \(\nu\) is disjoint from both images
+\[
+ \rho_A([0,\infty])\Subset(0,\infty),\qquad
+ \rho_{AT}([0,\infty])=\tau(\rho_B([0,\infty]))\Subset(-1/m,1).
+\]
+Indeed their only possible intersections with \(C_1\cup C_2\) are
+\(1\) and \(0\), respectively, and we have removed neighborhoods of
+these points in the support.
+
+\paragraph{Discretization.}
+Approximate \(\nu\) weakly on its compact support by equal-weight
+atomic probability measures invariant under conjugation. We may take
+an equal-weight approximation and adjoin its conjugate, allowing
+repeated atoms. For the resulting \(u_1,\ldots,u_k\) define
+\[
+ P(z)=C\prod_{j=1}^k\big((AZ_z)_2-u_j(AZ_z)_1\big),
+ \qquad |C|=\exp(kc/M),
+\]
+choosing the real sign so that \(P(0)>0\). Separation, including at
+infinity, gives full degree \(k\) for \(P,Q=T_kP\) and excludes
+nonnegative real zeros of both. Since \(Q(0)=P(1)>0\), both
+polynomials are positive on the positive axis and have positive
+constant and leading coefficients.
+
+In the two charts, the normalized logarithms converge in \(C^2\) on
+neighborhoods of the relevant positive rays by separation of the
+kernels from their singularities. The preceding second-order difference
+estimate preserves a strict angular bound there. On the complementary
+compact sets we have uniform approximation from above. Indeed,
+truncate the logarithmic kernel from below at \(-M_0\). Weak convergence
+gives uniform convergence for this continuous family of truncated
+kernels. As \(M_0\to\infty\) the limiting truncated potentials decrease
+to a continuous potential, hence converge uniformly by Dini's theorem.
+Together with convergence on the rays, this preserves part of the
+strict margin in \eqref{nonbinary:matrix}. We obtain
+\eqref{nonbinary:strict} and the last \(\epsilon/3\) of accuracy in
+\eqref{nonbinary:approxvalue}.
+
+Finally, \([-1/m,-\eta]\) has positive distance from both circles.
+On a neighborhood of this interval \(V_R\) is harmonic, and the
+composition with \(A\) converges with its derivatives as \(A\to I\).
+For \(A\) close enough to \(I\), the kernels and their first derivatives
+stay bounded there during the deletions, \(M\to1\), and discretization
+also gives uniform convergence of the derivatives. Taking the three
+choices in the same order to meet these additional bounds proves
+\eqref{nonbinary:approxder}.
+\end{proof}
+
+\subsection{Positive coefficients of large powers}
+
+\begin{lemma}\label{nonbinary:powers}
+Let \(J\) have degree \(k\ge1\) and satisfy \eqref{nonbinary:strict}.
+Suppose \(B_a\) are real polynomials of degree at most a fixed \(\ell\),
+converging coefficientwise to \(B\). Assume \(B(0)>0\),
+\([z^\ell]B>0\), and \(B(r)>0\) for \(r>0\).
+For every sufficiently large integer \(a\), all coefficients of
+\(J^aB_a\) from degree zero through \(ak+\ell\) are strictly positive.
+\end{lemma}
+\begin{proof}
+Set \(\alpha(r)=rJ'(r)/J(r)\) and \(\sigma^2(r)=r\alpha'(r)\).
+Expanding \eqref{nonbinary:strict} at \(\theta=0\) gives
+\(\sigma^2(r)\ge\kappa r/(1+r)^2\). Thus \(\alpha\) increases strictly
+from \(0\) to \(k\) and \(J'(0)>0\). The reversed polynomial
+\(z^kJ(1/z)\) satisfies the same estimate, so the coefficient of
+\(z^{k-1}\) in \(J\) is positive as well.
+
+Suppose that along an infinite subsequence a coefficient of index \(j\)
+is nonpositive. After passing to a subsequence and reversing all
+polynomials if necessary, we may assume \(j\le(ak+\ell)/2\).
+For bounded \(j\), take a further subsequence on which it is constant.
+The coefficient divided by \(J(0)^a\) is
+\[
+ B_a(0)\binom aj\big(J'(0)/J(0)\big)^j+O(a^{j-1}),
+\]
+with no error for \(j=0\), and is eventually positive. We may thus take
+\(j\to\infty\). Choose \(r\) with \(\alpha(r)=j/a\). Then \(r\) is
+bounded, \(\alpha(r)\asymp r\), \(\sigma^2(r)\asymp r\), and
+\(ar\to\infty\).
+
+By Cauchy's formula the coefficient divided by \(J(r)^a r^{-j}\) equals
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+ \left(\frac{J(re^{i\theta})}{J(r)}\right)^a
+ e^{-ij\theta}B_a(re^{i\theta})\,d\theta .
+\]
+For small angles we have the uniform expansion
+\[
+ \ln\frac{J(re^{i\theta})}{J(r)}
+ =i\alpha(r)\theta-\tfrac12\sigma^2(r)\theta^2+O(r|\theta|^3),
+\]
+since the compact real interval in question is zero-free and the third
+angular derivative has a factor \(r\). Put
+\(u=\sqrt{a\sigma^2(r)}\,\theta\). By \eqref{nonbinary:strict} and
+\(1-\cos\theta\ge2\theta^2/\pi^2\) the transformed integrand is bounded
+by \(Ce^{-cu^2}\). On bounded \(u\)-intervals the cubic error in the
+exponent tends to zero and \(B_a(re^{i\theta})=B_a(r)+o(1)\).
+The integral is therefore
+\[
+ \frac{B_a(r)+o(1)}{\sqrt{2\pi a\sigma^2(r)}}>0,
+\]
+since \(B\) has a positive minimum on the required compact interval.
+This contradiction proves the lemma.
+\end{proof}
+
+\subsection{Dual polynomials and the upper bound}\label{nonbinary:upper}
+
+Take \(R_\delta<R<\ln q\) and \(0<\epsilon<\delta-s(R)\). Put
+\(t_0=1+q\delta/2\), \(\eta=-\tau(t_0)\in(0,1/m)\), and choose
+\(P,Q\) by Lemma~\ref{nonbinary:approx}. For \(n=ak+b_1\),
+\(0\le b_1<k\), let
+\[
+ L(z)=1+z,\qquad M(t)=2+(m-1)t,\qquad
+ H_n=P^aL^{b_1},\qquad F_n=T_nH_n=Q^aM^{b_1}.
+\]
+By Lemma~\ref{nonbinary:powers}, \(H_n\) has positive coefficients for
+all sufficiently large \(n\). Thus
+\(\widehat H_n(z)=\delta H_n(z)-(z/n)H_n'(z)\) has nonpositive
+coefficients in degrees \(i\ge n\delta\). Differentiating
+\eqref{nonbinary:transform} gives
+\begin{equation}\label{nonbinary:operator}
+ T_n\widehat H_n=\mathcal L_nF_n,\qquad
+ \mathcal L_nF(t)=
+ \left(\delta-\frac{m(1-t)}q\right)F(t)
+ +\frac{(1-t)(1+mt)}{qn}F'(t).
+\end{equation}
+The terms of degree \(n+1\) cancel.
+
+We check that \(C=\mathcal L_k Q\) has the positivity required of the
+limiting factor in Lemma~\ref{nonbinary:powers}. Write
+\(\alpha_J(t)=tJ'(t)/J(t)\). For \(0\le t\le1\), \(z=\tau(t)\in[0,1]\),
+so monotonicity of \(\alpha_P\) and \eqref{nonbinary:approxvalue} give
+\[
+ \frac{C(t)}{Q(t)}=\delta-\frac{zP'(z)}{kP(z)}
+ \ge\delta-\frac{P'(1)}{kP(1)}>0 .
+\]
+For \(1<t\le t_0\) the derivative term in \eqref{nonbinary:operator}
+has negative multiplier. Since \(\alpha_Q(t)<k\),
+\[
+ \frac{C(t)}{Q(t)}>
+ \delta+\frac{m(t-1)}q-\frac{(t-1)(1+mt)}{qt}
+ =\delta-\frac{t-1}{qt}\ge\delta/2 .
+\]
+Finally \(t\ge t_0\) implies \(-1/m\le z=\tau(t)\le-\eta\).
+Lemma~\ref{nonbinary:negative} and \eqref{nonbinary:approxder} give
+\[
+ \frac{C(t)}{Q(t)}=\delta-\frac{zP'(z)}{kP(z)}
+ \ge\delta-s(R)-\epsilon>0 .
+\]
+This lower bound persists at infinity, so \(C\) has a positive
+coefficient of degree \(k\).
+
+For each fixed residue \(b_1\), the product rule yields
+\[
+ \mathcal L_nF_n=Q^{a-1}B_a,\qquad
+ B_a=\frac{ak}{n}CM^{b_1}
+       +\frac{b_1}{n}Q\,\mathcal L_{b_1}(M^{b_1}),
+\]
+omitting the second term when \(b_1=0\). The polynomials \(B_a\) have
+degree at most \(k+b_1\) and converge coefficientwise to \(CM^{b_1}\).
+Since \(m>1\), Lemma~\ref{nonbinary:powers} applies to \(Q^{a-1}B_a\).
+Thus \(T_n\widehat H_n\) has positive coefficients for all large \(n\),
+simultaneously for the finitely many residues.
+
+Normalize \(\widehat H_n\) by its value
+\[
+ \widehat H_n(1)=H_n(1)
+ \left(\delta-\frac{ak}n\frac{P'(1)}{kP(1)}-\frac{b_1}{2n}\right).
+\]
+The parenthesis tends to a strictly positive number. This gives a
+feasible solution of \eqref{nonbinary:dual} with objective value
+\(q^n\delta H_n(0)/\widehat H_n(1)\), whence
+\[
+ \limsup_{n\to\infty}\frac1n\ln D_q(n,\delta)
+ \le\ln q+\frac1k\ln\frac{P(0)}{P(1)}\le R+\epsilon .
+\]
+Let \(\epsilon\downarrow0\) and then \(R\downarrow R_\delta\).
+Together with Section~\ref{nonbinary:lower} this proves the interior
+formula of Theorem~\ref{nonbinary:main}. At \(\delta=0\) the full space
+and the trivial dual solution give \(D_q(n,0)=q^n\). For
+\(\delta\ge m/q\) use monotonicity in the distance,
+\(R_{\delta'}\downarrow0\) as \(\delta'\uparrow m/q\), and
+\(D_q(n,\delta)\ge1\).
+
+\subsection{Evaluation with a prescribed error}\label{nonbinary:evaluate}
+
+We give a procedure to enclose \(R_\delta\) using only the obstacle.
+The procedure is independent of \(n\).
+
+\paragraph{Replacing the one-sided derivative by an integral.}
+For \(0<R<\ln q\), set
+\[
+ u=R/\ln q,\qquad a=\min(1/4,R/4,u/24),\qquad
+ \lambda=(1-u)m/q+u/2,\qquad \rho=a/4 .
+\]
+In the square \(|x|,|y|\le a\), with \(z=e^{x+iy}\), we have
+\(b(z)\ge(m/q)x-y^2\). This follows from convexity of
+\(\ln((1+me^x)/q)\) and
+\(|1+me^{x+iy}|/(1+me^x)\ge\cos(y/2)\ge e^{-y^2}\).
+In particular \(g=\min(h,R+b)=h\) in this square. Concavity in \(R\)
+gives
+\[
+ V_R(z)\ge(1-u)b(z)+uh(z)\ge\lambda x+(u/2)|x|-y^2 .
+\]
+The function \(f(x,y)=\lambda x+8x^2-8(|y|-a/2)_+^2\) is
+subharmonic, since it is continuously differentiable with nonnegative
+piecewise Laplacian. From \(9a\le u/2\) and
+\(u/2\le\lambda\le1-u/2\) we get \(f\le h(z)\) throughout the square
+and \(f\le V_R(z)\) on its boundary. For the vertical sides use
+\(8a^2\le ua/2-a^2\). On the horizontal sides the last term of \(f\)
+is \(-2a^2\), and \(8x^2\le(u/2)|x|\). Taking the maximum with \(f\)
+inside the square and pasting across its boundary gives an admissible
+minorant. Hence \(V_R(z)\ge f(x,y)\), so \(V_R(e^{iy})=0\) for
+\(|y|\le a/2\).
+
+The open left half-disk \(|x+iy|<a/2\), \(x<0\), maps away from the
+two circles in \eqref{nonbinary:circles}. Thus \(V_R(e^{x+iy})\) is
+harmonic there and extends by odd reflection across the diameter.
+Differentiating the Poisson formula at the center on a circle of
+radius \(\rho\) gives
+\begin{equation}\label{nonbinary:poisson}
+ s(R)=\frac{2}{\pi\rho}\int_{\pi/2}^{3\pi/2}
+ V_R\big(\exp(\rho e^{i\phi})\big)\cos\phi\,d\phi .
+\end{equation}
+
+\paragraph{Approximating the potential.}
+For \(0<d<1\), start with \(g_0=g\) and iterate
+\[
+ g_{j+1}(z)=\min\left(g(z),\frac1{2\pi}
+ \int_0^{2\pi}g_j(z+de^{i\theta})\,d\theta\right).
+\]
+All \(g_j\) and \(V_R\) are \(m\)-Lipschitz, and \(V_R\le g_j\) by the
+submean inequality. For \(|z|\le1\), \(B>1\), and \(J\ge1\) we claim
+\begin{equation}\label{nonbinary:walk}
+ 0\le g_J(z)-V_R(z)
+ \le2md+\ln q\left(\frac{\ln q}{\ln B}+\frac{(B+d)^2}{Jd^2}\right).
+\end{equation}
+Consider a planar walk \(Z_j\) starting at \(z\) with independent
+uniform directions and step length \(d\). The recursion bounds
+\(g_J(z)\) above by \(\mathbb E g(Z_\tau)\) for any stopping time
+\(\tau\le J\). Stop when the walk first comes within \(d\) of the
+contact set \(\{V_R=g\}\), reaches modulus at least \(B\), or has
+taken \(J\) steps. At every continuation the entire step disk lies
+in the harmonic region, so \(\mathbb E V_R(Z_\tau)=V_R(z)\). The
+error at stopping is at most \(2md\) in the first case and at most
+\(\ln q\) in all cases. Since \(V_R\ge h-\ln q\) and \(V_R(z)\le0\),
+the probability of stopping at modulus at least \(B\) is at most
+\(\ln q/\ln B\). Finally
+\[
+ d^2\mathbb E\tau=\mathbb E|Z_\tau|^2-|z|^2\le(B+d)^2,
+\]
+which bounds the probability of reaching \(J\) steps and proves
+\eqref{nonbinary:walk}.
+
+Choose \(d\) small, then \(B\) large, then \(J\) large.
+An equally spaced \(N\)-point rule for each circular mean has error at
+most \(2\pi md/N\) per step. Neither averaging nor taking minima
+amplifies previous uniform errors. The Lipschitz bound also controls
+quadrature in \eqref{nonbinary:poisson}. Refine a rational grid of
+interior \(R\)-values while reducing the errors, retaining points on
+which \(s(R)>\delta\) or \(s(R)<\delta\) has been certified.
+Continuity and strict decrease at positive values give arbitrarily
+close brackets for \(R_\delta\).
+
+\subsection{The ternary value at distance one third}\label{nonbinary:ternary}
+
+We now prove \eqref{nonbinary:interval} by comparing the envelope
+with two explicit functions. Throughout this subsection \(q=3\),
+\(L=\ln3\), and \(\delta=1/3\). The comparisons require no assumption
+on the shape of the true contact set.
+
+\paragraph{A potential on a circular arc.}
+Put \(t=\tau(z)=(1-z)/(1+2z)\) and parameterize the unit circle by
+\[
+ z(x)=\frac{1+ix}{1-ix},\qquad
+ w(x)=\tau(z(x))=\frac{-2ix}{3+ix},\qquad
+ G(t,w)=\ln\left|\frac{t-w}{1-\bar w t}\right|.
+\]
+For \(0.92<A<0.93\) consider an even positive measure on \([-A,A]\)
+of the form
+\[
+ d\mu(y)=f(y/A)d\sigma(y),\qquad
+ d\sigma(y)=\frac{dy}{\pi\sqrt{A^2-y^2}},\qquad
+ f(u)=\sum_{k=0}^N f_kT_{2k}(u),\qquad f(1)=0,
+\]
+where \(T_j\) are Chebyshev polynomials of the first kind. This auxiliary
+measure has mass \(m_0=f_0<0.23\). Define
+\[
+ R=-\int G(0,w(y))\,d\mu(y),\qquad
+ U(z)=R+b(z)+\mathbf1_{\{|t|<1\}}\int G(t,w(y))\,d\mu(y).
+\]
+Then \(U(1)=0\) and \(U\le R+b\). Write \(F(x)=U(z(x))\) and
+\(\eta=10^{-21}\). We shall construct the measure so that, for some \(D\),
+\begin{equation}\label{nonbinary:arcerror}
+ \begin{gathered}
+ |F(x)|\le D(x/A)^2\quad (|x|\le A),\qquad
+ F(x)\le3D\quad(A\le|x|\le\sqrt3),\\
+ 3(1+\eta)D<\eta A^2/9.
+ \end{gathered}
+\end{equation}
+Let \(R_\pm=(1\pm\eta)R\), \(W_\pm=(1\pm\eta)U\mp\eta b\).
+Since
+\[
+ -b(z(x))=\tfrac12\ln\frac{1+x^2}{1+x^2/9}\ge x^2/9
+ \qquad(|x|\le\sqrt3),
+\]
+\eqref{nonbinary:arcerror} gives \(W_+\ge0\) on \(|x|\le A\) and
+\(W_-\le0\) on \(|x|\le\sqrt3\).
+
+\paragraph{Upper and lower comparisons.}
+The function \(W_+\) is harmonic off the short arc and the circle
+\(|t|=1\), and equals \(R_++b\) on that circle. Thus
+\(V_{R_+}\le W_+\) by the maximum principle applied to their difference.
+The difference is bounded above near infinity, so the singularity
+there is removable in the subharmonic sense.
+
+For the lower comparison put \(W_*=W_--(\ln^+|t|)/25\).
+This adjustment controls the remaining arc near \(z=-1\).
+For \(x\ge\sqrt3\),
+\[
+ W_*(z(x))=R_-+\ln\frac{2x}{3\sqrt{1+x^2}}
+                 +\frac1{25}\ln\frac{\sqrt{9+x^2}}{2x}.
+\]
+The derivative times \(x\) is \(1/(1+x^2)-9/(25(9+x^2))>0\).
+The limit \(R_--\ln(3/2)-(\ln2)/25\) is negative by the finite
+calculation below. Symmetry covers the other half of the circle.
+
+The function \(W_*\) is subharmonic. Near \(|t|=1\),
+\(b=\ln|1+2z|-\ln3+\ln^+|t|\). The jump of the radial derivative in
+the \(t\)-plane, outer minus inner, is
+\[
+ 1-\frac1{25}-(1-\eta)\int
+ \frac{1-|w(y)|^2}{|t-w(y)|^2}\,d\mu(y)>0,
+\]
+because \(|w(y)|<0.6\) bounds the integral by \(4m_0\). All other
+logarithmic sources are positive, including the point mass from the
+correction at \(t=\infty\). Now \(W_*\le0\) on the entire unit circle
+and \(W_*=\ln|z|+O(1)\) at infinity. Applying the maximum principle
+inside the circle and to \(W_*-\ln|z|\) outside gives \(W_*\le h\).
+Also \(W_*\le R_-+b\), hence \(W_*\le V_{R_-}\).
+
+\paragraph{Controlling the error on and beyond the short arc.}
+For \(|x|\le\sqrt3\) we have
+\[
+ G(w(x),w(y))=\ln\left|\frac{2(x-y)}{3-xy+i(x-y)}\right|,
+ \qquad p(y)=\frac{3-iy}{y-i}.
+\]
+Thus, up to an additive constant, \(F(x)\) equals
+\[
+ \int\ln|x-y|\,d\mu(y)
+ -\left(\ln|x-i|-\ln|x-3i|+\int\ln|x-p(y)|\,d\mu(y)\right).
+\]
+For \(\zeta=i,3i,p(y)\) set
+\[
+ S(\zeta)=\zeta\sqrt{1-(A/\zeta)^2},\qquad
+ \lambda(\zeta)=\frac A{\zeta+S(\zeta)},\qquad
+ B_\zeta(x)=\Re\frac{S(\zeta)}{\zeta-x},
+\]
+using the square root with positive real part. Put
+\(g=B_i-B_{3i}+\int B_{p(y)}\,d\mu(y)\). The geometric series
+\(B_\zeta(x)=1+2\sum_{j\ge1}\Re(\lambda(\zeta)^j)T_j(x/A)\)
+and cancellation of the odd terms by symmetry give, for \(|x|\le A\),
+\[
+ \begin{aligned}
+ g(x)&=m_0+\sum_{k\ge1}g_kT_{2k}(x/A),\\
+ g_k&=2\Re\left(\lambda(i)^{2k}-\lambda(3i)^{2k}
+                    +\int\lambda(p(y))^{2k}\,d\mu(y)\right).
+ \end{aligned}
+\]
+Write \(e_k=f_k-g_k\), setting \(f_k=0\) for \(k>N\), and put
+\(D=\sum_{k\ge1}k|e_k|\).
+For \(|x|\le A\), the functions \(\ln|x-\zeta|\) and
+\(\int\ln|x-y|B_\zeta(y)d\sigma(y)\) differ by a constant. Indeed
+\[
+ \int\ln|x-y|T_j(y/A)\,d\sigma(y)=-T_j(x/A)/j\qquad(j\ge1),
+\]
+and the resulting series agrees with the nonconstant part of the
+cosine expansion of \(\ln|x-\zeta|\). Both identities follow by
+putting \(x=A\cos\theta\) and expanding \(\ln|1-re^{i\theta}|\),
+taking \(r\uparrow1\) at the boundary. Consequently
+\[
+ F(x)-F(0)=-\sum_{k\ge1}\frac{e_k}{2k}
+   \big(T_{2k}(x/A)-T_{2k}(0)\big).
+\]
+Since \(F(0)=0\) and
+\(|T_{2k}(u)-T_{2k}(0)|\le2k^2u^2\), this proves the first estimate
+in \eqref{nonbinary:arcerror}.
+
+For \(A<x\le\sqrt3\), put \(d=\sqrt{x^2-A^2}\), \(v=(x-d)/A\).
+The Cauchy transform of the Chebyshev modes and partial fractions give
+\[
+ \int\frac{T_j(y/A)}{x-y}\,d\sigma(y)=\frac{v^j}d,\qquad
+ \int\frac{B_\zeta(y)}{x-y}\,d\sigma(y)
+ =\Re\frac1{x-\zeta}+\frac{B_\zeta(x)}d .
+\]
+Using \(g(A)+\sum_{k\ge1}e_k=f(1)=0\), we obtain
+\[
+ F'(x)=\frac{g(x)-g(A)+\sum_{k\ge1}e_k(v^{2k}-1)}d.
+\]
+Pair the points \(y,-y\) and write \(p=p(y)\). Then
+\[
+ \frac{g(x)-g(A)}{x^2-A^2}
+ =-\frac1{\sqrt{1+A^2}(1+x^2)}
+   +\frac3{\sqrt{9+A^2}(9+x^2)}
+   +\int\Re\frac{p}{S(p)(p^2-x^2)}\,d\mu(y)<0 .
+\]
+Indeed \(|p|^2=(9+y^2)/(1+y^2)\ge5\) and
+\(\Re(p^2)=(16y^2-(3-y^2)^2)/(1+y^2)^2\le3\).
+Hence \(|p^2-x^2|\ge4\), and the right side is at most
+\(-1/(1.37\cdot4)+1/9+0.23\sqrt{5/4}/4<0\).
+Since \(1-v\le d/A\), we have \(F'(x)\le2D/A\).
+Integrating from \(A\) and using \(A>0.92\) proves the second bound
+in \eqref{nonbinary:arcerror}.
+
+\paragraph{A finite system and its error bounds.}
+Use the exact rational value and integers
+\[
+ A=0.929662088321820470698616961,\qquad N=32,\qquad M=96 .
+\]
+Eliminate \(f_0=-\sum_{k=1}^N f_k\), and solve \(f_k=g_k\) for
+\(1\le k\le N\) with the \(d\sigma\) integrals replaced by equal-weight
+averages at \(y_j=A\cos((2j+1)\pi/(2M))\), \(0\le j<M\).
+In particular, with \(\theta_j=(2j+1)\pi/(2M)\), the matrix of this
+system is \(I-\mathsf{D}\mathsf{C}\), where
+\[
+ \mathsf{C}_{jk}=\cos(2k\theta_j)-1,\qquad
+ \mathsf{D}_{kj}=\frac2M\Re\big(\lambda(p(y_j))^{2k}\big).
+\]
+The right side has entries \(2\Re(\lambda(i)^{2k}-\lambda(3i)^{2k})\).
+Solving this system by interval arithmetic gives
+\[
+ \begin{gathered}
+ (-1)^k f_k>0\quad(0\le k\le N),\qquad
+ -f_1>\sum_{\substack{2\le k\le N\\ k\ \mathrm{even}}} k^2f_k,
+ \qquad m_0<0.23,\qquad \sum_{k=0}^N|f_k|(3/2)^{2k}<2 .
+ \end{gathered}
+\]
+The first two inequalities imply \(f\ge0\) on \([-1,1]\), using
+\(f(1)=0\) and \(0\le1-T_{2k}(u)\le k^2(1-T_2(u))\).
+
+Take \(\rho=3/2\) and \(y=A(z+z^{-1})/2\). On the annulus
+\(\rho^{-1}\le|z|\le\rho\) we have \(|y|<1.01\) and
+\[
+ |A/p(y)|\le0.93(1+1.01)/(3-1.01)<1.
+\]
+Thus \(\lambda(p(y))\) is analytic with modulus less than \(1\), as is
+\((3-y^2)/(9+y^2)\). Any positive integral power of either factor,
+multiplied by \(f(y/A)\), has modulus less than \(2\). Its Laurent
+coefficients are bounded by \(2\rho^{-|j|}\). The quadrature average
+equals the average over \(2M\) midpoints on the full circle, so only
+multiples of \(2M\) survive and the error in each integral is at most
+\(E=4/(\rho^{2M}-1)\).
+For real \(y\) each of the three values of \(|\lambda|\) is less than
+\(0.4\), hence \(|g_k|\le5(4/25)^k\) for \(k>N\).
+With \(r=4/25\) the weighted residual satisfies
+\[
+ D\le EN(N+1)+5r^{N+1}\frac{N+1-Nr}{(1-r)^2}
+    <1.1\cdot10^{-24},
+\]
+which proves the final inequality in \eqref{nonbinary:arcerror}.
+
+\paragraph{The slope and its inversion.}
+The cosine expansion for \(R\) and the left derivative at \(z=1\) give
+\[
+ \begin{aligned}
+ R&=m_0\ln\frac{3+\sqrt{9+A^2}}{2A}
+   +\sum_{k=1}^N\frac{f_k}{2k}\big((-1)^k-\lambda(3i)^{2k}\big),\\
+ \sigma_U&=U'(1-)=\frac23-\frac12\left(\frac{f(0)}A+
+                   \int\frac{3-y^2}{9+y^2}\,d\mu(y)\right).
+ \end{aligned}
+\]
+For the second identity write \(x=i(1-z)/(1+z)=i\epsilon\).
+Differentiating the logarithm of the numerator of the Green kernel
+with respect to \(\epsilon\) gives
+\(\int\epsilon/(\epsilon^2+y^2)\,d\mu(y)\to f(0)/A\).
+The denominator supplies the remaining rational term. If
+\(\widehat\sigma\) denotes the quadrature value, then
+\(|\widehat\sigma-\sigma_U|\le E/2\).
+
+The comparison functions and their respective envelopes all vanish
+at \(z=1\). Taking left derivatives in \(V_{R_+}\le W_+\) and
+\(W_*\le V_{R_-}\) yields
+\[
+ s(R_+)\ge a=(1+\eta)(\widehat\sigma-E/2)-2\eta/3,\qquad
+ s(R_-)\le b_*=(1-\eta)(\widehat\sigma+E/2)+2\eta/3 .
+\]
+Interval arithmetic gives \(0<R_-<R_+<L\),
+\(R_-<\ln(3/2)+(\ln2)/25\), and \(0<a<\delta<b_*\).
+Convexity and \(s(L)=0\) make \(s(u)/(L-u)\) nonincreasing. Hence
+\[
+ 1-\frac{\delta}{a}(1-R_+/L)
+ \le R_\delta/L\le
+ 1-\frac{\delta}{b_*}(1-R_-/L).
+\]
+For the lower bound compare the ratios at \(R_\delta,R_+\) if
+\(R_\delta\le R_+\). Otherwise the bound follows from \(a<\delta\).
+For the upper bound compare \(R_-,R_\delta\) if \(R_\delta\ge R_-\),
+using \(b_*>\delta\) in the other case.
+
+The two endpoints evaluate to \(0.381073750406677719945536281\) and
+\(0.381073750406677719946011986\), respectively, each with rounding
+error less than \(2\cdot10^{-28}\). The interval calculations use
+192-bit Arb arithmetic and are reproduced in
+\path{numerics/nonbinary/verify.py}. This proves
+\eqref{nonbinary:interval} and completes Theorem~\ref{nonbinary:main}.

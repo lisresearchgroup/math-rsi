@@ -1,0 +1,23 @@
+\usepackage{mathtools,multirow,tabularx,needspace}
+\usepackage[sectionthm]{mathrsi_report}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,matrix}
+\BeforeBeginEnvironment{mrsithmbar}{\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\mrsirunningtitle}{Ten questions from seven mathematical notes}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\F}{\mathbb{F}}
+\providecommand{\N}{\mathbb{N}}
+\newcommand{\resultsection}[1]{\clearpage\begingroup\input{sections/#1}\par\endgroup}
+\hypersetup{bookmarksnumbered=true,bookmarksopen=false}
+
+% Keep the section title in the running head.
+\renewcommand{\subsectionmark}[1]{}
+\newcommand{\displayspacing}{%
+  \setlength{\parskip}{3.2pt}%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 2pt minus 1pt}}

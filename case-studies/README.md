@@ -90,6 +90,10 @@ The initial dimension-ten and dimension-eleven research used MathRSI v8 with GPT
 
 [Case, proof supplement & replay](ajt/README.md) · [Preprint (PDF)](ajt/paper.pdf) · [Lean project](ajt/formal/README.md) · [Merged contribution #67](https://github.com/lisresearchgroup/math-rsi/pull/67)
 
+## Related paper
+
+[Ten Questions in Combinatorics, Coding Theory and Computational Complexity](open-problems/) presents solutions to ten open problems across seven notes, including all the open problems in notes **#196 and #201**. [Draft PDF](open-problems/paper/main.pdf) · [Problem list](open-problems/README.md#open-problems-answered-in-the-draft)
+
 ## Research lineage and workflow feedback
 
 Property B was researched with standalone ARIS tools and distilled into MathRSI v1. ECC continued using methods inherited through v1/v2 and deepened its formal reductions, matrix checks and portable certificates. Earlier Degree–Diameter work informed v2, which was then used to construct the 2,567-vertex $(10,4)$ graph. Erdős 86 ($Q_4$), $Q_6$ and earlier Happy Ending work informed v3; the later Happy Ending `m = 7` manuscripts and DD local-edit methods informed v4. Dense-matching $Q_7$ work ($\ge 57$ edges) on v3 fed v5, while subsequent $C_4$-free $Q_7/Q_8/Q_\infty$ coevolution, complete $Q_7$ E16 ($\ge 56$ edges), and the `m = 7, 8, 9` $N(m,r,s)$ runs (Trellis + ARIS + v3) fed v6 and its `main` maintenance. The full Q7 R7 author working proof, accepted in its source project on 2026-11-19 after v3 local adaptation, joins `v6` main maintenance on 2026-11-20; earlier release snapshots remain fixed.

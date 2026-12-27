@@ -1,0 +1,224 @@
+\displayspacing
+\section{Mixing on logarithmically many points}\label{sec:mixing}
+
+Problem~3.1 of Note~196 \cite{note196} asks whether the starting tuple size in its comparison theorem can be reduced to a constant times $\log n$. We keep the factor count and the pointwise error in that theorem. All logarithms in this section are natural unless a base is indicated.
+
+Let $\Omega_t$ be the set of ordered $t$-tuples of distinct elements of $[n]$. For a probability measure on $S_n$, put
+\[
+ a_t(\mu)=\sum_{x,y\in\Omega_t}\Pr_{g\sim\mu}[gx=y]^2.
+\]
+We say that $\mu$ mixes $t$ points if $a_t(\mu)\le 2$.
+
+\begin{theorem}\label{mixing:main}
+There are absolute constants $C,C'>0$ with the following property. Let $n\ge3$, $C'\log n\le t\le n$, and let $\mu_1,\ldots,\mu_r$ be probability measures on $S_n$ with
+\[
+ a_t(\mu_i)\le2\quad(1\le i\le r),\qquad
+ r\ge C\left(\frac{\log n}{\log t}\right)^{30\log n},
+\]
+For $\mu=\mu_1*\cdots *\mu_r$ and $z=\mathbf E_{g\sim\mu}\operatorname{sgn}(g)$, we have
+\[
+ \left|n!\mu(g)-1-z\operatorname{sgn}(g)\right|\le C/n
+ \qquad (g\in S_n).
+\]
+\end{theorem}
+
+Our main estimate concerns short tuples. We shuffle one large block of positions and many blocks of size sixteen. If the permutation being tested has few $16$-cycles, it costs little to delete several of them from the test. If there are many, we can use them to replace a long cycle of the large block. A comparison of binomial multiplicities then converts these estimates into a gain of order $t/\log n$ in tuple size after convolving two possibly different measures.
+
+\subsection{Traces and multiplicities}
+
+Write $\rho_\ell$ for the permutation representation on $\Omega_\ell$. The action $R_\pi$ of $\pi\in S_\ell$ permuting the positions commutes with $\rho_\ell$. Set $\rho(\nu)=\sum_g\nu(g)\rho(g)$ for any representation $\rho$. Call $\nu$ positive definite if this operator is positive semidefinite for each unitary representation. Write
+\[
+ T_\ell(\nu)=\operatorname{tr}\rho_\ell(\nu),\qquad
+ T_\ell(\nu,\pi)=\operatorname{tr}(\rho_\ell(\nu)R_\pi).
+\]
+For positive definite $\nu$, the twisted trace lies in $[0,T_\ell(\nu)]$. The lower bound follows by counting fixed tuples and the upper bound by evaluating in an eigenbasis of $\rho_\ell(\nu)$. Also $T_\ell(\nu)$ is nondecreasing in $\ell$, since functions of shorter tuples embed by ignoring trailing positions.
+
+Let $\widetilde\mu$ be the law of $g^{-1}g'$ for two independent samples from $\mu$. Then $\rho(\widetilde\mu)=\rho(\mu)^*\rho(\mu)$ and $a_t(\mu)=T_t(\widetilde\mu)$. The Schatten norm H\"older inequality gives, as in \cite[Eq.~(3)]{note196},
+\[
+ a_s(\mu_1*\cdots *\mu_p)
+ \le\prod_{i=1}^p T_s(\widetilde\mu_i^{*p})^{1/p}
+ \le\max_i T_s(\widetilde\mu_i^{*p}).                          \tag{\thesection.1}\label{mixing:eq1}
+\]
+Since all the factors are contractions, the product has $a_s$ at most that of any individual factor.
+
+\paragraph{Mean square of the twisted trace.}
+If $H\le S_\ell$ moves at most $\ell/2$ positions and $\nu$ is positive definite, the argument of \cite[Lemma~2.1 and Corollary~5.2]{note196} gives
+\[
+ T_\ell(\nu*\nu)\le \mathbf E_{\pi\in H} T_\ell(\nu,\pi)^2 .       \tag{\thesection.2}\label{mixing:eq2}
+\]
+In fact, for any $S_\ell$-module $V$, a conjugate copy of $H$ acts on a disjoint set of positions and commutes with $H$. Let $d_i,m_i$ be the dimensions and multiplicities of the distinct constituents of $V|_H$. The algebra spanned by the action of $H$ has dimension $\sum d_i^2$, while its commutant has dimension $\sum m_i^2$. The latter contains the algebra of the conjugate copy, so $\sum d_i^2\le\sum m_i^2$. Cauchy--Schwarz gives
+\[
+ \dim V=\sum d_i m_i\le\sum m_i^2
+       =\mathbf E_{\pi\in H}|\chi_V(\pi)|^2 .
+\]
+Apply this to the eigenspaces of $\rho_\ell(\nu)$, which are $S_\ell$-modules. Their characters are real, and the twisted trace is their sum weighted by nonnegative eigenvalues. Orthogonality of the irreducible characters of $H$ makes the averaged cross terms nonnegative. The diagonal terms give \eqref{mixing:eq2}.
+
+\paragraph{Comparing layers.}
+For $\ell\le n/2$, the decomposition in \cite[Lemma~6.1]{note196} gives
+\[
+ T_\ell(\nu)=1+\sum_{k=1}^\ell\binom{\ell}{k}b_k(\nu),\qquad
+ b_k(\nu)=\sum_{\alpha\vdash k}f^\alpha
+     \operatorname{tr}\varphi_{(n-k,\alpha)}(\nu),                       \tag{\thesection.3}\label{mixing:eq3}
+\]
+where $\varphi_\lambda$ is the irreducible representation indexed by $\lambda$ and $f^\alpha$ counts standard tableaux of shape $\alpha$. The coefficients $b_k$ do not depend on $\ell$. Positivity gives $b_k(\nu*\nu)\le b_k(\nu)^2$. If $T_t(\nu)\le2$, then $b_k(\nu)\le\binom tk^{-1}$ for $1\le k\le t$.
+
+For positive definite $\nu$ with $T_t(\nu)\le2$, $1\le a\le t/4$ and $t+2a\le\ell\le n/2$, we claim
+\[
+ T_{t+a}(\nu*\nu)\le 1+O(1/t)
+       +\left(\frac{\ell-t+2a}{\ell}\right)^{\ell-t-a}
+           T_\ell(\nu*\nu).                                             \tag{\thesection.4}\label{mixing:eq4}
+\]
+Indeed, for $1\le k\le t-2a$, log-concavity of $\binom{x}{k}$ in the integer $x\ge k$ gives
+\[
+ \binom{t+a}{k}b_k(\nu*\nu)
+ \le\frac{\binom{t+a}k}{\binom tk^2}
+ \le\binom{t-a}{k}^{-1}.
+\]
+The reciprocals sum to $O(1/t)$, since apart from $k=1,t-a-1$ each is at most $\binom{t-a}{2}^{-1}$. For $t-2a<k\le t+a$ use
+\[
+ \frac{\binom{t+a}k}{\binom{\ell}k}
+   =\prod_{i=0}^{\ell-t-a-1}\frac{\ell-k-i}{\ell-i}
+   \le \left(\frac{\ell-t+2a}{\ell}\right)^{\ell-t-a}.
+\]
+Summing in \eqref{mixing:eq3} proves \eqref{mixing:eq4}.
+
+\subsection{Trading long cycles for short ones}
+
+Set
+\[
+ L=\log n,\quad u=\log L,\quad
+ T=\left\lceil10^6 L^2/u\right\rceil,\quad D=10^7 L/u,\quad
+ C_0=\exp(2\cdot10^{10}).
+\]
+The large constants simplify the asymptotic estimates. Assume $n$ is sufficiently large and $C_0L\le t<T$. Take
+\[
+ a=4\lfloor t/(4L)\rfloor,\qquad j=4a,\qquad \ell=t+j .
+\]
+Then $0.99t/L\le a\le t/L$, $16\mid j$, $j\le D/2$, $T\le L^2$ and $\ell\le n/2$. For positive definite probability measures $\nu$ we will prove
+\[
+ T_t(\nu)\le2\quad\Longrightarrow\quad
+      T_\ell(\nu*\nu)\le L^{j/2}.                               \tag{\thesection.5}\label{mixing:eq5}
+\]
+Set $h=\lfloor t/4\rfloor$, $d=\lfloor t/64\rfloor$, and on the $\ell$ positions take
+\[
+ H=S_h\times(S_{16})^d .
+\]
+The factors act on disjoint blocks and fix the other positions. Since $h+16d\le t/2$, we may use \eqref{mixing:eq2}. For uniform $\pi\in H$, let $N$ count its cycles on the large block, including fixed points, and let $c_m$ count its $m$-cycles on all positions. For $\sigma\in S_n$ let $C_m$ be the corresponding counts, with $F=C_1$. Writing $(x)_b$ for a falling factorial, we have
+\[
+ W_\pi(\sigma)=\prod_{m\ge1}m^{c_m}(C_m)_{c_m},
+ \qquad T_\ell(\nu,\pi)=\mathbf E_{\sigma\sim\nu} W_\pi(\sigma).      \tag{\thesection.6}\label{mixing:eq6}
+\]
+Indeed, each cycle on positions must use a distinct cycle of exactly the same length in $\sigma$, with a choice of starting point. If $W_\pi>0$, deleting one $m$-cycle costs a factor of $m(C_m-c_m+1)\le n$. For every comparison type $\pi'$ of length at most $t$, positivity and monotonicity give $\mathbf E_\nu W_{\pi'}\le2$.
+
+\paragraph{Typical permutations.}
+Suppose $N\le h/D$ and at least $j/16$ of the small blocks are single cycles. The large block has a cycle of length $R\ge D$. Construct two comparison types of length at most $t$, both determined by $\pi$.
+
+First remove $j/16$ cycles of length $16$, giving $\pi_-$. When $C_{16}\le2t$,
+\[
+ W_\pi\le (32t)^{j/16}W_{\pi_-}.
+\]
+Alternatively, remove the chosen long cycle and add $p=\lfloor(R-j)/16\rfloor$ cycles of length $16$, giving $\pi_+$. When $C_{16}>2t$, the inequality $16(c_{16}+p)\le\ell-R+16p\le t$ leaves at least $t$ choices of an unused cycle at each addition, so the count increases by a factor at least $16t$. Removing the long cycle costs at most $n$. Since $p\ge D/40$ and $\log t\ge u$, we have $(16t)^p\ge n$ and hence
+\[
+ W_\pi\le W_{\pi_+}.
+\]
+Use the sum of the two nonnegative upper bounds pointwise and take expectations. This gives
+\[
+ T_\ell(\nu,\pi)\le2(32t)^{j/16}+2.             \tag{\thesection.7}\label{mixing:eq7}
+\]
+Its square is $o(L^{j/2})$ since $t\le L^2$.
+
+\paragraph{All permutations.}
+Let $q=\lceil jN/h\rceil$. The $q$ longest cycles in the large block have total length $R\ge qh/N\ge j$ by averaging. Set $X=\max(4t,2n^{N/h})$.
+
+If $F\le X$, remove $j$ fixed positions outside the shuffled blocks at cost at most $X^j$. If $F>X$, remove the $q$ cycles and restore $R-j$ fixed positions to obtain length $t$. The deletions cost at most $n^q$. Each addition has at least $F-t>n^{N/h}$ available fixed points, so the net cost is at most
+\[
+ n^{q-(R-j)N/h}\le n^{jN/h}.
+\]
+Again both comparison types depend only on $\pi$. It suffices to compare counts when $W_\pi>0$, and the deleted cycles may include fixed points. By \eqref{mixing:eq6},
+\[
+ T_\ell(\nu,\pi)\le4(4t)^j n^{jN/h},\qquad
+ T_\ell(\nu,\pi)^2\le16 L^{6j}\theta^N,\quad
+ \theta=n^{2j/h}\le e^{40}.                                    \tag{\thesection.8}\label{mixing:eq8}
+\]
+where we used $X\le4t\, n^{N/h}$, $h\ge t/5$, $j\le4t/L$ and $4t\le L^3$.
+
+\paragraph{Exceptional permutations.}
+For the cycle count of a uniform permutation of $h$ points,
+\[
+ \mathbf E v^N=\prod_{i=1}^h(1+(v-1)/i)\le\exp(v\log(eh))
+ \quad(v\ge1).
+\]
+The product follows by inserting each new point into an existing cycle or giving it a new cycle. Set $x=\exp(10^{10})$. Then
+\[
+ \mathbf E\big[\theta^N\mathbf{1}_{\{N>h/D\}}\big]
+ \le x^{-h/D}\mathbf E (x\theta)^N
+ \le\exp(-10^{10}h/D+3x e^{40}u)\le e^{-20ju}.
+\]
+Indeed $h\ge jL/20$ gives $10^{10}h/D\ge50ju$, while $j\ge3C_0$ and $\log(eh)\le3u$. By \eqref{mixing:eq8} the contribution of these permutations to the mean square is $o(1)$.
+
+Independently of $N$, the small blocks are single cycles with independent probabilities $1/16$. Eventually $j/16\le d/32$, so a binomial lower-tail bound gives probability at most $e^{-d/128}$ of having fewer than $j/16$ such blocks. By independence and \eqref{mixing:eq8} the contribution is at most
+\[
+ 16\exp(6ju+3e^{40}u-d/128)=o(1),
+\]
+since $ju=O(tu/L)=o(t)$, $u=o(t)$ and $d\ge t/65$. Combining the two exceptional estimates with \eqref{mixing:eq7} and \eqref{mixing:eq2} proves \eqref{mixing:eq5} uniformly in the short range.
+
+The high layers in \eqref{mixing:eq4} therefore contribute at most
+\[
+ (6/L)^{3a} L^{2a}=(216/L)^a=o(1).
+\]
+Thus $T_{t+a}(\nu*\nu)\le2$. By \eqref{mixing:eq1}, if two measures both mix $t$ points then their convolution mixes $t+a$ points.
+
+\subsection{Long tuples and the number of factors}
+
+For $T\le t\le n/3$ take instead
+\[
+ w=\frac{t\log t}{L},\quad a=\lfloor w/32\rfloor,
+             \quad \ell=t+2a .
+\]
+Here $2a\le w/16$ and $\ell\le n/2$. As in \cite[Proposition~5.1]{note196},
+\[
+ T_\ell(\nu*\nu)\le4n^2(et)^{t^{1/4}}\qquad(T_t(\nu)\le2).
+\]
+To see this directly, use \eqref{mixing:eq2} with a uniform shuffle of $h=\lfloor\ell/2\rfloor$ positions. For $N$ cycles, deleting the longest $\lceil 2aN/h\rceil$ leaves at most $t$ positions. Each deletion costs at most $n$, so the squared twisted trace is at most $4n^2(n^{4a/h})^N$. Since $h\ge t/2$ and $n^{4a/h}\le t^{1/4}$, the cycle generating function proves the bound.
+
+In \eqref{mixing:eq4} the high layers now contribute at most $8^{-a}\cdot4n^2(et)^{t^{1/4}}$, because $4a/t\le1/8$. This is $o(1)$ since $w\ge10^6L$ and $t^{1/4}\log(et)/w\le 2L/t^{3/4}=o(1)$. Two factors again increase the length to $t+a$.
+
+If the starting length is already $t\ge T$, apply \cite[Theorem~1.4]{note196} directly, since $T\log T\ge10^6L^2$. Otherwise $C_0L\le t<T$. Write
+\[
+ V=\log(L/\log t).
+\]
+Here $V/u\to1$ uniformly, as $u\le\log t\le2u$. Starting at $t_0=t$, put $t_{i+1}=t_i+a_i$ according to the appropriate rule until reaching at least $t_\star=\lfloor n/3\rfloor$.
+
+In the short range, $\log t_i$ increases by at least $0.9/L$. Since $T/t\le L$, at most $1+(L/0.9)u\le2LV$ steps suffice. In the long range, rounding leaves $a_i\ge t_i\log t_i/(33L)$. Apply $\log(1+x)\ge x/(1+x)$ twice to obtain $\log t_{i+1}\ge(1+1/(34L))\log t_i$, and hence an increment of at least $1/(35L)$ in $\log\log t_i$. The last step reaches at most $33n/96<n$, so the total increment is at most $V$. This requires at most $35LV$ more steps.
+
+There are at most $q\le37LV$ steps. Pairing the factors in order shows that every interval of $2^q$ measures mixes $t_\star$ points. Longer intervals do as well, by contraction. Since $37\log 2<30$,
+\[
+ 2^q\le (L/\log t)^{30L}.
+\]
+
+\subsection{Removing all but the sign component}
+
+Let $K=2^{40}$ and let $\rho^\circ$ be the regular representation with the trivial and sign constituents removed. For a positive definite $\nu$ satisfying $T_{t_\star}(\nu)\le2$, Lemmas~7.2--7.4 of \cite{note196} give
+\[
+ \operatorname{tr}\rho^\circ(\nu^{*2K})=O(1/n).
+\]
+Only the hypothesis at $t_\star$ enters here. Forty doublings in that argument give $T_n(\nu^{*K})\le\exp(n^{1/3})$. The high layers are controlled by exponential lower bounds on representation dimensions. For the low layers and their sign twists one uses the multiplicities in \eqref{mixing:eq3} at $t_\star$. This step does not impose the earlier threshold on the starting $t$.
+
+Take $C\ge4K$ sufficiently large and split the measures into $4K$ consecutive intervals, each with at least $\lfloor r/(4K)\rfloor\ge2^q$ factors. Their convolutions $\eta_i$ have $a_{t_\star}(\eta_i)\le2$, so
+\[
+ \|\rho^\circ(\eta_i)\|_{4K}^{4K}
+   =\operatorname{tr}\rho^\circ(\widetilde\eta_i^{*2K})=O(1/n).
+\]
+Schatten H\"older gives $\|\rho^\circ(\mu)\|_1=O(1/n)$. The regular trace identity reads
+\[
+ n!\mu(g)-1-z\operatorname{sgn}(g)
+    =\operatorname{tr}\big(\rho^\circ(\mu)\rho^\circ(g^{-1})\big).
+\]
+Its absolute value is at most the trace norm just obtained. Increase $C$ to absorb the implied constant and choose $C'\ge C_0$ large enough to exclude the finitely many smaller $n$ from the nonempty parameter range. This proves Theorem~\ref{mixing:main}.\hfill$\square$
+
+\begin{corollary}
+The directed diameter of the Cayley graph of $A_n$ or $S_n$ for any generating set is at most $\exp(O(\log^2 n))$.
+\end{corollary}
+\begin{proof}
+For large $n$ take $t=\lceil C'\log n\rceil\le n-2$. A permutation carrying one ordered tuple to another can have its parity adjusted using two unspecified points, so both groups are $t$-transitive. Reduce the generating set to a minimal one and adjoin the identity to obtain $S$. Each necessary generator at least doubles the subgroup order, so $|S|\le 1+\log_2(n!)\le n^2$. By \cite[Lemma~8.1]{note196}, the uniform forward walk for $|S|^2n^{4t}=n^{O(t)}$ steps has $a_t\le2$. Convolve the number of copies prescribed by the theorem, rounded up. This multiplies the length by at most $n^{O(\log\log n)}$. At least one parity class has $z\operatorname{sgn}(g)\ge0$, and every element of it has positive probability. For $A_n$ take the even class. For $S_n$, right multiplication by an odd generator covers the other class as well. Remove identity steps. Finitely many smaller cases are absorbed into the constant.
+\end{proof}
